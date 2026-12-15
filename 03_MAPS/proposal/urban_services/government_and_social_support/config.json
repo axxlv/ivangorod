@@ -1,0 +1,14 @@
+{
+  "id": "government_and_social_support",
+  "title": "Госуслуги и социальная поддержка",
+  "category": "urban_services",
+  "layers": [
+    "mfz",
+    "recruitment",
+    "orphanage"
+  ],
+  "skipDuplicate": [
+    "existing",
+    "masterplan"
+  ]
+}

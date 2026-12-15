@@ -1,0 +1,8 @@
+{
+  "id": "block_structure",
+  "title": "Квартальная структура",
+  "category": "spatial_structure",
+  "layers": [
+    "blocks"
+  ]
+}

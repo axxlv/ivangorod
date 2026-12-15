@@ -1,0 +1,8 @@
+{
+  "id": "building_function",
+  "title": "Жилая и нежилая застройка",
+  "category": "development",
+  "layers": [
+    "building"
+  ]
+}

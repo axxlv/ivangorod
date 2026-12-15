@@ -1,0 +1,8 @@
+{
+  "id": "functional_zoning",
+  "title": "Функциональное зонирование",
+  "category": "spatial_structure",
+  "layers": [
+    "landuse"
+  ]
+}

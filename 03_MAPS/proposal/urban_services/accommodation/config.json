@@ -1,0 +1,9 @@
+{
+  "id": "accommodation",
+  "title": "Гостиницы и хостелы",
+  "category": "urban_services",
+  "layers": [
+    "hotel",
+    "hostel"
+  ]
+}

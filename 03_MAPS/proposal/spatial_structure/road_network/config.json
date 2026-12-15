@@ -1,0 +1,14 @@
+{
+  "id": "road_network",
+  "title": "Транспортное положение",
+  "category": "spatial_structure",
+  "layers": [
+    "roads",
+    "railways",
+    "bus_stop",
+    "train_station",
+    "train_building",
+    "parking",
+    "fuel"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "culture_and_heritage",
+  "title": "Культура и наследие",
+  "category": "urban_services",
+  "layers": [
+    "museum",
+    "library",
+    "community_centre",
+    "historic",
+    "religion",
+    "cemetery"
+  ]
+}

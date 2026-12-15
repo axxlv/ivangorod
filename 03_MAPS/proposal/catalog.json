@@ -1,0 +1,32 @@
+{
+  "categories": {
+    "spatial_structure": "Планировочная структура",
+    "development": "Застройка",
+    "urban_services": "Сервисная инфраструктура"
+  },
+  "maps": [
+    "spatial_structure/green_network",
+    "spatial_structure/road_network",
+    "spatial_structure/block_structure",
+    "spatial_structure/functional_zoning",
+    "development/building_structure",
+    "development/building_function",
+    "development/building_floors",
+    "development/building_footprint",
+    "development/building_floor_area",
+    "urban_services/education",
+    "urban_services/healthcare",
+    "urban_services/public_safety",
+    "urban_services/government_and_social_support",
+    "urban_services/culture_and_heritage",
+    "urban_services/sports",
+    "urban_services/nature_and_recreation",
+    "urban_services/retail",
+    "urban_services/food_services",
+    "urban_services/everyday_services",
+    "urban_services/accommodation",
+    "urban_services/transport_infrastructure",
+    "urban_services/utilities_and_energy",
+    "urban_services/industry_and_agriculture"
+  ]
+}

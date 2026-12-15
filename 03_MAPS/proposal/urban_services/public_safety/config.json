@@ -1,0 +1,10 @@
+{
+  "id": "public_safety",
+  "title": "Экстренные службы",
+  "category": "urban_services",
+  "layers": [
+    "police",
+    "fire_station",
+    "emergency"
+  ]
+}

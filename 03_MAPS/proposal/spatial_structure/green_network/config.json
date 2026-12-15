@@ -1,0 +1,14 @@
+{
+  "id": "green_network",
+  "title": "Водно-зелёный каркас",
+  "category": "spatial_structure",
+  "layers": [
+    "forest",
+    "park",
+    "river",
+    "water",
+    "embankment",
+    "beach",
+    "landuse"
+  ]
+}

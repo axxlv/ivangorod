@@ -1,0 +1,11 @@
+{
+  "id": "food_services",
+  "title": "Общественное питание",
+  "category": "urban_services",
+  "layers": [
+    "cafe",
+    "restaurant",
+    "bar",
+    "bakery"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "industry_and_agriculture",
+  "title": "Промышленность и сельское хозяйство",
+  "category": "urban_services",
+  "layers": [
+    "engineering",
+    "construction",
+    "chemical",
+    "food_industry",
+    "light_industry",
+    "farmland"
+  ]
+}

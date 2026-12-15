@@ -1,0 +1,11 @@
+{
+  "id": "sports",
+  "title": "Спорт",
+  "category": "urban_services",
+  "layers": [
+    "pitch",
+    "stadium",
+    "sport_centre",
+    "swimming_pool"
+  ]
+}

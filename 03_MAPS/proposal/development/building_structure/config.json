@@ -1,0 +1,8 @@
+{
+  "id": "building_structure",
+  "title": "Существующие и новые здания",
+  "category": "development",
+  "layers": [
+    "building"
+  ]
+}

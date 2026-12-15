@@ -1,0 +1,15 @@
+{
+  "id": "retail",
+  "title": "Торговля",
+  "category": "urban_services",
+  "layers": [
+    "convenience",
+    "supermarket",
+    "mall",
+    "marketplace",
+    "clothes",
+    "electronic",
+    "houseware",
+    "outpost"
+  ]
+}

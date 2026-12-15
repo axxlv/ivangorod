@@ -1,0 +1,8 @@
+{
+  "id": "building_floor_area",
+  "title": "Суммарная площадь этажей",
+  "category": "development",
+  "layers": [
+    "building"
+  ]
+}

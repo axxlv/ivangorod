@@ -1,0 +1,12 @@
+{
+  "id": "transport_infrastructure",
+  "title": "Транспорт",
+  "category": "urban_services",
+  "layers": [
+    "bus_stop",
+    "train_station",
+    "train_building",
+    "parking",
+    "fuel"
+  ]
+}

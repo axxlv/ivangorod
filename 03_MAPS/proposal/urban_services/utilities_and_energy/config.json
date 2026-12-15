@@ -1,0 +1,14 @@
+{
+  "id": "utilities_and_energy",
+  "title": "Энергетика и коммунальное хозяйство",
+  "category": "urban_services",
+  "layers": [
+    "hydroelectric_pp",
+    "substation",
+    "boilerhouse",
+    "cell_tower",
+    "pumping_station",
+    "water_works",
+    "wastewater_plant"
+  ]
+}

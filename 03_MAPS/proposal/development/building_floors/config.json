@@ -1,0 +1,8 @@
+{
+  "id": "building_floors",
+  "title": "Этажность застройки",
+  "category": "development",
+  "layers": [
+    "building"
+  ]
+}

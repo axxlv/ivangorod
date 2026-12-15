@@ -1,0 +1,823 @@
+{
+  "background": "#ffffff",
+  "selection": "#5A5A5A",
+  "radiusMeters": 250,
+  "pointRadius": 3.6,
+  "base": {
+    "boundary": {
+      "fill": "#fffef9",
+      "stroke": "#777974",
+      "width": 1.3,
+      "opacity": 1
+    },
+    "landuse": {
+      "fill": "#e6e2d9",
+      "stroke": "#cfcdc5",
+      "width": 0.4,
+      "opacity": 0.55
+    },
+    "blocks": {
+      "fill": "transparent",
+      "stroke": "#b9b5ab",
+      "width": 0.8,
+      "opacity": 0.8
+    },
+    "river": {
+      "fill": "#b2cbd6",
+      "stroke": "#99b7c5",
+      "width": 0.5,
+      "opacity": 1
+    },
+    "water": {
+      "fill": "#b2cbd6",
+      "stroke": "#99b7c5",
+      "width": 0.5,
+      "opacity": 1
+    },
+    "roads": {
+      "stroke": "#928d84",
+      "width": 1.2,
+      "opacity": 0.85
+    },
+    "railways": {
+      "stroke": "#454744",
+      "width": 1.6,
+      "dash": [
+        5,
+        3
+      ],
+      "opacity": 1
+    },
+    "building": {
+      "fill": "#777871",
+      "stroke": "#505450",
+      "width": 0.4,
+      "opacity": 0.9
+    }
+  },
+  "serviceColors": {
+    "education": "#ab594b",
+    "healthcare": "#597e99",
+    "public_safety": "#b06b2d",
+    "government_and_social_support": "#88679a",
+    "culture_and_heritage": "#87604a",
+    "sports": "#407e80",
+    "nature_and_recreation": "#568263",
+    "retail": "#aa7653",
+    "food_services": "#b64d65",
+    "everyday_services": "#746895",
+    "accommodation": "#52678b",
+    "transport_infrastructure": "#496577",
+    "utilities_and_energy": "#827945",
+    "industry_and_agriculture": "#91605e"
+  },
+  "labels": {
+    "boundary": "Граница города",
+    "landuse": "Функциональные зоны",
+    "blocks": "Кварталы",
+    "river": "Река",
+    "water": "Водоёмы",
+    "roads": "Дороги",
+    "railways": "Железная дорога",
+    "building": "Здания",
+    "bakery": "Булочная",
+    "bank": "Отделение банка",
+    "bar": "Бар",
+    "beach": "Пляж",
+    "beauty": "Салон красоты",
+    "boilerhouse": "Котельная",
+    "bus_stop": "Остановка",
+    "cafe": "Кафе",
+    "cell_tower": "Вышка связи",
+    "cemetery": "Кладбище",
+    "chemical": "Объект химической промышленности",
+    "clothes": "Одежда и обувь",
+    "college": "Колледж",
+    "community_centre": "Культурные центры и клубы",
+    "construction": "Объект строительной промышленности",
+    "convenience": "Продукты (магазин у дома)",
+    "dentist": "Стоматологическая клиника",
+    "electronic": "Бытовая техника",
+    "embankment": "Набережная",
+    "emergency": "Станция скорой медицинской помощи",
+    "engineering": "Машиностроение и электроника",
+    "extra_education": "Дополнительное образование",
+    "farmland": "Сельскохозяйственное поле",
+    "fire_station": "Пожарная часть",
+    "food_industry": "Объект пищевой промышленности",
+    "forest": "Лес",
+    "fuel": "Автозаправочная станция",
+    "hairdresser": "Парикмахерская",
+    "historic": "Памятник",
+    "hospital": "Больница",
+    "hostel": "Хостел",
+    "hotel": "Гостиница",
+    "household": "Бытовые услуги",
+    "houseware": "Хозяйственные товары",
+    "hydroelectric_pp": "Гидроэлектростанция",
+    "kindergarten": "Детский сад",
+    "lawyer": "Юридические услуги",
+    "library": "Библиотека",
+    "light_industry": "Объект легкой промышленности",
+    "mall": "Торгово-развлекательный центр",
+    "marketplace": "Рынок",
+    "mfz": "МФЦ",
+    "museum": "Музей",
+    "orphanage": "Детский дом-интернат",
+    "outpost": "Пункт выдачи",
+    "park": "Парк",
+    "parking": "Парковка",
+    "pharmacy": "Аптека",
+    "pitch": "Спортивная площадка",
+    "playground": "Детская площадка",
+    "police": "Полицейский участок",
+    "polyclinic": "Поликлиника",
+    "post_office": "Почтовое отделение",
+    "pumping_station": "Насосная станция",
+    "recruitment": "Государственные услуги",
+    "rehabilitation": "Реабилитационный сервис",
+    "religion": "Религиозный объект",
+    "restaurant": "Ресторан",
+    "school": "Школа",
+    "sport_centre": "Спортивный зал",
+    "stadium": "Стадион",
+    "substation": "Трансформаторная подстанция",
+    "supermarket": "Супермаркет",
+    "swimming_pool": "Бассейн",
+    "train_building": "Железнодорожный вокзал",
+    "train_station": "Железнодорожная станция",
+    "university": "Высшее образование и учебные центры",
+    "veterinary": "Ветеринарная клиника",
+    "wastewater_plant": "Очистное сооружение",
+    "water_works": "Водозаборное сооружение",
+    "women_clinic": "Женская консультация"
+  },
+  "theme": [
+    "#d9b8a6",
+    "#a8c1ad",
+    "#a6bbce",
+    "#e2c883",
+    "#beabbc",
+    "#b3b0a1",
+    "#7aa8a6",
+    "#c78c75",
+    "#b49468",
+    "#8198af",
+    "#c786a3",
+    "#96a55f",
+    "#81b6ce",
+    "#d18b51",
+    "#ae9acc",
+    "#719981",
+    "#ded991",
+    "#7a8a9e",
+    "#b47979",
+    "#92aaba",
+    "#9c9172"
+  ],
+  "ramp": [
+    "#EDC991",
+    "#DF9148",
+    "#C55635",
+    "#94334B",
+    "#522345"
+  ],
+  "serviceStyles": {
+    "Point": {
+      "stroke": "#ffffff",
+      "width": 1,
+      "opacity": 0.97
+    },
+    "Polygon": {
+      "width": 0.9,
+      "opacity": 0.55
+    },
+    "LineString": {
+      "width": 1.5,
+      "opacity": 0.95
+    }
+  },
+  "contextOpacity": 0.52,
+  "layerStyles": {
+    "forest": {
+      "fill": "#a6bb9b",
+      "stroke": "#80967b"
+    },
+    "farmland": {
+      "fill": "#d6c6a9",
+      "stroke": "#bcad94"
+    },
+    "park": {
+      "fill": "#83aa88",
+      "stroke": "#57805e"
+    }
+  },
+  "navigation": {
+    "padding": 0.93,
+    "maxZoom": 160,
+    "margin": 0.05
+  },
+  "tiles": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    "opacity": 0.68,
+    "maxZoom": 18
+  },
+  "planBounds": [
+    3137272.295793,
+    8255600,
+    3145192.295793,
+    8266801.142857
+  ],
+  "profiles": {
+    "02": [
+      {
+        "id": "boundary",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "farmland",
+        "fill": "#F3EBD2"
+      },
+      {
+        "id": "forest",
+        "fill": "#D0D8C4"
+      },
+      {
+        "id": "park",
+        "fill": "#B5C1A4"
+      },
+      {
+        "id": "mask",
+        "fill": "#FFFFFF",
+        "source": "boundary",
+        "blend": "source-over",
+        "opacity": 1
+      },
+      {
+        "id": "river",
+        "fill": "#B1CACF"
+      },
+      {
+        "id": "water",
+        "fill": "#B1CACF"
+      },
+      {
+        "id": "roads",
+        "stroke": "#B2B2B2",
+        "width": 0.78
+      },
+      {
+        "id": "railways",
+        "stroke": "#616161",
+        "width": 0.82,
+        "dash": [
+          5,
+          2
+        ]
+      },
+      {
+        "id": "cemetery",
+        "fill": "#D0BDA9"
+      },
+      {
+        "id": "food_industry",
+        "fill": "#D0D0D0"
+      },
+      {
+        "id": "engineering",
+        "fill": "#D0D0D0"
+      },
+      {
+        "id": "chemical",
+        "fill": "#D0D0D0"
+      },
+      {
+        "id": "construction",
+        "fill": "#D0D0D0"
+      },
+      {
+        "id": "light_industry",
+        "fill": "#D0D0D0"
+      },
+      {
+        "id": "insert",
+        "stroke": "#A42323",
+        "width": 1.13,
+        "source": null
+      },
+      {
+        "id": "red",
+        "fill": "#EAB69F",
+        "source": "building",
+        "match": "added"
+      },
+      {
+        "id": "gray",
+        "fill": "#A7A7A7",
+        "source": "building",
+        "match": "shared"
+      },
+      {
+        "id": "border",
+        "stroke": "#5A5A5A",
+        "width": 1.89,
+        "dash": [
+          7.56,
+          3.78
+        ],
+        "round": true,
+        "source": "boundary"
+      }
+    ],
+    "01": [
+      {
+        "id": "boundary",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "park",
+        "fill": "#E5E5E5"
+      },
+      {
+        "id": "forest",
+        "fill": "#E5E5E5"
+      },
+      {
+        "id": "farmland",
+        "fill": "#F6F6F6"
+      },
+      {
+        "id": "mask",
+        "fill": "#333638",
+        "source": "boundary",
+        "blend": "multiply",
+        "opacity": 0.51
+      },
+      {
+        "id": "building",
+        "fill": "#A7A7A7"
+      },
+      {
+        "id": "river",
+        "fill": "#8B8B8B"
+      },
+      {
+        "id": "water",
+        "fill": "#8B8B8B"
+      },
+      {
+        "id": "railways",
+        "stroke": "#616161",
+        "width": 0.82,
+        "dash": [
+          5,
+          2
+        ]
+      },
+      {
+        "id": "roads",
+        "stroke": "#B2B2B2",
+        "width": 0.78
+      },
+      {
+        "id": "border",
+        "stroke": "#5A5A5A",
+        "width": 1.89,
+        "dash": [
+          7.56,
+          3.78
+        ],
+        "round": true,
+        "source": "boundary"
+      }
+    ]
+  },
+  "areas": {
+    "1": {
+      "description": "Жильё, школы, торговый центр и парк культуры и отдыха.",
+      "point": [
+        28.223723,
+        59.385557
+      ]
+    },
+    "2": {
+      "description": "Прогулочный маршрут вдоль берега и площадка дата-центра.",
+      "point": [
+        28.211553,
+        59.369028
+      ]
+    },
+    "3": {
+      "description": "Новый корпус детского сада в центре города.",
+      "point": [
+        28.21512,
+        59.371536
+      ]
+    },
+    "4": {
+      "description": "Малоэтажные дома, начальная школа, детский сад и магазин.",
+      "point": [
+        28.229196,
+        59.370257
+      ]
+    },
+    "5": {
+      "description": "Производственные корпуса и учебный центр.",
+      "point": [
+        28.226969,
+        59.363883
+      ]
+    },
+    "6": {
+      "description": "Музей, выставочный зал, аптека и заведения общественного питания.",
+      "point": [
+        28.203864,
+        59.356983
+      ]
+    },
+    "7": {
+      "point": [
+        28.211339343579795,
+        59.354174631362646
+      ],
+      "description": "Учебные корпуса, общежития, библиотека и спортивный зал."
+    },
+    "8": {
+      "point": [
+        28.216741200133317,
+        59.35667801787216
+      ],
+      "description": "Среднеэтажная жилая застройка, две школы, два детских сада и магазины."
+    },
+    "9": {
+      "point": [
+        28.219932547298182,
+        59.35245815743812
+      ],
+      "description": "Глэмпинг с гостевыми домиками, кафе и спортивной площадкой."
+    }
+  },
+  "status": {
+    "field": "project_status",
+    "values": {},
+    "muted": 0.72,
+    "compareGeometry": true,
+    "ring": "#432F25"
+  },
+  "attributeAliases": {},
+  "serviceOverrides": {
+    "kindergarten": {
+      "color": "#B35A3E"
+    },
+    "school": {
+      "color": "#377F78"
+    },
+    "extra_education": {
+      "color": "#90619A"
+    },
+    "college": {
+      "color": "#B37A2F"
+    },
+    "university": {
+      "color": "#45638B"
+    },
+    "hospital": {
+      "color": "#B37A2F"
+    },
+    "polyclinic": {
+      "color": "#45638B"
+    },
+    "dentist": {
+      "color": "#A04668"
+    },
+    "pharmacy": {
+      "color": "#618035"
+    },
+    "women_clinic": {
+      "color": "#766251"
+    },
+    "rehabilitation": {
+      "color": "#B25842"
+    },
+    "police": {
+      "color": "#618035"
+    },
+    "fire_station": {
+      "color": "#766251"
+    },
+    "emergency": {
+      "color": "#B25842"
+    },
+    "mfz": {
+      "color": "#377F78"
+    },
+    "recruitment": {
+      "color": "#90619A"
+    },
+    "orphanage": {
+      "color": "#B37A2F"
+    },
+    "museum": {
+      "color": "#45638B"
+    },
+    "library": {
+      "color": "#A04668"
+    },
+    "community_centre": {
+      "color": "#618035"
+    },
+    "historic": {
+      "color": "#766251"
+    },
+    "religion": {
+      "color": "#B25842"
+    },
+    "cemetery": {
+      "color": "#377F78"
+    },
+    "pitch": {
+      "color": "#766251"
+    },
+    "stadium": {
+      "color": "#B25842"
+    },
+    "sport_centre": {
+      "color": "#377F78"
+    },
+    "swimming_pool": {
+      "color": "#90619A"
+    },
+    "park": {
+      "color": "#90619A"
+    },
+    "forest": {
+      "color": "#B37A2F"
+    },
+    "beach": {
+      "color": "#45638B"
+    },
+    "embankment": {
+      "color": "#A04668"
+    },
+    "playground": {
+      "color": "#618035"
+    },
+    "convenience": {
+      "color": "#A04668"
+    },
+    "supermarket": {
+      "color": "#618035"
+    },
+    "mall": {
+      "color": "#766251"
+    },
+    "marketplace": {
+      "color": "#B25842"
+    },
+    "clothes": {
+      "color": "#377F78"
+    },
+    "electronic": {
+      "color": "#90619A"
+    },
+    "houseware": {
+      "color": "#B37A2F"
+    },
+    "outpost": {
+      "color": "#45638B"
+    },
+    "cafe": {
+      "color": "#B25842"
+    },
+    "restaurant": {
+      "color": "#377F78"
+    },
+    "bar": {
+      "color": "#90619A"
+    },
+    "bakery": {
+      "color": "#B37A2F"
+    },
+    "household": {
+      "color": "#B37A2F"
+    },
+    "beauty": {
+      "color": "#45638B"
+    },
+    "hairdresser": {
+      "color": "#A04668"
+    },
+    "bank": {
+      "color": "#618035"
+    },
+    "post_office": {
+      "color": "#766251"
+    },
+    "lawyer": {
+      "color": "#B25842"
+    },
+    "veterinary": {
+      "color": "#377F78"
+    },
+    "hotel": {
+      "color": "#618035"
+    },
+    "hostel": {
+      "color": "#766251"
+    },
+    "bus_stop": {
+      "color": "#126E87"
+    },
+    "parking": {
+      "color": "#45638B"
+    },
+    "fuel": {
+      "color": "#A04668"
+    },
+    "train_building": {
+      "color": "#618035"
+    },
+    "train_station": {
+      "color": "#766251"
+    },
+    "hydroelectric_pp": {
+      "color": "#45638B"
+    },
+    "substation": {
+      "color": "#A04668"
+    },
+    "boilerhouse": {
+      "color": "#618035"
+    },
+    "cell_tower": {
+      "color": "#766251"
+    },
+    "pumping_station": {
+      "color": "#B25842"
+    },
+    "water_works": {
+      "color": "#377F78"
+    },
+    "wastewater_plant": {
+      "color": "#90619A"
+    },
+    "engineering": {
+      "color": "#766251"
+    },
+    "construction": {
+      "color": "#B25842"
+    },
+    "chemical": {
+      "color": "#377F78"
+    },
+    "food_industry": {
+      "color": "#90619A"
+    },
+    "light_industry": {
+      "color": "#B37A2F"
+    },
+    "farmland": {
+      "color": "#45638B"
+    }
+  },
+  "icons": {
+    "kindergarten": "M5 20V12H13V20ZM13 20V9H20V20ZM12 9L16.5 3L21 9ZM9 8A3 3 0 1 1 3 8A3 3 0 1 1 9 8",
+    "school": "M3 21V10L12 5L21 10V21ZM12 5V2H17V5H12M9 21V14H15V21M6 12V14M18 12V14",
+    "extra_education": "M3 6Q8 5 12 9Q16 5 21 6V19Q16 18 12 21Q8 18 3 19ZM12 9V21M12 2V4M6 2L8 4M18 2L16 4",
+    "college": "M4 3H20V21H4ZM9 3V21M13 8H16M13 12H16",
+    "university": "M2 9L12 4L22 9L12 14ZM6 12V17Q12 21 18 17V12M22 9V17",
+    "hospital": "M9 3H15V9H21V15H15V21H9V15H3V9H9Z",
+    "polyclinic": "M4 3V10Q4 16 10 16T16 10V3M4 3H6M16 3H14M10 16Q10 22 16 21T21 13M21 13a2 2 0 1 0-4 0a2 2 0 1 0 4 0",
+    "dentist": "M12 5C3 0 2 8 5 13L7 20Q9 23 10 17Q12 10 14 17Q15 23 17 20L19 13C22 8 21 0 12 5Z",
+    "pharmacy": "M5 12L12 5C18 -1 25 6 19 12L12 19C6 25 -1 18 5 12ZM8 9L15 16",
+    "women_clinic": "M12 20C9 17 2 12 3 7Q5 1 12 6Q19 1 21 7C22 12 15 17 12 20ZM9 11H15M12 8V14",
+    "rehabilitation": "M12 5a2 2 0 1 0 0 -.1M12 8V14H18L21 20M12 11H17M8 10A6 6 0 1 0 15 18",
+    "police": "M12 2L21 6V11Q21 17 12 22Q3 17 3 11V6ZM8 12L11 15L17 9",
+    "fire_station": "M11 2C14 9 3 9 5 16C8 25 23 22 19 11L16 7L15 12Q15 5 11 2ZM10 20Q8 17 12 13Q17 19 14 20",
+    "emergency": "M2 6H14V17H2ZM14 10H19L22 14V17H14M5 18a2 2 0 1 0 4 0M16 18a2 2 0 1 0 4 0M6 11H10M8 9V13",
+    "mfz": "M3 5H21V19H3ZM7 9H10V12H7ZM14 10H18M6 16H18",
+    "recruitment": "M3 8H21V21H3ZM8 8V4H16V8M3 13Q12 17 21 13M12 13V16",
+    "orphanage": "M2 11L12 3L22 11M5 10V21H19V10M12 17Q5 11 12 12Q19 11 12 17",
+    "museum": "M2 9L12 3L22 9ZM5 12V18M10 12V18M15 12V18M20 12V18M2 21H22",
+    "library": "M3 4H8V20H3ZM8 6H13V20H8ZM14 6L18 5L22 19L18 20Z",
+    "community_centre": "M2 4H22V20H2ZM3 5Q12 8 4 15M21 5Q12 8 20 15M8 17H16",
+    "historic": "M3 21H21M6 21V17H18V21M9 17L10 5L12 2L14 5L15 17Z",
+    "religion": "M12 2V8M9 5H15M6 13Q6 10 12 8Q18 10 18 13ZM5 13V21H19V13M10 21V17H14V21",
+    "cemetery": "M3 21H21M6 21V9A6 6 0 0 1 18 9V21M9 10H15M12 7V15",
+    "pitch": "M2 5H22V19H2ZM12 5V19M15 12a3 3 0 1 0-6 0a3 3 0 1 0 6 0M2 9H5V15H2M22 9H19V15H22",
+    "stadium": "M3 9C3 2 21 2 21 9S3 16 3 9ZM3 9L5 17Q12 22 19 17L21 9M9 14V18M15 14V18",
+    "sport_centre": "M2 10V14M5 7V17M8 9V15M8 12H16M16 9V15M19 7V17M22 10V14",
+    "swimming_pool": "M3 16Q5 14 8 16T14 16T21 16M3 20Q5 18 8 20T14 20T21 20M7 14V5Q7 2 10 3M15 14V5Q15 2 18 3M7 8H15M7 12H15",
+    "park": "M12 21V14M7 16Q1 14 5 9Q5 2 12 3Q19 2 19 9Q23 14 17 16ZM8 21H16",
+    "forest": "M9 3L3 12H6L2 17H16L12 12H15ZM9 17V21M16 4L21 12H18L22 17H19M17 17V21",
+    "beach": "M3 10Q11 -3 21 10ZM12 10L8 21M3 21H21M8 10Q12 0 16 10",
+    "embankment": "M3 5H21M5 5V14M12 5V14M19 5V14M2 14H22M3 19Q6 16 9 19T15 19T21 19",
+    "playground": "M3 21L8 4H16L21 21M11 5V15M15 5V15M9 15H17V18H9Z",
+    "convenience": "M3 10L5 4H19L21 10Q18 14 15 10Q12 14 9 10Q6 14 3 10ZM5 12V21H19V12M9 21V16H14V21",
+    "supermarket": "M2 4H5L8 16H19L22 8H6M10 20H11M17 20H18M11 9V13M16 9V13",
+    "mall": "M5 8H19L21 21H3ZM9 10V6A3 3 0 0 1 15 6V10",
+    "marketplace": "M2 11H22L19 20H5ZM7 11L11 4M17 11L13 4M9 14V17M15 14V17",
+    "clothes": "M8 4Q12 9 16 4L22 8L19 12L17 11V21H7V11L5 12L2 8Z",
+    "electronic": "M3 4H21V16H3ZM12 16V20M7 20H17",
+    "houseware": "M4 10H20V18Q12 22 4 18ZM2 12H4M20 12H22M4 7H20M10 4H14",
+    "outpost": "M3 7L12 3L21 7V17L12 21L3 17ZM3 7L12 12L21 7M12 12V21M8 5L16 9",
+    "cafe": "M3 8H16V13Q16 18 10 18H9Q3 18 3 13ZM16 9Q24 8 20 13L16 14M3 21H20M7 3V5M12 3V5",
+    "restaurant": "M3 3V9Q6 14 9 9V3M6 3V21M18 21V3Q13 7 14 14H18",
+    "bar": "M3 4H21L12 14ZM12 14V21M8 21H16M8 9H16",
+    "bakery": "M5 20V12C-2 8 5 3 9 4Q13 1 17 4Q25 7 19 12V20ZM9 7L11 10M14 6L16 9",
+    "household": "M3 18L13 8Q12 3 17 3L15 7L18 10L22 7Q22 13 16 13L7 22Z",
+    "beauty": "M12 21Q1 19 2 9Q10 10 12 21Q14 10 22 9Q23 19 12 21ZM8 10L12 3L16 10",
+    "hairdresser": "M9 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0M21 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0M8 15L19 3M16 15L5 3",
+    "bank": "M3 7H21V20H3ZM3 11H21M7 16H11M15 16H17",
+    "post_office": "M2 5H22V19H2ZM2 6L12 14L22 6",
+    "lawyer": "M12 3V21M7 21H17M4 6H20M5 6L2 14H8ZM19 6L16 14H22Z",
+    "veterinary": "M6 16Q12 5 18 16Q20 22 12 19Q4 22 6 16ZM4 10V8M9 7V4M15 7V4M20 10V8",
+    "hotel": "M3 5V21M3 16H21V21M3 13H21V16M11 13V8H18Q21 8 21 13M6 9H8V11H6Z",
+    "hostel": "M4 3V21M20 3V21M4 9H20M4 18H20M7 6H10M7 15H10M14 9V18",
+    "bus_stop": "M5 19V6Q5 3 12 3T19 6V19ZM5 12H19M8 15H9M15 15H16M7 19V21M17 19V21M8 6H16",
+    "parking": "M4 3H20V21H4ZM9 17V7H13A3 3 0 1 1 13 13H9",
+    "fuel": "M3 21H14M5 21V4H14V21M5 10H14M14 13Q17 12 17 17T21 17V9L18 5",
+    "train_building": "M2 10L12 3L22 10M4 10V21H20V10M9 21V14H15V21M12 8V10",
+    "train_station": "M6 16V5Q12 2 18 5V16ZM6 11H18M9 13H10M14 13H15M9 16L4 22M15 16L20 22M7 20H17",
+    "hydroelectric_pp": "M3 4H21L17 15H7ZM3 19Q6 16 9 19T15 19T21 19M13 6L10 10H14L11 14",
+    "substation": "M14 2L4 14H11L10 22L20 9H13Z",
+    "boilerhouse": "M4 20V9H16V20ZM8 9V3H12V9M16 12H20V20H16M8 16Q9 12 11 14T12 17",
+    "cell_tower": "M8 21L12 9L16 21M9 17H15M7 4Q3 8 7 12M17 4Q21 8 17 12M11 8H13",
+    "pumping_station": "M2 9H9V5H15V9H22V15H15V19H9V15H2ZM12 5V2M9 2H15",
+    "water_works": "M12 2Q-4 21 12 21Q28 21 12 2ZM8 14Q8 17 11 17",
+    "wastewater_plant": "M3 4H21L15 12V17L9 20V12ZM7 8H17",
+    "engineering": "M3 20V9L9 13V9L15 13L16 4H20L21 20ZM6 16H7M11 16H12M16 16H17",
+    "construction": "M6 21V3L21 8H2L6 3M10 8V21M3 21H13M18 8V15Q18 18 15 16",
+    "chemical": "M9 3H15M10 3V10L4 20H20L14 10V3M8 14H16",
+    "food_industry": "M12 21V6M12 11Q5 11 5 4Q12 4 12 11ZM12 17Q19 17 19 10Q12 10 12 17Z",
+    "light_industry": "M6 3H18M6 21H18M8 3V21M16 3V21M8 9L16 6M8 14L16 11M8 19L16 16",
+    "farmland": "M2 20Q12 10 22 10M9 20Q15 14 22 14M16 20L22 18M2 10L8 13M2 15L5 16M14 7A4 4 0 0 0 6 7Z"
+  },
+  "districts": {
+    "path": "01_SOURCE_DATA/masterplan/base/change_boundaries.geojson",
+    "color": "#893E35",
+    "width": 1.05,
+    "south": "03_MAPS/master_plan/south.geojson"
+  },
+  "zoning": {
+    "Акватории": "#344547",
+    "Леса": "#A2B6A5",
+    "Зона природных ландшафтов": "#A2B6A5",
+    "Зоны отдыха": "#697D71",
+    "Озеленённые территории общего пользования": "#697D71",
+    "Зоны с/х использования": "#E3D9CB",
+    "СНТ": "#F0D8AD",
+    "Индивидуальные жилые дома": "#ECBF8E",
+    "Малоэтажные многоквартирные дома": "#DE9F72",
+    "Среднеэтажные жилые дома": "#C97350",
+    "Многоэтажные жилые дома": "#BC4050",
+    "Зона исторической застройки": "#594746",
+    "Зона ритуального назначения (кладбище)": "#6D6D6D",
+    "Многофункциональная общественно-деловая зона": "#45636D",
+    "Специализированная общественная застройка": "#B5C7CC",
+    "Транспортная инфраструктура": "#343434",
+    "Инженерная инфраструктура": "#686868",
+    "Коммунально-складская зона": "#C9C9C9",
+    "Производственные зоны": "#C9C9C9",
+    "Режимные территории": "#60242B",
+    "Без назначения": "#EFEDE8"
+  },
+  "transport": {
+    "федеральная": {
+      "stroke": "#A14235",
+      "width": 1.55,
+      "title": "Федеральная дорога"
+    },
+    "местная": {
+      "stroke": "#798781",
+      "width": 0.8,
+      "title": "Местные дороги"
+    },
+    "rail": {
+      "stroke": "#39383E",
+      "width": 1,
+      "dash": [
+        6,
+        3
+      ],
+      "title": "Железнодорожные пути"
+    },
+    "new": {
+      "stroke": "#D85822",
+      "width": 1.35,
+      "title": "Новые дороги"
+    }
+  },
+  "green": {
+    "forest": "#C8CEB2",
+    "park": "#98A57A",
+    "river": "#94BABB",
+    "water": "#94BABB",
+    "embankment": "#DA884F",
+    "beach": "#DFBF89",
+    "Зона природных ландшафтов": "#E3E4CF",
+    "Озеленённые территории общего пользования": "#B3BD96",
+    "Зоны отдыха": "#D1D6AF"
+  },
+  "newBuilding": "#EAB69F"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "education",
+  "title": "Образование",
+  "category": "urban_services",
+  "layers": [
+    "kindergarten",
+    "school",
+    "extra_education",
+    "college",
+    "university"
+  ]
+}

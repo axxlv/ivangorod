@@ -1,0 +1,14 @@
+{
+  "id": "everyday_services",
+  "title": "Бытовые и финансовые услуги",
+  "category": "urban_services",
+  "layers": [
+    "household",
+    "beauty",
+    "hairdresser",
+    "bank",
+    "post_office",
+    "lawyer",
+    "veterinary"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nature_and_recreation",
+  "title": "Природа и отдых",
+  "category": "urban_services",
+  "layers": [
+    "park",
+    "forest",
+    "beach",
+    "embankment",
+    "playground",
+    "river",
+    "water"
+  ]
+}

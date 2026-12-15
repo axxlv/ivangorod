@@ -1,0 +1,13 @@
+{
+  "id": "healthcare",
+  "title": "Здравоохранение",
+  "category": "urban_services",
+  "layers": [
+    "hospital",
+    "polyclinic",
+    "dentist",
+    "pharmacy",
+    "women_clinic",
+    "rehabilitation"
+  ]
+}
