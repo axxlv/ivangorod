@@ -1,0 +1,31 @@
+{
+  "id": "urbanomy_effects",
+  "title": "Влияние на соседей",
+  "layers": [
+    {
+      "id": "urbanomy_effects_layer",
+      "title": "Изменяемый квартал",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "Потери от 10 млн ₽": "#963e40",
+        "Потери до 10 млн ₽": "#d98060",
+        "Без изменений": "#dedbd1",
+        "Рост до 10 млн ₽": "#69b3a5",
+        "Рост свыше 10 млн ₽": "#146d70"
+      },
+      "fields": {
+        "row": "Квартал №",
+        "group": "Территория",
+        "own": "Внутри, млн ₽",
+        "percent": "Внутри, %",
+        "near": "У соседей, млн ₽",
+        "up": "С ростом",
+        "down": "Со снижением"
+      }
+    }
+  ]
+}

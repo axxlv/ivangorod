@@ -1,0 +1,61 @@
+{
+  "discount": 0.18,
+  "profiles": {
+    "residential": {
+      "cost_build": 45000,
+      "price_sale": 140000,
+      "construction_years": 3,
+      "sale_years": 4,
+      "opex_rate": 800,
+      "cost_demolition": 900
+    },
+    "business": {
+      "cost_build": 55000,
+      "rent_annual": 25000,
+      "rent_years": 15,
+      "construction_years": 3,
+      "opex_rate": 1300,
+      "cost_demolition": 900
+    },
+    "recreation": {
+      "cost_build": 25000,
+      "rent_annual": 7500,
+      "rent_years": 15,
+      "construction_years": 3,
+      "opex_rate": 1000,
+      "cost_demolition": 900
+    },
+    "special": {
+      "cost_build": 35000,
+      "rent_annual": 11000,
+      "rent_years": 15,
+      "construction_years": 3,
+      "opex_rate": 1500,
+      "cost_demolition": 900
+    },
+    "industrial": {
+      "cost_build": 38000,
+      "rent_annual": 14800,
+      "rent_years": 15,
+      "construction_years": 3,
+      "opex_rate": 700,
+      "cost_demolition": 900
+    },
+    "agriculture": {
+      "cost_build": 25000,
+      "rent_annual": 6500,
+      "rent_years": 15,
+      "construction_years": 3,
+      "opex_rate": 300,
+      "cost_demolition": 900
+    },
+    "transport": {
+      "cost_build": 18000,
+      "rent_annual": 8200,
+      "rent_years": 15,
+      "construction_years": 3,
+      "opex_rate": 600,
+      "cost_demolition": 900
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "urbanomy_value",
+  "title": "Стоимость земли",
+  "layers": [
+    {
+      "id": "urbanomy_value_layer",
+      "title": "Прогноз Urbanomy",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "До 1 тыс. ₽/м²": "#ebf2e7",
+        "1–2 тыс. ₽/м²": "#aad8cc",
+        "2–3 тыс. ₽/м²": "#5fa9a6",
+        "3–5 тыс. ₽/м²": "#296e80",
+        "Свыше 5 тыс. ₽/м²": "#273c62"
+      },
+      "fields": {
+        "row": "Квартал №",
+        "group": "Территория",
+        "area": "Земля, га",
+        "price": "Цена, ₽/м²",
+        "total": "Стоимость, млн ₽",
+        "delta": "К базе, млн ₽",
+        "function_ru": "Основная зона",
+        "services": "Сервисов",
+        "around": "У соседей до 500 м"
+      }
+    }
+  ]
+}

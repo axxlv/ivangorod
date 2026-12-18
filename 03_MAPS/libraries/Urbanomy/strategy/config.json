@@ -1,0 +1,29 @@
+{
+  "id": "urbanomy_strategy",
+  "title": "Цель развития",
+  "layers": [
+    {
+      "id": "urbanomy_strategy_layer",
+      "title": "Оценка территории",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "0 баллов": "#ebf2e7",
+        "До 25": "#aad8cc",
+        "Свыше 25 до 50": "#5fa9a6",
+        "Свыше 50 до 75": "#296e80",
+        "Свыше 75": "#273c62"
+      },
+      "fields": {
+        "row": "Квартал №",
+        "group": "Территория",
+        "score": "Территория, из 100",
+        "details": "Три оценки из 4",
+        "note": "Основание"
+      }
+    }
+  ]
+}

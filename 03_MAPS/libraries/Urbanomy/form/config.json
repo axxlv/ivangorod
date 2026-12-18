@@ -1,0 +1,33 @@
+{
+  "id": "urbanomy_form",
+  "title": "Этажность и использование",
+  "layers": [
+    {
+      "id": "urbanomy_form_layer",
+      "title": "Застройка",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "Нет зданий": "#dddcd5",
+        "До 1 этажа": "#aad8cc",
+        "Свыше 1 до 3": "#5fa9a6",
+        "Свыше 3 до 5": "#296e80",
+        "Более 5 этажей": "#273c62"
+      },
+      "fields": {
+        "row": "Квартал №",
+        "group": "Территория",
+        "n": "Здания",
+        "level": "Этажей в среднем",
+        "mx": "Максимум этажей",
+        "foot": "Пятно, м²",
+        "gfa": "Все этажи, м²",
+        "mxi": "Жильё, %",
+        "uses": "Зоны"
+      }
+    }
+  ]
+}

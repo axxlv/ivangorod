@@ -1,0 +1,32 @@
+{
+  "id": "urbanomy_finance",
+  "title": "Вложения в застройку",
+  "layers": [
+    {
+      "id": "urbanomy_finance_layer",
+      "title": "Воспроизводство фонда",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "Нет зданий": "#dcdcd7",
+        "До 100 млн ₽": "#aad8cc",
+        "100–300 млн ₽": "#5fa9a6",
+        "300–800 млн ₽": "#296e80",
+        "Свыше 800 млн ₽": "#273c62"
+      },
+      "fields": {
+        "row": "Квартал №",
+        "group": "Территория",
+        "cap": "Весь фонд, млн ₽",
+        "new": "Новые здания, млн ₽",
+        "n": "NPV фонда, млн ₽",
+        "rate": "IRR фонда, %",
+        "ret": "ROI фонда, %",
+        "pp": "Возврат, лет"
+      }
+    }
+  ]
+}

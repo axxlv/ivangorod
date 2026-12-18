@@ -1,3 +1,10 @@
 {
-  "maps": []
+  "maps": [
+    "value",
+    "form",
+    "finance",
+    "strategy",
+    "effects",
+    "example19"
+  ]
 }
