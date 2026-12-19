@@ -1,0 +1,27 @@
+{
+  "id": "blocksnet_school_provision",
+  "title": "Обеспеченность школами",
+  "layers": [
+    {
+      "id": "blocksnet_school_provision_layer",
+      "title": "Обеспеченность школами",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "0 (не обеспечен)": "#B75B43",
+        "0–1 (частично)": "#DFB45C",
+        "1 (обеспечен)": "#54857D",
+        "Нет спроса": "#D8D4CD"
+      },
+      "fields": {
+        "block_id": "Квартал",
+        "provision_strong": "Обеспеченность (сильная), доля",
+        "demand": "Спрос, мест",
+        "capacity": "Ёмкость, мест"
+      }
+    }
+  ]
+}

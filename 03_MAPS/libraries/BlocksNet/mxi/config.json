@@ -1,0 +1,26 @@
+{
+  "id": "blocksnet_mxi",
+  "title": "Смешанность землепользования (MXI)",
+  "layers": [
+    {
+      "id": "blocksnet_mxi_layer",
+      "title": "Индекс смешанности MXI",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "0 (монофункциональный)": "#d7d3cc",
+        "0–0.3 (низкая)": "#b7d7d0",
+        "0.3–0.6 (средняя)": "#5fa9a0",
+        "0.6–1.0 (высокая)": "#2f6f73",
+        "Нет данных": "#efeeea"
+      },
+      "fields": {
+        "block_id": "Квартал",
+        "mxi": "MXI (0–1)"
+      }
+    }
+  ]
+}
