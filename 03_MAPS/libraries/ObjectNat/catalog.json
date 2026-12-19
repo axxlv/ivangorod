@@ -1,3 +1,8 @@
 {
-  "maps": []
+  "maps": [
+    "coverage",
+    "provision",
+    "street_accessibility",
+    "stepped_accessibility"
+  ]
 }

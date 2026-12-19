@@ -1,0 +1,163 @@
+{
+  "id": "objectnat_coverage",
+  "title": "Зоны охвата услуг (15 мин, радиус 800 м)",
+  "indicators": false,
+  "layers": [
+    {
+      "id": "objectnat_coverage_graph",
+      "title": "Зоны доступности по графу, 15 мин",
+      "files": {
+        "existing": "existing/graph.geojson",
+        "masterplan": "masterplan/graph.geojson"
+      },
+      "color": "#B75B43"
+    },
+    {
+      "id": "objectnat_coverage_stepped",
+      "title": "Пошаговые зоны 0 / 5 / 10 / 15 мин",
+      "files": {
+        "existing": "existing/stepped.geojson",
+        "masterplan": "masterplan/stepped.geojson"
+      },
+      "field": "dist",
+      "colors": {
+        "0": "#54857D",
+        "5": "#6F9A7B",
+        "10": "#B75B43",
+        "15": "#8A3B2F"
+      },
+      "fields": {
+        "dist": "Порог, мин"
+      }
+    },
+    {
+      "id": "objectnat_coverage_radius",
+      "title": "Зоны прямого радиуса 800 м",
+      "files": {
+        "existing": "existing/radius.geojson",
+        "masterplan": "masterplan/radius.geojson"
+      },
+      "color": "#004466"
+    },
+    {
+      "id": "objectnat_coverage_service_healthcare",
+      "title": "Объекты: Здравоохранение",
+      "group": "Здравоохранение",
+      "files": {
+        "existing": "existing/service_healthcare.geojson",
+        "masterplan": "masterplan/service_healthcare.geojson"
+      },
+      "color": "#B75B43",
+      "fields": {
+        "service_name": "Название сервиса",
+        "service_type": "Категория",
+        "capacity": "Вместимость"
+      }
+    },
+    {
+      "id": "objectnat_coverage_service_education",
+      "title": "Объекты: Образование",
+      "group": "Образование",
+      "files": {
+        "existing": "existing/service_education.geojson",
+        "masterplan": "masterplan/service_education.geojson"
+      },
+      "color": "#54857D",
+      "fields": {
+        "service_name": "Название сервиса",
+        "service_type": "Категория",
+        "capacity": "Вместимость"
+      }
+    },
+    {
+      "id": "objectnat_coverage_service_transport",
+      "title": "Объекты: Транспорт",
+      "group": "Транспорт",
+      "files": {
+        "existing": "existing/service_transport.geojson",
+        "masterplan": "masterplan/service_transport.geojson"
+      },
+      "color": "#004466",
+      "fields": {
+        "service_name": "Название сервиса",
+        "service_type": "Категория",
+        "capacity": "Вместимость"
+      }
+    },
+    {
+      "id": "objectnat_coverage_service_retail",
+      "title": "Объекты: Торговля и услуги",
+      "group": "Торговля и услуги",
+      "files": {
+        "existing": "existing/service_retail.geojson",
+        "masterplan": "masterplan/service_retail.geojson"
+      },
+      "color": "#D9A441",
+      "fields": {
+        "service_name": "Название сервиса",
+        "service_type": "Категория",
+        "capacity": "Вместимость"
+      }
+    },
+    {
+      "id": "objectnat_coverage_service_food",
+      "title": "Объекты: Общественное питание",
+      "group": "Общественное питание",
+      "files": {
+        "existing": "existing/service_food.geojson",
+        "masterplan": "masterplan/service_food.geojson"
+      },
+      "color": "#CA3F16",
+      "fields": {
+        "service_name": "Название сервиса",
+        "service_type": "Категория",
+        "capacity": "Вместимость"
+      }
+    },
+    {
+      "id": "objectnat_coverage_service_culture",
+      "title": "Объекты: Культура, спорт и отдых",
+      "group": "Культура, спорт и отдых",
+      "files": {
+        "existing": "existing/service_culture.geojson",
+        "masterplan": "masterplan/service_culture.geojson"
+      },
+      "color": "#6F9A7B",
+      "fields": {
+        "service_name": "Название сервиса",
+        "service_type": "Категория",
+        "capacity": "Вместимость"
+      }
+    },
+    {
+      "id": "objectnat_coverage_service_utilities",
+      "title": "Объекты: Коммунальное хозяйство",
+      "group": "Коммунальное хозяйство",
+      "files": {
+        "existing": "existing/service_utilities.geojson",
+        "masterplan": "masterplan/service_utilities.geojson"
+      },
+      "color": "#7C6C8F",
+      "fields": {
+        "service_name": "Название сервиса",
+        "service_type": "Категория",
+        "capacity": "Вместимость"
+      }
+    },
+    {
+      "id": "objectnat_coverage_service_other",
+      "title": "Объекты: Прочие объекты",
+      "group": "Прочие объекты",
+      "files": {
+        "existing": "existing/service_other.geojson",
+        "masterplan": "masterplan/service_other.geojson"
+      },
+      "color": "#9CA3AF",
+      "fields": {
+        "service_name": "Название сервиса",
+        "service_type": "Категория",
+        "capacity": "Вместимость"
+      }
+    }
+  ]
+}

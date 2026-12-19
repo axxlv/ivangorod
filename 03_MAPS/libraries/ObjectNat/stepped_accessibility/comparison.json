@@ -1,0 +1,38 @@
+{
+  "method": "ObjectNat.get_stepped_graph_isochrones, geometry_type=separate, time_min, limit=15, step=5, origins=все объекты услуг EPSG:32635 -> representative_point",
+  "units": "площадь: км² (EPSG:32635); порог: мин",
+  "rows": [
+    {
+      "порог": "до 0 мин",
+      "existing_km2": 1.827,
+      "masterplan_km2": 2.086,
+      "изменение_km2": 0.259,
+      "объектов_existing": 5,
+      "объектов_masterplan": 6
+    },
+    {
+      "порог": "до 5 мин",
+      "existing_km2": 4.56,
+      "masterplan_km2": 6.974,
+      "изменение_km2": 2.414,
+      "объектов_existing": 10,
+      "объектов_masterplan": 8
+    },
+    {
+      "порог": "до 10 мин",
+      "existing_km2": 2.36,
+      "masterplan_km2": 1.977,
+      "изменение_km2": -0.383,
+      "объектов_existing": 12,
+      "объектов_masterplan": 14
+    },
+    {
+      "порог": "до 15 мин",
+      "existing_km2": 1.922,
+      "masterplan_km2": 1.655,
+      "изменение_km2": -0.267,
+      "объектов_existing": 11,
+      "объектов_masterplan": 10
+    }
+  ]
+}

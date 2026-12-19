@@ -1,0 +1,70 @@
+{
+  "id": "objectnat_provision",
+  "title": "Обеспеченность услугами (500 м)",
+  "layers": [
+    {
+      "id": "objectnat_provision_kindergarten_buildings",
+      "title": "Обеспеченность — детский сад",
+      "files": {
+        "existing": "existing/kindergarten_buildings.geojson",
+        "masterplan": "masterplan/kindergarten_buildings.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "Нет обеспечения": "#B75B43",
+        "До 50%": "#D9A441",
+        "50% и более": "#54857D"
+      },
+      "fields": {
+        "demand": "Спрос",
+        "demand_left": "Необеспеченный спрос",
+        "provision_value": "Доля обеспеченности"
+      }
+    },
+    {
+      "id": "objectnat_provision_kindergarten_services",
+      "title": "Объекты — детский сад",
+      "files": {
+        "existing": "existing/kindergarten_services.geojson",
+        "masterplan": "masterplan/kindergarten_services.geojson"
+      },
+      "color": "#FF9408",
+      "fields": {
+        "capacity": "Вместимость",
+        "service_load": "Загрузка"
+      }
+    },
+    {
+      "id": "objectnat_provision_school_buildings",
+      "title": "Обеспеченность — школа",
+      "files": {
+        "existing": "existing/school_buildings.geojson",
+        "masterplan": "masterplan/school_buildings.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "Нет обеспечения": "#B75B43",
+        "До 50%": "#D9A441",
+        "50% и более": "#54857D"
+      },
+      "fields": {
+        "demand": "Спрос",
+        "demand_left": "Необеспеченный спрос",
+        "provision_value": "Доля обеспеченности"
+      }
+    },
+    {
+      "id": "objectnat_provision_school_services",
+      "title": "Объекты — школа",
+      "files": {
+        "existing": "existing/school_services.geojson",
+        "masterplan": "masterplan/school_services.geojson"
+      },
+      "color": "#FF9408",
+      "fields": {
+        "capacity": "Вместимость",
+        "service_load": "Загрузка"
+      }
+    }
+  ]
+}
