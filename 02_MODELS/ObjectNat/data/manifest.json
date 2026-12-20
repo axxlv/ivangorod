@@ -1,0 +1,794 @@
+{
+  "source_root": "01_SOURCE_DATA",
+  "target_crs": "EPSG:32635",
+  "note": "Исходники не изменяются. Активные слои содержат только категории, которые различаются между existing и masterplan; остальные перенесены в data/archive/services. Единицы площадей и расстояний в источнике не заданы, метрические расчёты выполняются в EPSG:32635.",
+  "services": {
+    "changed": [
+      "bakery",
+      "bank",
+      "bar",
+      "beauty",
+      "bus_stop",
+      "cafe",
+      "community_centre",
+      "convenience",
+      "dentist",
+      "embankment",
+      "engineering",
+      "extra_education",
+      "forest",
+      "fuel",
+      "hotel",
+      "household",
+      "houseware",
+      "kindergarten",
+      "library",
+      "light_industry",
+      "mall",
+      "marketplace",
+      "museum",
+      "park",
+      "parking",
+      "pharmacy",
+      "pitch",
+      "playground",
+      "polyclinic",
+      "post_office",
+      "restaurant",
+      "school",
+      "sport_centre",
+      "supermarket",
+      "university"
+    ],
+    "unchanged": [
+      "beach",
+      "boilerhouse",
+      "cell_tower",
+      "cemetery",
+      "chemical",
+      "clothes",
+      "college",
+      "construction",
+      "electronic",
+      "emergency",
+      "farmland",
+      "fire_station",
+      "food_industry",
+      "hairdresser",
+      "historic",
+      "hospital",
+      "hostel",
+      "hydroelectric_pp",
+      "lawyer",
+      "mfz",
+      "orphanage",
+      "outpost",
+      "police",
+      "pumping_station",
+      "recruitment",
+      "rehabilitation",
+      "religion",
+      "stadium",
+      "substation",
+      "swimming_pool",
+      "train_building",
+      "train_station",
+      "veterinary",
+      "wastewater_plant",
+      "water_works",
+      "women_clinic"
+    ],
+    "comparison": "02_MODELS/ObjectNat/data/services_comparison.json",
+    "per_scenario": {
+      "existing": "02_MODELS/ObjectNat/data/services/existing/services.geojson",
+      "masterplan": "02_MODELS/ObjectNat/data/services/masterplan/services.geojson"
+    },
+    "archive": "02_MODELS/ObjectNat/data/archive/services"
+  },
+  "scenarios": {
+    "existing": {
+      "base": {
+        "blocks": {
+          "source": "01_SOURCE_DATA/existing/base/blocks.geojson",
+          "source_crs": "EPSG:32635",
+          "features": 128,
+          "geometry": [
+            "MultiPolygon"
+          ],
+          "null_columns": {}
+        },
+        "boundary": {
+          "source": "01_SOURCE_DATA/existing/base/boundary.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 1,
+          "geometry": [
+            "MultiPolygon"
+          ],
+          "null_columns": {}
+        },
+        "building": {
+          "source": "01_SOURCE_DATA/existing/base/building.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 1077,
+          "geometry": [
+            "MultiPolygon"
+          ],
+          "null_columns": {
+            "address": 1058
+          }
+        },
+        "landuse": {
+          "source": "01_SOURCE_DATA/existing/base/landuse.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 456,
+          "geometry": [
+            "MultiPolygon"
+          ],
+          "null_columns": {
+            "function": 5
+          }
+        },
+        "railways": {
+          "source": "01_SOURCE_DATA/existing/base/railways.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 29,
+          "geometry": [
+            "MultiLineString"
+          ],
+          "null_columns": {
+            "branch": 25,
+            "bridge": 27,
+            "construction:electrified": 29,
+            "construction:frequency": 29,
+            "construction:voltage": 29,
+            "electrified": 3,
+            "gauge": 5,
+            "layer": 27,
+            "loading_gauge": 29,
+            "maxspeed": 29,
+            "maxspeed:freight": 29,
+            "operator": 24,
+            "passenger_lines": 24,
+            "proposed:electrified": 28,
+            "proposed:frequency": 28,
+            "proposed:voltage": 28,
+            "railway:alsn": 29,
+            "railway:traffic_mode": 24,
+            "railway:train_protection": 29,
+            "ref": 29,
+            "service": 5,
+            "source": 29,
+            "tunnel": 29,
+            "usage": 24
+          }
+        },
+        "river": {
+          "source": "01_SOURCE_DATA/existing/base/river.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 2,
+          "geometry": [
+            "MultiPolygon"
+          ],
+          "null_columns": {
+            "description": 1,
+            "name": 1,
+            "name:ru": 2,
+            "alt_name": 2,
+            "name:fi": 2,
+            "old_name": 2
+          }
+        },
+        "roads": {
+          "source": "01_SOURCE_DATA/existing/base/roads.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 414,
+          "geometry": [
+            "MultiLineString"
+          ],
+          "null_columns": {}
+        },
+        "water": {
+          "source": "01_SOURCE_DATA/existing/base/water.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 31,
+          "geometry": [
+            "MultiPolygon"
+          ],
+          "null_columns": {
+            "id": 1,
+            "natural": 2,
+            "water": 20,
+            "name:ru": 30,
+            "natural_2": 30,
+            "type": 30
+          }
+        }
+      },
+      "services": {
+        "bakery": {
+          "source": "01_SOURCE_DATA/existing/services/bakery.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 1,
+          "status": "changed"
+        },
+        "bank": {
+          "source": "01_SOURCE_DATA/existing/services/bank.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 2,
+          "status": "changed"
+        },
+        "bar": {
+          "source": "01_SOURCE_DATA/existing/services/bar.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 1,
+          "status": "changed"
+        },
+        "beauty": {
+          "source": "01_SOURCE_DATA/existing/services/beauty.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 4,
+          "status": "changed"
+        },
+        "bus_stop": {
+          "source": "01_SOURCE_DATA/existing/services/bus_stop.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 15,
+          "status": "changed"
+        },
+        "cafe": {
+          "source": "01_SOURCE_DATA/existing/services/cafe.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 5,
+          "status": "changed"
+        },
+        "community_centre": {
+          "source": "01_SOURCE_DATA/existing/services/community_centre.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 1,
+          "status": "changed"
+        },
+        "convenience": {
+          "source": "01_SOURCE_DATA/existing/services/convenience.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 8,
+          "status": "changed"
+        },
+        "dentist": {
+          "source": "01_SOURCE_DATA/existing/services/dentist.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 2,
+          "status": "changed"
+        },
+        "embankment": {
+          "source": "01_SOURCE_DATA/existing/services/embankment.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 1,
+          "status": "changed"
+        },
+        "engineering": {
+          "source": "01_SOURCE_DATA/existing/services/engineering.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 1,
+          "status": "changed"
+        },
+        "extra_education": {
+          "source": "01_SOURCE_DATA/existing/services/extra_education.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 3,
+          "status": "changed"
+        },
+        "forest": {
+          "source": "01_SOURCE_DATA/existing/services/forest.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 22,
+          "status": "changed"
+        },
+        "fuel": {
+          "source": "01_SOURCE_DATA/existing/services/fuel.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 4,
+          "status": "changed"
+        },
+        "hotel": {
+          "source": "01_SOURCE_DATA/existing/services/hotel.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 4,
+          "status": "changed"
+        },
+        "household": {
+          "source": "01_SOURCE_DATA/existing/services/household.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 4,
+          "status": "changed"
+        },
+        "houseware": {
+          "source": "01_SOURCE_DATA/existing/services/houseware.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 4,
+          "status": "changed"
+        },
+        "kindergarten": {
+          "source": "01_SOURCE_DATA/existing/services/kindergarten.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 3,
+          "status": "changed"
+        },
+        "library": {
+          "source": "01_SOURCE_DATA/existing/services/library.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 1,
+          "status": "changed"
+        },
+        "light_industry": {
+          "source": "01_SOURCE_DATA/existing/services/light_industry.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 1,
+          "status": "changed"
+        },
+        "mall": {
+          "source": "01_SOURCE_DATA/existing/services/mall.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 2,
+          "status": "changed"
+        },
+        "marketplace": {
+          "source": "01_SOURCE_DATA/existing/services/marketplace.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 1,
+          "status": "changed"
+        },
+        "museum": {
+          "source": "01_SOURCE_DATA/existing/services/museum.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 3,
+          "status": "changed"
+        },
+        "park": {
+          "source": "01_SOURCE_DATA/existing/services/park.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 4,
+          "status": "changed"
+        },
+        "parking": {
+          "source": "01_SOURCE_DATA/existing/services/parking.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 36,
+          "status": "changed"
+        },
+        "pharmacy": {
+          "source": "01_SOURCE_DATA/existing/services/pharmacy.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 9,
+          "status": "changed"
+        },
+        "pitch": {
+          "source": "01_SOURCE_DATA/existing/services/pitch.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 9,
+          "status": "changed"
+        },
+        "playground": {
+          "source": "01_SOURCE_DATA/existing/services/playground.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 3,
+          "status": "changed"
+        },
+        "polyclinic": {
+          "source": "01_SOURCE_DATA/existing/services/polyclinic.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 2,
+          "status": "changed"
+        },
+        "post_office": {
+          "source": "01_SOURCE_DATA/existing/services/post_office.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 2,
+          "status": "changed"
+        },
+        "restaurant": {
+          "source": "01_SOURCE_DATA/existing/services/restaurant.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 1,
+          "status": "changed"
+        },
+        "school": {
+          "source": "01_SOURCE_DATA/existing/services/school.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 2,
+          "status": "changed"
+        },
+        "sport_centre": {
+          "source": "01_SOURCE_DATA/existing/services/sport_centre.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 1,
+          "status": "changed"
+        },
+        "supermarket": {
+          "source": "01_SOURCE_DATA/existing/services/supermarket.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 7,
+          "status": "changed"
+        },
+        "university": {
+          "source": "01_SOURCE_DATA/existing/services/university.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 1,
+          "status": "changed"
+        }
+      },
+      "combined": {
+        "buildings": {
+          "path": "02_MODELS/ObjectNat/data/prepared/existing/buildings.parquet",
+          "features": 1077
+        },
+        "services": {
+          "path": "02_MODELS/ObjectNat/data/prepared/existing/services.parquet",
+          "features": 170,
+          "service_types": 35,
+          "capacity_fields": [
+            "capacity"
+          ],
+          "demand_fields": []
+        },
+        "boundary": "02_MODELS/ObjectNat/data/prepared/existing/boundary.geojson"
+      }
+    },
+    "masterplan": {
+      "base": {
+        "blocks": {
+          "source": "01_SOURCE_DATA/masterplan/base/blocks.geojson",
+          "source_crs": "EPSG:32635",
+          "features": 192,
+          "geometry": [
+            "MultiPolygon"
+          ],
+          "null_columns": {}
+        },
+        "boundary": {
+          "source": "01_SOURCE_DATA/masterplan/base/boundary.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 1,
+          "geometry": [
+            "MultiPolygon"
+          ],
+          "null_columns": {}
+        },
+        "building": {
+          "source": "01_SOURCE_DATA/masterplan/base/building.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 1293,
+          "geometry": [
+            "MultiPolygon"
+          ],
+          "null_columns": {
+            "address": 1274,
+            "population_rosstat": 216
+          }
+        },
+        "change_boundaries": {
+          "source": "01_SOURCE_DATA/masterplan/base/change_boundaries.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 7,
+          "geometry": [
+            "MultiLineString"
+          ],
+          "null_columns": {}
+        },
+        "landuse": {
+          "source": "01_SOURCE_DATA/masterplan/base/landuse.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 442,
+          "geometry": [
+            "MultiPolygon"
+          ],
+          "null_columns": {
+            "function": 6
+          }
+        },
+        "railways": {
+          "source": "01_SOURCE_DATA/masterplan/base/railways.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 29,
+          "geometry": [
+            "MultiLineString"
+          ],
+          "null_columns": {
+            "branch": 25,
+            "bridge": 27,
+            "construction:electrified": 29,
+            "construction:frequency": 29,
+            "construction:voltage": 29,
+            "electrified": 3,
+            "gauge": 5,
+            "layer": 27,
+            "loading_gauge": 29,
+            "maxspeed": 29,
+            "maxspeed:freight": 29,
+            "operator": 24,
+            "passenger_lines": 24,
+            "proposed:electrified": 28,
+            "proposed:frequency": 28,
+            "proposed:voltage": 28,
+            "railway:alsn": 29,
+            "railway:traffic_mode": 24,
+            "railway:train_protection": 29,
+            "ref": 29,
+            "service": 5,
+            "source": 29,
+            "tunnel": 29,
+            "usage": 24
+          }
+        },
+        "river": {
+          "source": "01_SOURCE_DATA/masterplan/base/river.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 2,
+          "geometry": [
+            "MultiPolygon"
+          ],
+          "null_columns": {
+            "description": 1,
+            "name": 1,
+            "name:ru": 2,
+            "alt_name": 2,
+            "name:fi": 2,
+            "old_name": 2
+          }
+        },
+        "roads": {
+          "source": "01_SOURCE_DATA/masterplan/base/roads.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 491,
+          "geometry": [
+            "MultiLineString"
+          ],
+          "null_columns": {}
+        },
+        "water": {
+          "source": "01_SOURCE_DATA/masterplan/base/water.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 31,
+          "geometry": [
+            "MultiPolygon"
+          ],
+          "null_columns": {
+            "id": 1,
+            "natural": 2,
+            "water": 20,
+            "name:ru": 30,
+            "natural_2": 30,
+            "type": 30
+          }
+        }
+      },
+      "services": {
+        "bakery": {
+          "source": "01_SOURCE_DATA/masterplan/services/bakery.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 3,
+          "status": "changed"
+        },
+        "bank": {
+          "source": "01_SOURCE_DATA/masterplan/services/bank.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 4,
+          "status": "changed"
+        },
+        "bar": {
+          "source": "01_SOURCE_DATA/masterplan/services/bar.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 3,
+          "status": "changed"
+        },
+        "beauty": {
+          "source": "01_SOURCE_DATA/masterplan/services/beauty.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 8,
+          "status": "changed"
+        },
+        "bus_stop": {
+          "source": "01_SOURCE_DATA/masterplan/services/bus_stop.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 30,
+          "status": "changed"
+        },
+        "cafe": {
+          "source": "01_SOURCE_DATA/masterplan/services/cafe.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 18,
+          "status": "changed"
+        },
+        "community_centre": {
+          "source": "01_SOURCE_DATA/masterplan/services/community_centre.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 8,
+          "status": "changed"
+        },
+        "convenience": {
+          "source": "01_SOURCE_DATA/masterplan/services/convenience.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 21,
+          "status": "changed"
+        },
+        "dentist": {
+          "source": "01_SOURCE_DATA/masterplan/services/dentist.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 3,
+          "status": "changed"
+        },
+        "embankment": {
+          "source": "01_SOURCE_DATA/masterplan/services/embankment.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 3,
+          "status": "changed"
+        },
+        "engineering": {
+          "source": "01_SOURCE_DATA/masterplan/services/engineering.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 2,
+          "status": "changed"
+        },
+        "extra_education": {
+          "source": "01_SOURCE_DATA/masterplan/services/extra_education.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 7,
+          "status": "changed"
+        },
+        "forest": {
+          "source": "01_SOURCE_DATA/masterplan/services/forest.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 21,
+          "status": "changed"
+        },
+        "fuel": {
+          "source": "01_SOURCE_DATA/masterplan/services/fuel.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 6,
+          "status": "changed"
+        },
+        "hotel": {
+          "source": "01_SOURCE_DATA/masterplan/services/hotel.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 9,
+          "status": "changed"
+        },
+        "household": {
+          "source": "01_SOURCE_DATA/masterplan/services/household.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 9,
+          "status": "changed"
+        },
+        "houseware": {
+          "source": "01_SOURCE_DATA/masterplan/services/houseware.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 8,
+          "status": "changed"
+        },
+        "kindergarten": {
+          "source": "01_SOURCE_DATA/masterplan/services/kindergarten.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 11,
+          "status": "changed"
+        },
+        "library": {
+          "source": "01_SOURCE_DATA/masterplan/services/library.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 2,
+          "status": "changed"
+        },
+        "light_industry": {
+          "source": "01_SOURCE_DATA/masterplan/services/light_industry.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 2,
+          "status": "changed"
+        },
+        "mall": {
+          "source": "01_SOURCE_DATA/masterplan/services/mall.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 3,
+          "status": "changed"
+        },
+        "marketplace": {
+          "source": "01_SOURCE_DATA/masterplan/services/marketplace.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 4,
+          "status": "changed"
+        },
+        "museum": {
+          "source": "01_SOURCE_DATA/masterplan/services/museum.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 5,
+          "status": "changed"
+        },
+        "park": {
+          "source": "01_SOURCE_DATA/masterplan/services/park.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 6,
+          "status": "changed"
+        },
+        "parking": {
+          "source": "01_SOURCE_DATA/masterplan/services/parking.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 111,
+          "status": "changed"
+        },
+        "pharmacy": {
+          "source": "01_SOURCE_DATA/masterplan/services/pharmacy.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 21,
+          "status": "changed"
+        },
+        "pitch": {
+          "source": "01_SOURCE_DATA/masterplan/services/pitch.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 18,
+          "status": "changed"
+        },
+        "playground": {
+          "source": "01_SOURCE_DATA/masterplan/services/playground.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 7,
+          "status": "changed"
+        },
+        "polyclinic": {
+          "source": "01_SOURCE_DATA/masterplan/services/polyclinic.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 4,
+          "status": "changed"
+        },
+        "post_office": {
+          "source": "01_SOURCE_DATA/masterplan/services/post_office.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 3,
+          "status": "changed"
+        },
+        "restaurant": {
+          "source": "01_SOURCE_DATA/masterplan/services/restaurant.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 3,
+          "status": "changed"
+        },
+        "school": {
+          "source": "01_SOURCE_DATA/masterplan/services/school.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 7,
+          "status": "changed"
+        },
+        "sport_centre": {
+          "source": "01_SOURCE_DATA/masterplan/services/sport_centre.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 4,
+          "status": "changed"
+        },
+        "supermarket": {
+          "source": "01_SOURCE_DATA/masterplan/services/supermarket.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 14,
+          "status": "changed"
+        },
+        "university": {
+          "source": "01_SOURCE_DATA/masterplan/services/university.geojson",
+          "source_crs": "EPSG:4326",
+          "features": 3,
+          "status": "changed"
+        }
+      },
+      "combined": {
+        "buildings": {
+          "path": "02_MODELS/ObjectNat/data/prepared/masterplan/buildings.parquet",
+          "features": 1293
+        },
+        "services": {
+          "path": "02_MODELS/ObjectNat/data/prepared/masterplan/services.parquet",
+          "features": 391,
+          "service_types": 35,
+          "capacity_fields": [
+            "capacity"
+          ],
+          "demand_fields": []
+        },
+        "boundary": "02_MODELS/ObjectNat/data/prepared/masterplan/boundary.geojson"
+      }
+    }
+  }
+}

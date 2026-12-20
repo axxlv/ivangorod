@@ -1,0 +1,286 @@
+{
+  "bakery": {
+    "status": "changed",
+    "reason": "объектов 1 → 3; геометрия; атрибуты"
+  },
+  "bank": {
+    "status": "changed",
+    "reason": "объектов 2 → 4; геометрия; атрибуты"
+  },
+  "bar": {
+    "status": "changed",
+    "reason": "объектов 1 → 3; геометрия; атрибуты"
+  },
+  "beach": {
+    "status": "unchanged",
+    "features": 4
+  },
+  "beauty": {
+    "status": "changed",
+    "reason": "объектов 4 → 8; геометрия; атрибуты"
+  },
+  "boilerhouse": {
+    "status": "unchanged",
+    "features": 2
+  },
+  "bus_stop": {
+    "status": "changed",
+    "reason": "объектов 15 → 30; геометрия; атрибуты"
+  },
+  "cafe": {
+    "status": "changed",
+    "reason": "объектов 5 → 18; геометрия; атрибуты"
+  },
+  "cell_tower": {
+    "status": "unchanged",
+    "features": 20
+  },
+  "cemetery": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "chemical": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "clothes": {
+    "status": "unchanged",
+    "features": 6
+  },
+  "college": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "community_centre": {
+    "status": "changed",
+    "reason": "объектов 1 → 8; геометрия; атрибуты"
+  },
+  "construction": {
+    "status": "unchanged",
+    "features": 3
+  },
+  "convenience": {
+    "status": "changed",
+    "reason": "объектов 8 → 21; геометрия; атрибуты"
+  },
+  "dentist": {
+    "status": "changed",
+    "reason": "объектов 2 → 3; геометрия; атрибуты"
+  },
+  "electronic": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "embankment": {
+    "status": "changed",
+    "reason": "объектов 1 → 3; геометрия; атрибуты"
+  },
+  "emergency": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "engineering": {
+    "status": "changed",
+    "reason": "объектов 1 → 2; геометрия; атрибуты"
+  },
+  "extra_education": {
+    "status": "changed",
+    "reason": "объектов 3 → 7; геометрия; атрибуты"
+  },
+  "farmland": {
+    "status": "unchanged",
+    "features": 12
+  },
+  "fire_station": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "food_industry": {
+    "status": "unchanged",
+    "features": 2
+  },
+  "forest": {
+    "status": "changed",
+    "reason": "объектов 22 → 21; геометрия; атрибуты"
+  },
+  "fuel": {
+    "status": "changed",
+    "reason": "объектов 4 → 6; геометрия; атрибуты"
+  },
+  "hairdresser": {
+    "status": "unchanged",
+    "features": 3
+  },
+  "historic": {
+    "status": "unchanged",
+    "features": 13
+  },
+  "hospital": {
+    "status": "unchanged",
+    "features": 2
+  },
+  "hostel": {
+    "status": "unchanged",
+    "features": 2
+  },
+  "hotel": {
+    "status": "changed",
+    "reason": "объектов 4 → 9; геометрия; атрибуты"
+  },
+  "household": {
+    "status": "changed",
+    "reason": "объектов 4 → 9; геометрия; атрибуты"
+  },
+  "houseware": {
+    "status": "changed",
+    "reason": "объектов 4 → 8; геометрия; атрибуты"
+  },
+  "hydroelectric_pp": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "kindergarten": {
+    "status": "changed",
+    "reason": "объектов 3 → 11; геометрия; атрибуты"
+  },
+  "lawyer": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "library": {
+    "status": "changed",
+    "reason": "объектов 1 → 2; геометрия; атрибуты"
+  },
+  "light_industry": {
+    "status": "changed",
+    "reason": "объектов 1 → 2; геометрия; атрибуты"
+  },
+  "mall": {
+    "status": "changed",
+    "reason": "объектов 2 → 3; геометрия; атрибуты"
+  },
+  "marketplace": {
+    "status": "changed",
+    "reason": "объектов 1 → 4; геометрия; атрибуты"
+  },
+  "mfz": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "museum": {
+    "status": "changed",
+    "reason": "объектов 3 → 5; геометрия; атрибуты"
+  },
+  "orphanage": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "outpost": {
+    "status": "unchanged",
+    "features": 16
+  },
+  "park": {
+    "status": "changed",
+    "reason": "объектов 4 → 6; геометрия; атрибуты"
+  },
+  "parking": {
+    "status": "changed",
+    "reason": "объектов 36 → 111; геометрия; атрибуты"
+  },
+  "pharmacy": {
+    "status": "changed",
+    "reason": "объектов 9 → 21; геометрия; атрибуты"
+  },
+  "pitch": {
+    "status": "changed",
+    "reason": "объектов 9 → 18; геометрия; атрибуты"
+  },
+  "playground": {
+    "status": "changed",
+    "reason": "объектов 3 → 7; геометрия; атрибуты"
+  },
+  "police": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "polyclinic": {
+    "status": "changed",
+    "reason": "объектов 2 → 4; геометрия; атрибуты"
+  },
+  "post_office": {
+    "status": "changed",
+    "reason": "объектов 2 → 3; геометрия; атрибуты"
+  },
+  "pumping_station": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "recruitment": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "rehabilitation": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "religion": {
+    "status": "unchanged",
+    "features": 4
+  },
+  "restaurant": {
+    "status": "changed",
+    "reason": "объектов 1 → 3; геометрия; атрибуты"
+  },
+  "school": {
+    "status": "changed",
+    "reason": "объектов 2 → 7; геометрия; атрибуты"
+  },
+  "sport_centre": {
+    "status": "changed",
+    "reason": "объектов 1 → 4; геометрия; атрибуты"
+  },
+  "stadium": {
+    "status": "unchanged",
+    "features": 7
+  },
+  "substation": {
+    "status": "unchanged",
+    "features": 23
+  },
+  "supermarket": {
+    "status": "changed",
+    "reason": "объектов 7 → 14; геометрия; атрибуты"
+  },
+  "swimming_pool": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "train_building": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "train_station": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "university": {
+    "status": "changed",
+    "reason": "объектов 1 → 3; геометрия; атрибуты"
+  },
+  "veterinary": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "wastewater_plant": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "water_works": {
+    "status": "unchanged",
+    "features": 1
+  },
+  "women_clinic": {
+    "status": "unchanged",
+    "features": 1
+  }
+}
