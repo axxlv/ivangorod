@@ -4,7 +4,7 @@
   "layers": [
     {
       "id": "urbanomy_effects_layer",
-      "title": "Изменяемый квартал",
+      "title": "Квартал и его окружение",
       "files": {
         "existing": "existing/result.geojson",
         "masterplan": "masterplan/result.geojson"
@@ -17,10 +17,14 @@
         "Рост до 10 млн ₽": "#69b3a5",
         "Рост свыше 10 млн ₽": "#146d70",
         "Только получатель": "#b3c2d5",
-        "Вне радиуса опытов": "#e6e9ed"
+        "Вне радиуса опытов": "#e6e9ed",
+        "Исходное положение · нет опыта": "#bdccd6"
       },
       "fields": {
         "row": "Квартал №",
+        "total": "Земля в квартале, млн ₽",
+        "around3": "Соседи до 3 км",
+        "total3": "Земля у соседей, млн ₽",
         "group": "Территория",
         "own": "Внутри, млн ₽",
         "percent": "Внутри, %",
@@ -30,22 +34,36 @@
         "tested": "Проверены соседи",
         "trials": "Проверено изменений вокруг",
         "source": "Макс. отклик от квартала №",
-        "change": "Его эффект, ₽",
-        "totalchange": "Смена всего сценария, млн ₽"
+        "change": "Его эффект, ₽"
       }
     },
     {
-      "id": "urbanomy_effects_outline",
-      "title": "Границы 65 проектных кварталов",
-      "path": "project.geojson",
-      "color": "#283451",
+      "id": "urbanomy_effects_boundaries",
+      "title": "Контуры кварталов",
+      "files": {
+        "existing": "existing/boundaries.geojson",
+        "masterplan": "masterplan/boundaries.geojson"
+      },
+      "color": "#435674",
       "style": {
-        "width": 1.1,
-        "opacity": 0.9
+        "width": 0.7,
+        "opacity": 0.75
       },
       "fields": {
         "row": "Квартал №",
-        "group": "Территория"
+        "total": "Земля в квартале, млн ₽",
+        "around3": "Соседи до 3 км",
+        "total3": "Земля у соседей, млн ₽",
+        "group": "Территория",
+        "own": "Внутри, млн ₽",
+        "percent": "Внутри, %",
+        "near": "У соседей, млн ₽",
+        "up": "С ростом",
+        "down": "Со снижением",
+        "tested": "Проверены соседи",
+        "trials": "Проверено изменений вокруг",
+        "source": "Макс. отклик от квартала №",
+        "change": "Его эффект, ₽"
       }
     }
   ]

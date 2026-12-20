@@ -1,118 +1,137 @@
-"""Привязка зданий и сервисов в EPSG:32635. Сохраняет только новые агрегаты."""
-import csv, json, math, hashlib
-from collections import Counter, defaultdict
+"""Независимая привязка. Дополнительный пересчёт с GDAL для каждой стороны."""
 from pathlib import Path
-from urbanomy_all import STATES, NAMES, RESULTS, read, require, rows, write, encode
-
+from collections import Counter,defaultdict
+from functools import lru_cache
+import csv, json, hashlib, sys, math
+from urbanomy_all import INPUT, MAPS, SIZE, STATES, NAMES, read, require, rows, write, encode, feature, fc
 CODES={101:0,102:0,103:0,104:0,301:1,302:1,303:1,401:3,402:3,404:3,405:4,
        500:6,502:6,601:2,602:2,605:2,701:5,703:2,800:5}
-CATS={
-    "study":{"college","university","extra_education"},
-    "jobs":{"light_industry","food_industry","chemical","engineering","construction","bank","hotel",
-            "hostel","supermarket","mall","marketplace","cafe","restaurant","bakery","convenience"},
-    "life":{"kindergarten","school","polyclinic","hospital","pharmacy","park","bus_stop","sport_centre","library"}}
 
-def spatial_engine():
-    from shapely.geometry import shape
-    from shapely.ops import transform
-    from pyproj import Transformer
-    from functools import lru_cache
+def signature(root,state):
+    p=root/'01_SOURCE_DATA'/state
+    files=list((p/'services').glob('*.geojson'))
+    files.extend(p/'base'/(key+'.geojson') for key in ('blocks','building','landuse'))
+    if state=='masterplan':
+        files.extend([p/'base/change_boundaries.geojson',root/'01_SOURCE_DATA/existing/base/building.geojson'])
+    files.append(root/INPUT/state/'forecast.csv')
+    return {f.relative_to(root).as_posix():hashlib.sha256(f.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+            for f in sorted(files)}
+
+def prepare(root,state):
+    from osgeo import ogr,osr
+    ogr.UseExceptions()
+    osr.UseExceptions()
+    folder=root/'01_SOURCE_DATA'/state
+    d=root/INPUT/state
+    plan=state=='masterplan'
+    forecast=rows(d/'forecast.csv')
+    require(signature(root,state)==read(d/'checks.json'),'Изменены входные слои или прогноз')
     @lru_cache(None)
-    def transformer(code):
-        return Transformer.from_crs(code,32635,always_xy=True).transform
-    def project(geo,code):
-        geom=shape(geo)
-        if code!=32635: geom=transform(transformer(code),geom)
-        require(geom.is_valid and not geom.is_empty,"Невалидная геометрия")
-        return geom
-    def locate(geom,polygons):
-        p=geom.representative_point()
-        return next((i for i,g in enumerate(polygons) if g.covers(p)),-1)
-    return project,locate,lambda g:g.area,lambda g:(g.centroid.x,g.centroid.y)
-
-def fingerprint(root):
-    paths=list((root/"01_SOURCE_DATA").glob("*/services/*.geojson"))
-    for s in STATES:
-        paths.extend(root/"01_SOURCE_DATA"/s/"base"/(f+".geojson") for f in ("blocks","building","landuse"))
-    paths.append(root/"01_SOURCE_DATA/masterplan/base/change_boundaries.geojson")
-    return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes().replace(b"\r\n",b"\n")).hexdigest()
-            for p in sorted(paths)}
-
-def prepare(root,engine=None):
-    project,locate,area,center=engine or spatial_engine()
-    r=root/RESULTS
-    src=root/"01_SOURCE_DATA"
+    def crs(code):
+        obj=osr.SpatialReference()
+        obj.ImportFromEPSG(code)
+        obj.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
+        return obj
+    @lru_cache(None)
+    def transform(a,b):
+        return osr.CoordinateTransformation(crs(a),crs(b))
     def load(f):
         j=read(f)
-        crs=j.get("crs",{}).get("properties",{}).get("name","OGC:CRS84")
-        require(j["type"]=="FeatureCollection" and crs.endswith(("32635","CRS84","4326","3857")),f"CRS {f}")
-        code=32635 if crs.endswith("32635") else 3857 if crs.endswith("3857") else 4326
-        return [(t["properties"],project(t["geometry"],code)) for t in j["features"]]
-    grid=[g for _,g in load(src/"masterplan/base/blocks.geojson")]
-    require(len(grid)==192 and len(load(src/"existing/base/blocks.geojson"))==128,"Изменилась сетка")
-    change=load(src/"masterplan/base/change_boundaries.geojson")
-    project_ids={int(key) for props,_ in change for key in props["rows_v12"].split(",")}
-    require(project_ids=={int(x["row"]) for x in rows(r/"masterplan.csv")},"Другая версия проектного перечня")
-    out=[]
+        cr=j.get('crs',{}).get('properties',{}).get('name','OGC:CRS84')
+        require(cr.endswith(('32635','CRS84','4326','3857')) and j['type']=='FeatureCollection',str(f))
+        code=32635 if cr.endswith('32635') else (3857 if cr.endswith('3857') else 4326)
+        for t in j['features']:
+            g=ogr.CreateGeometryFromJson(json.dumps(t['geometry']))
+            if code!=32635:g.Transform(transform(code,32635))
+            require(not g.IsEmpty() and g.IsValid(),str(f))
+            yield t['properties'],g
+    def locate(geom,polygons):
+        p=geom.PointOnSurface() if geom.GetDimension()==2 else geom
+        if p.GetGeometryName()!='POINT':
+            if geom.GetDimension()==1:p=geom.Value(geom.Length()/2)
+            else:p=geom.GetGeometryRef(0).Clone()
+        return next((i for i,g in enumerate(polygons) if g.Intersects(p)),-1)
+    grid=[g for _,g in load(folder/'base/blocks.geojson')]
+    require(len(grid)==len(forecast)==SIZE[state],state)
+    if plan:
+        tags={int(i):p['name'] for p,_ in load(folder/'base/change_boundaries.geojson') for i in p['rows_v12'].split(',')}
+        require(len(tags)==65 and all(tags.get(int(r['row']),'Вне перечня')==r['group'] for r in forecast),'Перечень')
     def keys(folder):
-        return [json.dumps(f['geometry'],sort_keys=True) for f in read(folder/"base/building.geojson")["features"]]
-    existing=set(keys(src/"existing"))
-    require(len(existing)==1077 and existing<=set(keys(src/"masterplan")), "Менялись исходные контуры зданий")
-    for s in STATES:
-        p=src/s
-        info=rows(r/("context_"+s+".csv"))
-        zone=load(p/"base/landuse.geojson")
-        polys=[g for _,g in zone]
-        areas=defaultdict(Counter)
-        buildings=Counter()
-        foot=Counter()
-        home=Counter()
-        new=defaultdict(Counter)
-        for tag,(v,g) in zip(keys(p),load(p/"base/building.geojson"),strict=True):
-            require(v["Is_living"] in (0,1) and v["number_of_floors"]>=1 and
-                    0<=v["living_area"]<=v["build_floor_area"]+.01,"Неверные атрибуты здания")
-            require(abs(area(g)/v["footprint_area"]-1)<.001 and
-                    abs(v["footprint_area"]*v["number_of_floors"]-v["build_floor_area"])<.01,"Единицы площадей")
-            i=locate(g,grid)+1
-            j=locate(g,polys)
-            code=zone[j][0]["CLASSID"]%1000 if j>=0 else 0
-            kind=list(NAMES)[CODES[code]] if code in CODES else "business"
-            if v["Is_living"]:
-                kind="residential"
-                home[i]+=v["living_area"]
-            elif kind=="residential":kind="business"
-            areas[i][kind]+=v["build_floor_area"]
-            if tag not in existing:
-                new[i][kind]+=v['build_floor_area']
-                new[i]['living_area']+=v['living_area']
-                new[i]['count']+=1
-            foot[i]+=area(g)
-            buildings[i]+=1
-        services=defaultdict(Counter)
-        for f in sorted((p/"services").glob("*.geojson")):
-            objects=load(f)
-            if f.stem in ("forest","farmland"):continue
-            if f.stem=="recruitment" and read(f)["features"]==read(f.with_name("mfz.geojson"))["features"]:continue
-            for _,g in objects:
-                services[locate(g,grid)+1][f.stem]+=1
-        for i,g in enumerate(grid,1):
-            q=info[i-1]
-            require(int(q["row"])==i and abs(area(g)-float(q["site_area"]))<.01 and
-                    abs(foot[i]-float(q["footprint_area"]))<.01 and buildings[i]==int(q["count"]) and
-                    abs(sum(areas[i].values())-float(q["build_floor_area"]))<.01 and
-                    abs(home[i]-float(q["living_area"]))<.01 and sum(services[i].values())==int(q["services"]),
-                    f"Таблица и исходные объекты расходятся, {s} № {i}")
-            require(new[i]['count']==int(q['added']),f"Новые здания {s} № {i}")
-            x,y=center(g)
-            out.append(dict(scenario=s,row=i,easting=x,northing=y,
-                            **{"new_"+k:round(new[i][k],6) for k in (*NAMES,"living_area","count")},
-                            **{k:round(areas[i][k],6) for k in NAMES},
-                            **{k:sum(services[i][t] for t in types) for k,types in CATS.items()}))
-        print(s,"Вне сетки зданий",buildings[0],"сервисов",sum(services[0].values()))
-    with (r/"spatial_192.csv").open("w",encoding="utf-8-sig",newline="") as stream:
-        w=csv.DictWriter(stream,fieldnames=out[0])
-        w.writeheader();w.writerows(out)
-    write(r/"input_checks.json",encode(fingerprint(root)))
+        return [json.dumps(f['geometry'],sort_keys=True) for f in read(folder/'base/building.geojson')['features']]
+    base=set(keys(root/'01_SOURCE_DATA/existing')) if plan else set()
+    if plan:require(base<=set(keys(folder)), 'Изменилась геометрия исходных зданий')
+    zone=list(load(folder/'base/landuse.geojson'))
+    polys=[g for _,g in zone]
+    areas=defaultdict(Counter)
+    count,foot,home,levels,maximum=Counter(),Counter(),Counter(),Counter(),Counter()
+    new=defaultdict(Counter)
+    for tag,(v,g) in zip(keys(folder),load(folder/'base/building.geojson'),strict=True):
+        require(v['Is_living'] in (0,1) and v['number_of_floors']>=1 and
+            0<=v['living_area']<=v['build_floor_area']+.01,'Атрибуты здания')
+        require(abs(g.GetArea()/v['footprint_area']-1)<.001 and
+            abs(v['footprint_area']*v['number_of_floors']-v['build_floor_area'])<.01,'Единицы площадей')
+        i=locate(g,grid)+1
+        j=locate(g,polys)
+        code=zone[j][0]['CLASSID']%1000 if j>=0 else 0
+        kind=list(NAMES)[CODES[code]] if code in CODES else 'business'
+        if v['Is_living']:
+            kind='residential'
+            home[i]+=v['living_area']
+        elif kind=='residential':kind='business'
+        areas[i][kind]+=v['build_floor_area']
+        if plan and tag not in base:
+            new[i][kind]+=v['build_floor_area']
+            new[i]['living_area']+=v['living_area']
+            new[i]['count']+=1
+        foot[i]+=g.GetArea()
+        levels[i]+=g.GetArea()*v['number_of_floors']
+        maximum[i]=max(maximum[i],v['number_of_floors'])
+        count[i]+=1
+    services=Counter()
+    for f in sorted((folder/'services').glob('*.geojson')):
+        objects=list(load(f))
+        if f.stem in ('forest','farmland'):continue
+        if f.stem=='recruitment' and read(f)['features']==read(f.with_name('mfz.geojson'))['features']:continue
+        for _,g in objects:services[locate(g,grid)+1]+=1
+    out=[];result=[]
+    for i,g in enumerate(grid,1):
+        q=forecast[i-1]
+        checks=dict(site_area=g.GetArea(),count=count[i],maximum=maximum[i],living_area=home[i],
+                    l=levels[i]/foot[i] if foot[i] else 0,footprint_area=foot[i],services=services[i],
+                    build_floor_area=sum(areas[i].values()))
+        if plan:checks['added']=new[i]['count']
+        require(i==int(q['row']),state)
+        for k,v in checks.items():
+            require(abs(v-float(q[k]))<.01,f'{state} № {i} {k} {v} {q[k]}')
+        point=g.Centroid()
+        record=dict(row=i,easting=point.GetX(),northing=point.GetY(),**{k:round(areas[i][k],6) for k in NAMES})
+        if plan:record.update({'new_'+k:round(new[i][k],6) for k in (*NAMES,'living_area','count')})
+        out.append(record)
+        w=g.Clone()
+        w.Transform(transform(32635,4326))
+        if not w.IsValid():w=w.MakeValid()
+        if w.GetGeometryName()=='GEOMETRYCOLLECTION':
+            polygons=ogr.Geometry(ogr.wkbMultiPolygon)
+            for part in w:
+                if part.GetGeometryName()=='POLYGON':polygons.AddGeometry(part)
+                if part.GetGeometryName()=='MULTIPOLYGON':
+                    for poly in part:polygons.AddGeometry(poly)
+            w=polygons
+        require(not w.IsEmpty() and w.GetGeometryName() in ('POLYGON','MULTIPOLYGON'),str(i))
+        geom=json.loads(w.ExportToJson(options=['COORDINATE_PRECISION=15']))
+        require(ogr.CreateGeometryFromJson(json.dumps(geom)).IsValid(),str(i))
+        result.append(feature(geom,dict(row=i)))
+    print(state,len(out),'кварталов. Вне сетки зданий',count[0],'сервисов',services[0])
+    with (d/'spatial.csv').open('w',encoding='utf-8-sig',newline='') as stream:
+        writer=csv.DictWriter(stream,fieldnames=out[0])
+        writer.writeheader()
+        writer.writerows(out)
+    # Границы используются вместе с исходным прогнозом, без дублирования исходных атрибутов.
+    for item,q in zip(result,forecast,strict=True):
+        item['properties']['land_value']=float(q['land_value'])
+    write(d/'forecast.geojson',encode(fc(result),False))
 
-if __name__=="__main__":
-    prepare(Path(__file__).resolve().parents[2])
+if __name__=='__main__':
+    for s in sys.argv[1:] or STATES:
+        require(s in STATES,'Укажите existing или masterplan')
+        prepare(Path(__file__).resolve().parents[2],s)

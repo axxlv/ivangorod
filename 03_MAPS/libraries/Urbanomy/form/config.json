@@ -26,23 +26,31 @@
         "foot": "Пятно, м²",
         "gfa": "Все этажи, м²",
         "mxi": "Жильё, %",
-        "uses": "Зоны",
-        "dfoot": "Изменение пятна, м²",
-        "dgfa": "Изменение этажных площадей, м²"
+        "uses": "Зоны"
       }
     },
     {
-      "id": "urbanomy_form_outline",
-      "title": "Границы 65 проектных кварталов",
-      "path": "project.geojson",
-      "color": "#283451",
+      "id": "urbanomy_form_boundaries",
+      "title": "Контуры кварталов",
+      "files": {
+        "existing": "existing/boundaries.geojson",
+        "masterplan": "masterplan/boundaries.geojson"
+      },
+      "color": "#435674",
       "style": {
-        "width": 1.1,
-        "opacity": 0.9
+        "width": 0.7,
+        "opacity": 0.75
       },
       "fields": {
         "row": "Квартал №",
-        "group": "Территория"
+        "group": "Территория",
+        "n": "Здания",
+        "level": "Этажей в среднем",
+        "mx": "Максимум этажей",
+        "foot": "Пятно, м²",
+        "gfa": "Все этажи, м²",
+        "mxi": "Жильё, %",
+        "uses": "Зоны"
       }
     }
   ]

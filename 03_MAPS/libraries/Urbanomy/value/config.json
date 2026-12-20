@@ -24,26 +24,34 @@
         "area": "Земля, га",
         "price": "Цена, ₽/м²",
         "total": "Стоимость, млн ₽",
-        "delta": "Проект минус база, млн ₽",
         "function_ru": "Основная зона",
         "services": "Сервисов",
         "around": "У соседей до 500 м",
-        "growth": "Изменение, %",
         "warning": "Ограничение"
       }
     },
     {
-      "id": "urbanomy_value_outline",
-      "title": "Границы 65 проектных кварталов",
-      "path": "project.geojson",
-      "color": "#283451",
+      "id": "urbanomy_value_boundaries",
+      "title": "Контуры кварталов",
+      "files": {
+        "existing": "existing/boundaries.geojson",
+        "masterplan": "masterplan/boundaries.geojson"
+      },
+      "color": "#435674",
       "style": {
-        "width": 1.1,
-        "opacity": 0.9
+        "width": 0.7,
+        "opacity": 0.75
       },
       "fields": {
         "row": "Квартал №",
-        "group": "Территория"
+        "group": "Территория",
+        "area": "Земля, га",
+        "price": "Цена, ₽/м²",
+        "total": "Стоимость, млн ₽",
+        "function_ru": "Основная зона",
+        "services": "Сервисов",
+        "around": "У соседей до 500 м",
+        "warning": "Ограничение"
       }
     }
   ]

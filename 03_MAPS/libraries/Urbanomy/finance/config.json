@@ -36,17 +36,33 @@
       }
     },
     {
-      "id": "urbanomy_finance_outline",
-      "title": "Границы 65 проектных кварталов",
-      "path": "project.geojson",
-      "color": "#283451",
+      "id": "urbanomy_finance_boundaries",
+      "title": "Контуры кварталов",
+      "files": {
+        "existing": "existing/boundaries.geojson",
+        "masterplan": "masterplan/boundaries.geojson"
+      },
+      "color": "#435674",
       "style": {
-        "width": 1.1,
-        "opacity": 0.9
+        "width": 0.7,
+        "opacity": 0.75
       },
       "fields": {
         "row": "Квартал №",
-        "group": "Территория"
+        "group": "Территория",
+        "cap": "Весь фонд, млн ₽",
+        "new": "Новые здания, млн ₽",
+        "n": "NPV фонда, млн ₽",
+        "rate": "IRR фонда, %",
+        "ret": "ROI фонда, %",
+        "pp": "Возврат, лет",
+        "dpp": "Дисконтированный возврат, лет",
+        "new_net": "Сальдо новых зданий, млн ₽",
+        "new_npv": "NPV новых зданий, млн ₽",
+        "new_irr": "IRR новых зданий, %",
+        "new_roi": "ROI новых зданий, %",
+        "new_pp": "Окупаемость новых зданий, лет",
+        "new_dpp": "С дисконтом для новых зданий, лет"
       }
     }
   ]

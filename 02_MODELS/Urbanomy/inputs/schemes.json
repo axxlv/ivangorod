@@ -1,0 +1,187 @@
+{
+  "value": {
+    "id": "urbanomy_value",
+    "title": "Стоимость земли",
+    "layers": [
+      {
+        "id": "urbanomy_value_layer",
+        "title": "Прогноз Urbanomy",
+        "files": {
+          "existing": "existing/result.geojson",
+          "masterplan": "masterplan/result.geojson"
+        },
+        "field": "class",
+        "colors": {
+          "До 1 тыс. ₽/м²": "#ebf2e7",
+          "1–2 тыс. ₽/м²": "#aad8cc",
+          "2–3 тыс. ₽/м²": "#5fa9a6",
+          "3–5 тыс. ₽/м²": "#296e80",
+          "Свыше 5 тыс. ₽/м²": "#273c62",
+          "Малая площадь · вне шкалы": "#bfa88a"
+        },
+        "fields": {
+          "row": "Квартал №",
+          "group": "Территория",
+          "area": "Земля, га",
+          "price": "Цена, ₽/м²",
+          "total": "Стоимость, млн ₽",
+          "function_ru": "Основная зона",
+          "services": "Сервисов",
+          "around": "У соседей до 500 м",
+          "warning": "Ограничение"
+        }
+      }
+    ]
+  },
+  "form": {
+    "id": "urbanomy_form",
+    "title": "Этажность и использование",
+    "layers": [
+      {
+        "id": "urbanomy_form_layer",
+        "title": "Застройка",
+        "files": {
+          "existing": "existing/result.geojson",
+          "masterplan": "masterplan/result.geojson"
+        },
+        "field": "class",
+        "colors": {
+          "Нет зданий": "#dddcd5",
+          "До 1 этажа": "#aad8cc",
+          "Свыше 1 до 3": "#5fa9a6",
+          "Свыше 3 до 5": "#296e80",
+          "Более 5 этажей": "#273c62"
+        },
+        "fields": {
+          "row": "Квартал №",
+          "group": "Территория",
+          "n": "Здания",
+          "level": "Этажей в среднем",
+          "mx": "Максимум этажей",
+          "foot": "Пятно, м²",
+          "gfa": "Все этажи, м²",
+          "mxi": "Жильё, %",
+          "uses": "Зоны"
+        }
+      }
+    ]
+  },
+  "finance": {
+    "id": "urbanomy_finance",
+    "title": "Вложения в застройку",
+    "layers": [
+      {
+        "id": "urbanomy_finance_layer",
+        "title": "Воспроизводство фонда",
+        "files": {
+          "existing": "existing/result.geojson",
+          "masterplan": "masterplan/result.geojson"
+        },
+        "field": "class",
+        "colors": {
+          "Нет зданий": "#dcdcd7",
+          "До 100 млн ₽": "#aad8cc",
+          "100–300 млн ₽": "#5fa9a6",
+          "300–800 млн ₽": "#296e80",
+          "Свыше 800 млн ₽": "#273c62"
+        },
+        "fields": {
+          "row": "Квартал №",
+          "group": "Территория",
+          "cap": "Весь фонд, млн ₽",
+          "new": "Новые здания, млн ₽",
+          "n": "NPV фонда, млн ₽",
+          "rate": "IRR фонда, %",
+          "ret": "ROI фонда, %",
+          "pp": "Возврат, лет",
+          "dpp": "Дисконтированный возврат, лет",
+          "new_net": "Сальдо новых зданий, млн ₽",
+          "new_npv": "NPV новых зданий, млн ₽",
+          "new_irr": "IRR новых зданий, %",
+          "new_roi": "ROI новых зданий, %",
+          "new_pp": "Окупаемость новых зданий, лет",
+          "new_dpp": "С дисконтом для новых зданий, лет"
+        }
+      }
+    ]
+  },
+  "effects": {
+    "id": "urbanomy_effects",
+    "title": "Влияние на соседей",
+    "layers": [
+      {
+        "id": "urbanomy_effects_layer",
+        "title": "Квартал и его окружение",
+        "files": {
+          "existing": "existing/result.geojson",
+          "masterplan": "masterplan/result.geojson"
+        },
+        "field": "class",
+        "colors": {
+          "Потери от 10 млн ₽": "#963e40",
+          "Потери до 10 млн ₽": "#d98060",
+          "Без изменений": "#dedbd1",
+          "Рост до 10 млн ₽": "#69b3a5",
+          "Рост свыше 10 млн ₽": "#146d70",
+          "Только получатель": "#b3c2d5",
+          "Вне радиуса опытов": "#e6e9ed",
+          "Исходное положение · нет опыта": "#bdccd6"
+        },
+        "fields": {
+          "row": "Квартал №",
+          "total": "Земля в квартале, млн ₽",
+          "around3": "Соседи до 3 км",
+          "total3": "Земля у соседей, млн ₽",
+          "group": "Территория",
+          "own": "Внутри, млн ₽",
+          "percent": "Внутри, %",
+          "near": "У соседей, млн ₽",
+          "up": "С ростом",
+          "down": "Со снижением",
+          "tested": "Проверены соседи",
+          "trials": "Проверено изменений вокруг",
+          "source": "Макс. отклик от квартала №",
+          "change": "Его эффект, ₽"
+        }
+      }
+    ]
+  },
+  "response192": {
+    "id": "urbanomy_response192",
+    "title": "Отклик соседних кварталов",
+    "layers": [
+      {
+        "id": "urbanomy_response192_layer",
+        "title": "Стоимость и отклик",
+        "field": "class",
+        "files": {
+          "existing": "existing/result.geojson",
+          "masterplan": "masterplan/result.geojson"
+        },
+        "colors": {
+          "Снижение от 1 млн ₽": "#963e40",
+          "Снижение до 1 млн ₽": "#d98060",
+          "Без изменений": "#f0e9d8",
+          "Рост до 1 млн ₽": "#69b3a5",
+          "Рост от 1 млн ₽": "#146d70",
+          "Нет опыта в радиусе 3 км": "#D5DADF",
+          "Исходное положение · нет опыта": "#bdccd6"
+        },
+        "fields": {
+          "row": "Квартал №",
+          "total": "Земля в квартале, млн ₽",
+          "around3": "Соседи до 3 км",
+          "total3": "Земля у соседей, млн ₽",
+          "group": "Территория",
+          "source": "Изменённый квартал №",
+          "distance": "Расстояние, м",
+          "change": "Отклик, ₽",
+          "relative": "Отклик, %",
+          "trials": "Проверено соседей",
+          "up": "С ростом",
+          "down": "Со снижением"
+        }
+      }
+    ]
+  }
+}
