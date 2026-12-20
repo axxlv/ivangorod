@@ -13,7 +13,7 @@ ROOT = HERE.parents[1]
 OUT = HERE/'results'
 SRC = ROOT/'01_SOURCE_DATA'
 MAP = ROOT/'03_MAPS/libraries/Urbanomy'
-HOME = Path(os.environ.get('URBANOMY_HOME',Path.home()/'Desktop/ии/-/urbanomy_qgis_portable/urbanomy_qgis'))
+HOME = HERE/'urbanomy_qgis'  # Архивный расчёт. Блокнот работает с сохранёнными прогнозами.
 sys.path.insert(0,str(HOME/'backend/src'))
 from blocksnet.analysis.morphotypes import get_strelka_morphotypes
 from blocksnet.analysis.network.accessibility import area_accessibility

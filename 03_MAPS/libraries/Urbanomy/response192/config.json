@@ -1,0 +1,48 @@
+{
+  "id": "urbanomy_response192",
+  "title": "Отклик соседних кварталов",
+  "layers": [
+    {
+      "id": "urbanomy_response192_layer",
+      "title": "Наибольший отклик по модулю",
+      "field": "class",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "colors": {
+        "Снижение от 1 млн ₽": "#963e40",
+        "Снижение до 1 млн ₽": "#d98060",
+        "Без изменений": "#f0e9d8",
+        "Рост до 1 млн ₽": "#69b3a5",
+        "Рост от 1 млн ₽": "#146d70",
+        "Нет опыта в радиусе 3 км": "#D5DADF"
+      },
+      "fields": {
+        "row": "Квартал №",
+        "group": "Территория",
+        "source": "Изменённый квартал №",
+        "distance": "Расстояние, м",
+        "change": "Отклик, ₽",
+        "relative": "Отклик, %",
+        "trials": "Проверено соседей",
+        "up": "С ростом",
+        "down": "Со снижением"
+      }
+    },
+    {
+      "id": "urbanomy_response192_outline",
+      "title": "Границы 65 проектных кварталов",
+      "path": "project.geojson",
+      "color": "#283451",
+      "style": {
+        "width": 1.1,
+        "opacity": 0.9
+      },
+      "fields": {
+        "row": "Квартал №",
+        "group": "Территория"
+      }
+    }
+  ]
+}

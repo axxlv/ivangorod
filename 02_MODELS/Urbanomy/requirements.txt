@@ -1,17 +1,7 @@
-# CPython 3.12.9. Локальный Urbanomy QGIS 0.3.3 указывается через URBANOMY_HOME.
-blocksnet==1.0.0a9
-numpy==2.2.6
-pandas==2.3.3
-geopandas==1.2.0
-shapely==2.2.0
-pyproj==3.8.0
-scipy==1.18.1
-scikit-learn==1.9.1
-libpysal==4.15.1
-numba==0.61.2
-pandera==0.20.2
-matplotlib==3.11.2
-ipykernel==7.4.0
-# Необязательно для независимой проверки модели
-# catboost==1.2.10
-
+# CPython 3.12.16. Для run.py достаточно стандартной библиотеки.
+# Ядро блокнота и вывод парных схем
+ipykernel>=6,<8
+Pillow>=10,<14
+# Для повторной пространственной привязки из исходных слоёв
+shapely>=2.0,<3
+pyproj>=3.6,<4
