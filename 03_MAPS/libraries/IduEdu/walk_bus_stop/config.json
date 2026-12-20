@@ -1,0 +1,35 @@
+{
+  "id": "iduedu_walk_bus_stop",
+  "title": "Остановки · 15 минут пешком",
+  "layers": [
+    {
+      "id": "iduedu_walk_bus_stop_layer",
+      "title": "Доля жителей в 15 мин пешком",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "До 50 %": "#BB664C",
+        "50–<70 %": "#E2A36F",
+        "70–<85 %": "#E1D2A0",
+        "85–<95 %": "#80B4A3",
+        "95–100 %": "#3A817B",
+        "Нет данных": "#D9D8D2"
+      },
+      "fields": {
+        "block_id": "Квартал № (с 0)",
+        "source_fid": "Исходный FID",
+        "population": "Жителей",
+        "share_15min_pct": "Жители в 15 мин, %",
+        "population_15min": "Жители в 15 мин, чел.",
+        "mean_nearest_min": "До ближайшего, среднее, мин",
+        "mean_count_15min": "Объектов за 15 мин, среднее",
+        "reachable_share_pct": "Достижим хотя бы один объект, %",
+        "point_nearest_min": "От внутренней точки квартала, мин",
+        "point_count_15min": "От внутренней точки, объектов за 15 мин"
+      }
+    }
+  ]
+}

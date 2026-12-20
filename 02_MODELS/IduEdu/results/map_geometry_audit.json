@@ -1,0 +1,29 @@
+{
+  "existing": [],
+  "masterplan": [
+    {
+      "block_id": 0,
+      "relative_area_change_wgs84": 1.3532913477693313e-09
+    },
+    {
+      "block_id": 39,
+      "relative_area_change_wgs84": 3.9517070504899723e-07
+    },
+    {
+      "block_id": 45,
+      "relative_area_change_wgs84": 1.4205396000656301e-16
+    },
+    {
+      "block_id": 50,
+      "relative_area_change_wgs84": 1.7147102412619905e-08
+    },
+    {
+      "block_id": 103,
+      "relative_area_change_wgs84": 2.0798570773788835e-08
+    },
+    {
+      "block_id": 108,
+      "relative_area_change_wgs84": 4.0984957717932424e-05
+    }
+  ]
+}

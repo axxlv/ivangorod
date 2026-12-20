@@ -1,0 +1,3049 @@
+{
+  "existing": {
+    "state": "existing",
+    "source_snapshot": "3bb6640e09c50a605564185de78bbcd9fd09f16e",
+    "metric_crs": 32635,
+    "layers": [
+      {
+        "path": "01_SOURCE_DATA/existing/base/blocks.geojson",
+        "sha256": "4cacc95c0f50460b30a5faf7389c48fc9bf9c6181c32d87265907f21b4bc2991",
+        "features": 128,
+        "source_crs": "urn:ogc:def:crs:EPSG::32635",
+        "effective_crs": "EPSG:32635",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 128
+        },
+        "missing_properties": {
+          "FID": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/base/boundary.geojson",
+        "sha256": "07ce885eedcbdc01a414b306507c80d3d964fa14108a7a95441078ddbf138125",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 1
+        },
+        "missing_properties": {
+          "name": 0,
+          "population": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/base/building.geojson",
+        "sha256": "f4150f594f69027d13a21907df1ddd8bf138212e5d3435b24910816079f7efa0",
+        "features": 1077,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 1077
+        },
+        "missing_properties": {
+          "Is_living": 0,
+          "address": 1058,
+          "number_of_floors": 0,
+          "population_rosstat": 0,
+          "footprint_area": 0,
+          "living_area": 0,
+          "non_living_area": 0,
+          "population": 0,
+          "build_floor_area": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/base/landuse.geojson",
+        "sha256": "5fda25246c7031bba1ee66e5a28c2c099439ff712e78f30cf3c303546f1bd8ad",
+        "features": 456,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 456
+        },
+        "missing_properties": {
+          "CLASSID": 0,
+          "function": 5
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/base/railways.geojson",
+        "sha256": "78a06a7465024dece1067d7f25b5b8c22f0a55fa0f6cde0237c2df8f91204278",
+        "features": 29,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiLineString": 29
+        },
+        "missing_properties": {
+          "id": 0,
+          "@id": 0,
+          "branch": 25,
+          "bridge": 27,
+          "construction:electrified": 29,
+          "construction:frequency": 29,
+          "construction:voltage": 29,
+          "electrified": 3,
+          "gauge": 5,
+          "layer": 27,
+          "loading_gauge": 29,
+          "maxspeed": 29,
+          "maxspeed:freight": 29,
+          "operator": 24,
+          "passenger_lines": 24,
+          "proposed:electrified": 28,
+          "proposed:frequency": 28,
+          "proposed:voltage": 28,
+          "railway": 0,
+          "railway:alsn": 29,
+          "railway:traffic_mode": 24,
+          "railway:train_protection": 29,
+          "ref": 29,
+          "service": 5,
+          "source": 29,
+          "tunnel": 29,
+          "usage": 24
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/base/river.geojson",
+        "sha256": "496f9586ff98a4b2b3412577fb15f5d4af3226d07a1fc38f3c4e7a754f1196a3",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 2
+        },
+        "missing_properties": {
+          "id": 0,
+          "@id": 0,
+          "description": 1,
+          "name": 1,
+          "name:ru": 2,
+          "natural": 0,
+          "type": 0,
+          "water": 0,
+          "alt_name": 2,
+          "name:fi": 2,
+          "old_name": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/base/roads.geojson",
+        "sha256": "6c3817ea8e6634ac62877da76463a904dc36e012772c8f20d33ae854043ca654",
+        "features": 414,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiLineString": 414
+        },
+        "missing_properties": {
+          "highway_type": 0,
+          "highway_type_id": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/base/water.geojson",
+        "sha256": "5f1aa41f37cf0ced12773e4c004072a5eaf5248d985426d811b33722bc164db3",
+        "features": 31,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 31
+        },
+        "missing_properties": {
+          "id": 1,
+          "natural": 2,
+          "water": 20,
+          "name:ru": 30,
+          "natural_2": 30,
+          "type": 30
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/bakery.geojson",
+        "sha256": "d4b3ededb9f658221acba046d03a987993af9c0d0f5b6d4f0d28027166bc1cef",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/bank.geojson",
+        "sha256": "2af4d6b74f8ce5796440a0b439b78643b92f93da5a9b29d2374e8abddb1c8462",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 2
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/bar.geojson",
+        "sha256": "eb2247730f5684e320517c7e08a9482c71aca04170559f6a23b96aa4686b9a22",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "service_id": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/beach.geojson",
+        "sha256": "ca83c2060f198a7dbd33acd31cab61b3a163a36bba7567bfa2f7d2b5b3a90840",
+        "features": 4,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 4
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "capacity": 4,
+          "service_id": 4
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/beauty.geojson",
+        "sha256": "2792aeeffcbb0d8f51452205f92834d201fd6eae9e58c017e8ce64674f1453ee",
+        "features": 4,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 4
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 4
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/boilerhouse.geojson",
+        "sha256": "9aed0e7dacf2369d63a7386cf1c7e2c105ca2fe26a17d2130bf8803c09cc4b48",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 2
+        },
+        "missing_properties": {
+          "service_id": 2,
+          "service_name": 0,
+          "capacity": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/bus_stop.geojson",
+        "sha256": "d0aa5d02db02fed04ed511a9e4299d0b6dfbec8d87818f83c5f4fe73b18f11ff",
+        "features": 15,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 15
+        },
+        "missing_properties": {
+          "service_id": 15,
+          "service_name": 0,
+          "capacity": 15
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/cafe.geojson",
+        "sha256": "28e3c052baa7aabee9e87fdb3467b0207df1c0725beb07d476bb83a5de3fe5e3",
+        "features": 5,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 5
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 5
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/cell_tower.geojson",
+        "sha256": "e3d3ab267f47a74580fa8079e4299a3eaedfb68126c35650643618525166b586",
+        "features": 20,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 20
+        },
+        "missing_properties": {
+          "service_id": 20,
+          "service_name": 0,
+          "capacity": 20
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/cemetery.geojson",
+        "sha256": "2bc873fb5b24dc0971345b2eeb7d736b4cabb18a07aa03008c77617204324dc8",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 1
+        },
+        "missing_properties": {
+          "service_id": 1,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/chemical.geojson",
+        "sha256": "24e41536ec4a4e221cca0af7da9559321907c24e494d8158f0cabbff7c4fb520",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 1
+        },
+        "missing_properties": {
+          "service_id": 1,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/clothes.geojson",
+        "sha256": "a3ba5c6571cce0819211f10bfd4a6bf1417403ad017fee5b3baff27ad0ce38bc",
+        "features": 6,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 6
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 6
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/college.geojson",
+        "sha256": "d6ae8442f3e6f384b3edafe8f38c1d896e0531443d9ff410393a0ec34ca45609",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/community_centre.geojson",
+        "sha256": "86464d671a29ab5b2b758d39e5a275c532524917fe07fae70943dfb0e199d41f",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/construction.geojson",
+        "sha256": "28fbf8984cf0bb7233230b9b9e518e3ca6591d1d4201214a17496cdeaf8cef77",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 3
+        },
+        "missing_properties": {
+          "service_id": 3,
+          "service_name": 0,
+          "capacity": 3
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/convenience.geojson",
+        "sha256": "9532a445108c93b99d4062b245c2848bc87f6c242ca1857baf7782afe25e6ae3",
+        "features": 8,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 8
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "srevice_name": 0,
+          "capacity": 8
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/dentist.geojson",
+        "sha256": "56c5d04fa31ed3fbb42f6260a73a18f8c65cc353945346df57601063814b859b",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 2
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/electronic.geojson",
+        "sha256": "eba5761d3b70d92d6453f484ba94e7d57a0ce9e37e7d051eb4d10ab0a6c5c714",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/embankment.geojson",
+        "sha256": "1f1b0cb52980d1d4e7628f05c69ed88718a46cfd1c7013287b2da7232d538975",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 1
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "capacity": 1,
+          "service_id": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/emergency.geojson",
+        "sha256": "c536f260fefdf11bab234a9e675def48102ff32703b83fea6e0e51fe4c3bf336",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/engineering.geojson",
+        "sha256": "112db66f6bf37f7a5a1a1b5a78e81f9715f6baa5289260757c49dcf256466a7a",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 1
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "capacity": 1,
+          "service_id": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/extra_education.geojson",
+        "sha256": "7c70319fd8b3cec8e83dec6f15ee4cc8bc597edb9411e82b3570c8709062b8f2",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 3
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 3
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/farmland.geojson",
+        "sha256": "91659b0f85f50be6b2f79ebba717b70052704a9ea27c56df8c7cdd832a77225c",
+        "features": 12,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 12
+        },
+        "missing_properties": {
+          "service_id": 12,
+          "service_name": 0,
+          "capacity": 12
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/fire_station.geojson",
+        "sha256": "f77f337b424bdb67e56f24802a1f6b2d1f3730dce26d2013398b74792b236a31",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/food_industry.geojson",
+        "sha256": "431a1cb53fcb0300925abfa6432fc8c1089921586eea2d26c9dbaf7c1b305d74",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 2
+        },
+        "missing_properties": {
+          "service_id": 2,
+          "service_name": 0,
+          "capacity": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/forest.geojson",
+        "sha256": "f06b437ba6fd8af33b0a89ceae64936f527a4b45d2efbc1a670d39191e3bc976",
+        "features": 22,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 22
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "service_id": 22,
+          "capacity": 22
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/fuel.geojson",
+        "sha256": "91f42d880fa756b88d5e823d2ff369e789baf2003847a01d8999966487327297",
+        "features": 4,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 4
+        },
+        "missing_properties": {
+          "service_id": 4,
+          "service_name": 0,
+          "capacity": 4
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/hairdresser.geojson",
+        "sha256": "2e39a20b5f8c8440c9000fd9564f9caa205e71133309aacda83bc680ba04217c",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 3
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 3
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/historic.geojson",
+        "sha256": "653731dff4b6f486b01334e0ad7bf4efd4902fce801865708f9820f40548dd52",
+        "features": 13,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 13
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 13
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/hospital.geojson",
+        "sha256": "fef993127ed2272122d2dc9c3f02bfff7f30f07194cce1ee6a0d166424ed7c4c",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 2
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/hostel.geojson",
+        "sha256": "cc429af9dea0fc7968b2737e00112a57e505eb6e5358ab84afe7b636aad5e96d",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:EPSG::3857",
+        "effective_crs": "EPSG:3857",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 2
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/hotel.geojson",
+        "sha256": "152e7f32b2e7384d40a432b6abb926586261258c17161b2b0771b4ea010edffc",
+        "features": 4,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 4
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 4
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/household.geojson",
+        "sha256": "8617c8e2671aef89ca0a2beef5cbfd85c03c26a3effa836e75d435f0bb87358f",
+        "features": 4,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 4
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "service_id": 4,
+          "capacity": 4
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/houseware.geojson",
+        "sha256": "9abb441ea34a171cdfca23d10ffbf783938828547f221332b91360d05072953e",
+        "features": 4,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 4
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 4
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/hydroelectric_pp.geojson",
+        "sha256": "9523985247cfc3cf0bf2f2ec25b56222d5486587abae4396a547855508f81b38",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 1
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "capacity": 1,
+          "service_id": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/kindergarten.geojson",
+        "sha256": "777d95cf036dd7b87d70b9bd4a1229314fc6d828f4748d2b8556c6b58070edde",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 3
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/lawyer.geojson",
+        "sha256": "5ddfa6f51e269a79ae564814d1d82456f5b4069b136d4997f1b948412657b4c1",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/library.geojson",
+        "sha256": "45bc9128fac8652eee8f3bde95b7a2346767326959238c22a59c9c0e73a50670",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/light_industry.geojson",
+        "sha256": "137e7baaa24cf682ffc946ab486bd006f2f2dcbea126d688503d180c7990ea21",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 1
+        },
+        "missing_properties": {
+          "service_id": 1,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/mall.geojson",
+        "sha256": "66c5f7c7d16e2e42415765b016681e5bd80ee84a382959fa278494f89b90e9e0",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 2
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/marketplace.geojson",
+        "sha256": "027f00e005fd27e7bc65227325960f12786b906f93a0cd0ee2519b1176dc8f35",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/mfz.geojson",
+        "sha256": "29090bfafd3bacebccba474856a31884670c7c0a6220f2115ba015d733143f75",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/museum.geojson",
+        "sha256": "cbc4d30c3e57552ce4479d6f2b76011717feccfa76eba59054c016a4d99765f6",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 3
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 3
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/orphanage.geojson",
+        "sha256": "9850ab7d10b5729827e2c34d4c8224591b878b607337b376635698ccdf6642a3",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/outpost.geojson",
+        "sha256": "a92bc54328f487b02a985dcaceb2e12bf9d20ec97975157188135938675cdb25",
+        "features": 16,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 16
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 16
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/park.geojson",
+        "sha256": "fed41ef5f60917dbacde4bc1c41ebd9b9dddab8cdf1c004568bd2758cf0bd300",
+        "features": 4,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 4
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "service_id": 4,
+          "capacity": 4
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/parking.geojson",
+        "sha256": "2d1588945ba3e7597bdcd560a928295b9c1258aa6781bd8750259dd99d7300b1",
+        "features": 36,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 36
+        },
+        "missing_properties": {
+          "service_id": 36,
+          "service_name": 0,
+          "capacity": 36
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/pharmacy.geojson",
+        "sha256": "1202dd7fe97ef034d428931b79f15ed407c10411e99e9c8fd6f0aa99d94a0f33",
+        "features": 9,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 9
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 9
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/pitch.geojson",
+        "sha256": "5f2ab2d309f5255f2d7f5b71138d4be3b4af035c31e73c06fad1af782d171f86",
+        "features": 9,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 9
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "service_id": 9,
+          "capacity": 9
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/playground.geojson",
+        "sha256": "688df738cc8dc62b164f8e5d8c953ccfdfa94a01ee1ada9a3f9160ecb33a3371",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 3
+        },
+        "missing_properties": {
+          "service_id": 3,
+          "service_name": 0,
+          "capacity": 3
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/police.geojson",
+        "sha256": "079901d4588678c0a8cc27f064358e65204aa16529b69a5232ef4248bf82af39",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 1,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/polyclinic.geojson",
+        "sha256": "8e8ba302bc3d4ad960e94835adc1b34b11f195d00632bd3cd8bf81378776fa9a",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 2
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/post_office.geojson",
+        "sha256": "7d78287aa5ff00357439ab964bcd0c0cd898124e37ad913da8b986e781399dc5",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 2
+        },
+        "missing_properties": {
+          "capacity": 2,
+          "service_id": 0,
+          "service_name": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/pumping_station.geojson",
+        "sha256": "434786347a9b316e0e9a86fce11a8e1b339ef3deb4063ed3dc6a0df638ace7be",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 1,
+          "capacity": 1,
+          "service_name": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/recruitment.geojson",
+        "sha256": "bb024278eee950c10fbb702cc4b215f05c885733a32152d392d20a00f6af5127",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/rehabilitation.geojson",
+        "sha256": "56c9b82930f397ccabebfe0c88f2a6e8b100c4bb2cb97523c1e98318545ffe84",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/religion.geojson",
+        "sha256": "125ada9f3f92f29858dbd22fd01f57500121dcc4a0db2d1963a16f3861dc7b6a",
+        "features": 4,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 4
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 4
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/restaurant.geojson",
+        "sha256": "8ef633d2f1f123c5ee7e97931168b149a4b000935e306473c0779795e99ec7f1",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/school.geojson",
+        "sha256": "94a2e54953364668e95bfc21eefaf050b2d93d492e24019b4def568429c7e06b",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 2
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/sport_centre.geojson",
+        "sha256": "314b8e0e00f541b2a75dc8a8cf416949ca06a18d7aba4ebe66fd0667b3f6f752",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/stadium.geojson",
+        "sha256": "33523af4f31c303545d24f884926d149fa326feed63dfb69f70f557f0c0c8e46",
+        "features": 7,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 7
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 7
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/substation.geojson",
+        "sha256": "5825076449b28c6951e7d7a34a0f92112b7b3c284c1d6b0e54f59274a7554003",
+        "features": 23,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 23
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "service_id": 23,
+          "capacity": 23
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/supermarket.geojson",
+        "sha256": "b784f6dbc6e25bb4a67c231b8c12429f466952229c3d9ac6386b781f98544d8d",
+        "features": 7,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 7
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 7
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/swimming_pool.geojson",
+        "sha256": "f6e34edd892e21702bf34de3ebea04d5133f1c558b92820db0ff773340db0975",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/train_building.geojson",
+        "sha256": "06d0bb4711ccf3f43b15e27ddcca25c923dc00356ab49bed873b65d769bfdfe5",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/train_station.geojson",
+        "sha256": "dfb660bdb654ae6bb39cfe2d1166bdbb47db9d61b9e95e427e660715a047333c",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 1,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/university.geojson",
+        "sha256": "0af157fb8e5c6be0cdd39d854cd66f8ebe5dad9af21408b3c49deeff60cfda4c",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/veterinary.geojson",
+        "sha256": "322d47cee98c0b120ac91a31f67964a508665a27ac5208a3053cb6b1be569eba",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/wastewater_plant.geojson",
+        "sha256": "5806ba6c218a8d9ce656f959a3c7ab39db6f5975ed1563b5731e5373a9ae83fe",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 1
+        },
+        "missing_properties": {
+          "service_id": 1,
+          "capacity": 1,
+          "service_name": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/water_works.geojson",
+        "sha256": "2784cb49c83b17c3966547bdcaa9c2564e83992cb688c4bfdc6d78beea92685e",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "capacity": 1,
+          "service_name": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/existing/services/women_clinic.geojson",
+        "sha256": "3ee63f1540e16bf4c159dfe08fdf0254406a00dc0fe9b163172ac53f1cdfc93a",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      }
+    ],
+    "blocks": 128,
+    "buildings": 1077,
+    "residential_buildings": 485,
+    "population": 9635,
+    "population_boundary": 9553,
+    "duplicate_block_fid_rows": 90,
+    "building_fallback": [
+      {
+        "building_id": "existing:building:0027",
+        "block_id": 86,
+        "distance_m": 36.45930541864162
+      },
+      {
+        "building_id": "existing:building:0680",
+        "block_id": 116,
+        "distance_m": 7.376922290779792
+      }
+    ],
+    "building_unassigned": 0,
+    "services": 275,
+    "services_in_blocks": 274,
+    "services_outside_blocks": 1,
+    "duplicate_source_service_id_rows": 115,
+    "service_types": 68,
+    "excluded_layers": [
+      "forest",
+      "farmland"
+    ],
+    "duplicate_recruitment_removed": true,
+    "raw_service_features": 310,
+    "service_counts_by_type": {
+      "bakery": 1,
+      "bank": 2,
+      "bar": 1,
+      "beach": 4,
+      "beauty": 4,
+      "boilerhouse": 2,
+      "bus_stop": 15,
+      "cafe": 5,
+      "cell_tower": 20,
+      "cemetery": 1,
+      "chemical": 1,
+      "clothes": 6,
+      "college": 1,
+      "community_centre": 1,
+      "construction": 3,
+      "convenience": 8,
+      "dentist": 2,
+      "electronic": 1,
+      "embankment": 1,
+      "emergency": 1,
+      "engineering": 1,
+      "extra_education": 3,
+      "fire_station": 1,
+      "food_industry": 2,
+      "fuel": 4,
+      "hairdresser": 3,
+      "historic": 13,
+      "hospital": 2,
+      "hostel": 2,
+      "hotel": 4,
+      "household": 4,
+      "houseware": 4,
+      "hydroelectric_pp": 1,
+      "kindergarten": 3,
+      "lawyer": 1,
+      "library": 1,
+      "light_industry": 1,
+      "mall": 2,
+      "marketplace": 1,
+      "mfz": 1,
+      "museum": 3,
+      "orphanage": 1,
+      "outpost": 16,
+      "park": 4,
+      "parking": 36,
+      "pharmacy": 9,
+      "pitch": 9,
+      "playground": 3,
+      "police": 1,
+      "polyclinic": 2,
+      "post_office": 2,
+      "pumping_station": 1,
+      "rehabilitation": 1,
+      "religion": 4,
+      "restaurant": 1,
+      "school": 2,
+      "sport_centre": 1,
+      "stadium": 7,
+      "substation": 23,
+      "supermarket": 7,
+      "swimming_pool": 1,
+      "train_building": 1,
+      "train_station": 1,
+      "university": 1,
+      "veterinary": 1,
+      "wastewater_plant": 1,
+      "water_works": 1,
+      "women_clinic": 1
+    },
+    "service_counts_by_group": {
+      "education": 10,
+      "healthcare": 18,
+      "social_sphere": 1,
+      "culture": 21,
+      "recreation": 30,
+      "retail": 34,
+      "food": 7,
+      "tourism": 6,
+      "household_services": 15,
+      "transport": 57,
+      "infrastructure": 50,
+      "industry": 4,
+      "nature": 0,
+      "special": 19,
+      "other": 3
+    },
+    "capacities": {
+      "school": {
+        "total_places": 1080,
+        "missing_capacity": 0
+      },
+      "kindergarten": {
+        "total_places": 542,
+        "missing_capacity": 0
+      }
+    }
+  },
+  "masterplan": {
+    "state": "masterplan",
+    "source_snapshot": "3bb6640e09c50a605564185de78bbcd9fd09f16e",
+    "metric_crs": 32635,
+    "layers": [
+      {
+        "path": "01_SOURCE_DATA/masterplan/base/blocks.geojson",
+        "sha256": "c7a7519aa7617784f8f189475a1dd121ab54453527c29db59ba666366799742a",
+        "features": 192,
+        "source_crs": "urn:ogc:def:crs:EPSG::32635",
+        "effective_crs": "EPSG:32635",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 192
+        },
+        "missing_properties": {
+          "FID": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/base/boundary.geojson",
+        "sha256": "07ce885eedcbdc01a414b306507c80d3d964fa14108a7a95441078ddbf138125",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 1
+        },
+        "missing_properties": {
+          "name": 0,
+          "population": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/base/building.geojson",
+        "sha256": "247be05b599703850730f487e43a1e407ac967354ef07f92d61aa7e84f022749",
+        "features": 1293,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 1293
+        },
+        "missing_properties": {
+          "Is_living": 0,
+          "address": 1274,
+          "number_of_floors": 0,
+          "population_rosstat": 216,
+          "footprint_area": 0,
+          "living_area": 0,
+          "non_living_area": 0,
+          "population": 0,
+          "build_floor_area": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/base/change_boundaries.geojson",
+        "sha256": "7a147ad8b6c071ca963db745118a38ffb6dade62ac9f1e99a4e6ec0f8ab07562",
+        "features": 7,
+        "source_crs": null,
+        "effective_crs": "EPSG:4326",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiLineString": 7
+        },
+        "missing_properties": {
+          "group_id": 0,
+          "name": 0,
+          "blocks": 0,
+          "area_ha": 0,
+          "buildings": 0,
+          "rows_v12": 0,
+          "scope": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/base/landuse.geojson",
+        "sha256": "0d71d8a1680a0b2282f6b697a39d376b20232bc960ff66b9bf32010e19919dda",
+        "features": 442,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 442
+        },
+        "missing_properties": {
+          "CLASSID": 0,
+          "function": 6
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/base/railways.geojson",
+        "sha256": "78a06a7465024dece1067d7f25b5b8c22f0a55fa0f6cde0237c2df8f91204278",
+        "features": 29,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiLineString": 29
+        },
+        "missing_properties": {
+          "id": 0,
+          "@id": 0,
+          "branch": 25,
+          "bridge": 27,
+          "construction:electrified": 29,
+          "construction:frequency": 29,
+          "construction:voltage": 29,
+          "electrified": 3,
+          "gauge": 5,
+          "layer": 27,
+          "loading_gauge": 29,
+          "maxspeed": 29,
+          "maxspeed:freight": 29,
+          "operator": 24,
+          "passenger_lines": 24,
+          "proposed:electrified": 28,
+          "proposed:frequency": 28,
+          "proposed:voltage": 28,
+          "railway": 0,
+          "railway:alsn": 29,
+          "railway:traffic_mode": 24,
+          "railway:train_protection": 29,
+          "ref": 29,
+          "service": 5,
+          "source": 29,
+          "tunnel": 29,
+          "usage": 24
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/base/river.geojson",
+        "sha256": "496f9586ff98a4b2b3412577fb15f5d4af3226d07a1fc38f3c4e7a754f1196a3",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 2
+        },
+        "missing_properties": {
+          "id": 0,
+          "@id": 0,
+          "description": 1,
+          "name": 1,
+          "name:ru": 2,
+          "natural": 0,
+          "type": 0,
+          "water": 0,
+          "alt_name": 2,
+          "name:fi": 2,
+          "old_name": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/base/roads.geojson",
+        "sha256": "e62e48f34cca940b1b4105d1f1112e4b77c33717f5ba6b66bc755fcf00c8d7e7",
+        "features": 491,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiLineString": 491
+        },
+        "missing_properties": {
+          "highway_type": 0,
+          "highway_type_id": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/base/water.geojson",
+        "sha256": "5f1aa41f37cf0ced12773e4c004072a5eaf5248d985426d811b33722bc164db3",
+        "features": 31,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 31
+        },
+        "missing_properties": {
+          "id": 1,
+          "natural": 2,
+          "water": 20,
+          "name:ru": 30,
+          "natural_2": 30,
+          "type": 30
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/bakery.geojson",
+        "sha256": "acb5161e21c4d2dc091e886b75a55f4e290ae19c46ab2855361462edbbee22ce",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 3
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 3
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/bank.geojson",
+        "sha256": "828b5221f360e1aded6e2873a66f9fb2942837985cb121c2f945bfa67b98ab24",
+        "features": 4,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 4
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 4
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/bar.geojson",
+        "sha256": "9144ac239c9af35261d39a79e6fbbe4c0c63b12a84a2fc044603ef0343d8116a",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 3
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "service_id": 0,
+          "capacity": 3
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/beach.geojson",
+        "sha256": "ca83c2060f198a7dbd33acd31cab61b3a163a36bba7567bfa2f7d2b5b3a90840",
+        "features": 4,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 4
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "capacity": 4,
+          "service_id": 4
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/beauty.geojson",
+        "sha256": "6bf417d207c5333791166d5e557861c9d3bfbd2a85e0e654f9c5a87bdefb10ee",
+        "features": 8,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 8
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 8
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/boilerhouse.geojson",
+        "sha256": "9aed0e7dacf2369d63a7386cf1c7e2c105ca2fe26a17d2130bf8803c09cc4b48",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 2
+        },
+        "missing_properties": {
+          "service_id": 2,
+          "service_name": 0,
+          "capacity": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/bus_stop.geojson",
+        "sha256": "862d266cae3fcf63c61fa4a70b4e596c5f5651e24fc1f7333727816ad2ccfc73",
+        "features": 30,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 30
+        },
+        "missing_properties": {
+          "service_id": 30,
+          "service_name": 0,
+          "capacity": 30
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/cafe.geojson",
+        "sha256": "e55b4a5330ad988df09840aa8da133a25f0ed8d10b688ea7f3f1a1e8383397d5",
+        "features": 18,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 18
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 18
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/cell_tower.geojson",
+        "sha256": "e3d3ab267f47a74580fa8079e4299a3eaedfb68126c35650643618525166b586",
+        "features": 20,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 20
+        },
+        "missing_properties": {
+          "service_id": 20,
+          "service_name": 0,
+          "capacity": 20
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/cemetery.geojson",
+        "sha256": "2bc873fb5b24dc0971345b2eeb7d736b4cabb18a07aa03008c77617204324dc8",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 1
+        },
+        "missing_properties": {
+          "service_id": 1,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/chemical.geojson",
+        "sha256": "24e41536ec4a4e221cca0af7da9559321907c24e494d8158f0cabbff7c4fb520",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 1
+        },
+        "missing_properties": {
+          "service_id": 1,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/clothes.geojson",
+        "sha256": "a3ba5c6571cce0819211f10bfd4a6bf1417403ad017fee5b3baff27ad0ce38bc",
+        "features": 6,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 6
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 6
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/college.geojson",
+        "sha256": "d6ae8442f3e6f384b3edafe8f38c1d896e0531443d9ff410393a0ec34ca45609",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/community_centre.geojson",
+        "sha256": "2eff459bdcf504db54e54f736b1c60960039e77247421a87a58a98030872f7cc",
+        "features": 8,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 8
+        },
+        "missing_properties": {
+          "service_id": 7,
+          "service_name": 0,
+          "capacity": 8
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/construction.geojson",
+        "sha256": "28fbf8984cf0bb7233230b9b9e518e3ca6591d1d4201214a17496cdeaf8cef77",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 3
+        },
+        "missing_properties": {
+          "service_id": 3,
+          "service_name": 0,
+          "capacity": 3
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/convenience.geojson",
+        "sha256": "e856c4130666024ad6caa572e93acab5cce155323e913d1d0d0e3d0c385fab6d",
+        "features": 21,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 21
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "srevice_name": 0,
+          "capacity": 21
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/dentist.geojson",
+        "sha256": "4a0df3f242903bbf87c0bac60a17c65c01b8f930a39e76051d4533880eeb86df",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 3
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 3
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/electronic.geojson",
+        "sha256": "eba5761d3b70d92d6453f484ba94e7d57a0ce9e37e7d051eb4d10ab0a6c5c714",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/embankment.geojson",
+        "sha256": "52fdab84c434e31ec6899b2b53c60f117c6ed90519ec3a0f4da95752a7aa01c3",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 3
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "capacity": 3,
+          "service_id": 3
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/emergency.geojson",
+        "sha256": "c536f260fefdf11bab234a9e675def48102ff32703b83fea6e0e51fe4c3bf336",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/engineering.geojson",
+        "sha256": "5cbba0e86341c264f320835c51d425a539ebb2a8e62ad1f2f362caba44aa7529",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 2
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "capacity": 2,
+          "service_id": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/extra_education.geojson",
+        "sha256": "6a3878b2bea89e8e1f6ec799cfad90b8f3e23b77d62f2f4b76ad9bda151e0cba",
+        "features": 7,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 7
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 7
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/farmland.geojson",
+        "sha256": "91659b0f85f50be6b2f79ebba717b70052704a9ea27c56df8c7cdd832a77225c",
+        "features": 12,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 12
+        },
+        "missing_properties": {
+          "service_id": 12,
+          "service_name": 0,
+          "capacity": 12
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/fire_station.geojson",
+        "sha256": "f77f337b424bdb67e56f24802a1f6b2d1f3730dce26d2013398b74792b236a31",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/food_industry.geojson",
+        "sha256": "431a1cb53fcb0300925abfa6432fc8c1089921586eea2d26c9dbaf7c1b305d74",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 2
+        },
+        "missing_properties": {
+          "service_id": 2,
+          "service_name": 0,
+          "capacity": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/forest.geojson",
+        "sha256": "09cb65bb1d915e906eb3ac4ec0d7dc344b403abdc781d5360d6d5676224934eb",
+        "features": 21,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 21
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "service_id": 21,
+          "capacity": 21
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/fuel.geojson",
+        "sha256": "4759c4e2e5c6365ae6ddb5e4d2595623ad0f33f92fc49bb09e54ca7b1190787d",
+        "features": 6,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 6
+        },
+        "missing_properties": {
+          "service_id": 6,
+          "service_name": 0,
+          "capacity": 6
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/hairdresser.geojson",
+        "sha256": "2e39a20b5f8c8440c9000fd9564f9caa205e71133309aacda83bc680ba04217c",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 3
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 3
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/historic.geojson",
+        "sha256": "653731dff4b6f486b01334e0ad7bf4efd4902fce801865708f9820f40548dd52",
+        "features": 13,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 13
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 13
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/hospital.geojson",
+        "sha256": "fef993127ed2272122d2dc9c3f02bfff7f30f07194cce1ee6a0d166424ed7c4c",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 2
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/hostel.geojson",
+        "sha256": "cc429af9dea0fc7968b2737e00112a57e505eb6e5358ab84afe7b636aad5e96d",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:EPSG::3857",
+        "effective_crs": "EPSG:3857",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 2
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/hotel.geojson",
+        "sha256": "9f5a8350575814ddcb0530cbfac708d8fad71c14e83be90d4de8312e9b11b144",
+        "features": 9,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 9
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 9
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/household.geojson",
+        "sha256": "c53dfcc82a51b85655b72f7b38684fa0df0a69f65cb34984d0d7e58c9a083b9a",
+        "features": 9,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 9
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "service_id": 9,
+          "capacity": 9
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/houseware.geojson",
+        "sha256": "75d776b8d66c07dc63822573fe3d65ab31ec2dcc4ee4246410d2a7244c7ce6b9",
+        "features": 8,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 8
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 8
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/hydroelectric_pp.geojson",
+        "sha256": "9523985247cfc3cf0bf2f2ec25b56222d5486587abae4396a547855508f81b38",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 1
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "capacity": 1,
+          "service_id": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/kindergarten.geojson",
+        "sha256": "e32fcc8f8d2444c4e3041b846e66ba920af3ab337b32f818bd4c44bbb548664d",
+        "features": 11,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 11
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/lawyer.geojson",
+        "sha256": "5ddfa6f51e269a79ae564814d1d82456f5b4069b136d4997f1b948412657b4c1",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/library.geojson",
+        "sha256": "4d2e8fcf1efc08ae9b8c58f38c6209857b394276db28c8a3dbb7e0ce32f00f90",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 2
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/light_industry.geojson",
+        "sha256": "79da87b024eb58c77ca69de6a304728593a6633b783fa653f8955dca02b1bbeb",
+        "features": 2,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 2
+        },
+        "missing_properties": {
+          "service_id": 2,
+          "service_name": 0,
+          "capacity": 2
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/mall.geojson",
+        "sha256": "bda8c051031ee755b28e5b401616d3937ef2f1568eb25534bf1826899cbaf24c",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 3
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 3
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/marketplace.geojson",
+        "sha256": "8764d8dd33a26354e05e6090236b3608f1168618698f9e477ecc9492309fb29b",
+        "features": 4,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 4
+        },
+        "missing_properties": {
+          "service_id": 3,
+          "service_name": 0,
+          "capacity": 4
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/mfz.geojson",
+        "sha256": "29090bfafd3bacebccba474856a31884670c7c0a6220f2115ba015d733143f75",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/museum.geojson",
+        "sha256": "e43e70bdd719d9b2f03ae8ea3189a8d37ccb868e425e8da3c29a9c885fd5f3d2",
+        "features": 5,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 5
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 5
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/orphanage.geojson",
+        "sha256": "9850ab7d10b5729827e2c34d4c8224591b878b607337b376635698ccdf6642a3",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/outpost.geojson",
+        "sha256": "a92bc54328f487b02a985dcaceb2e12bf9d20ec97975157188135938675cdb25",
+        "features": 16,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 16
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 16
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/park.geojson",
+        "sha256": "98ca63f15b3de1086d0205e6c54f8734134b6478bda2e3ce59c8d9f26bfa0a9e",
+        "features": 6,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPolygon": 6
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "service_id": 6,
+          "capacity": 6
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/parking.geojson",
+        "sha256": "8042fcbe2ae387bbbd84476783e5312671084d99d306faec6e56564f504d0104",
+        "features": 111,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 111
+        },
+        "missing_properties": {
+          "service_id": 111,
+          "service_name": 0,
+          "capacity": 111
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/pharmacy.geojson",
+        "sha256": "4f3e7019158f5cc5c8d7143845712272b7f04ed1af8b3fc60e1a2e2e30ac2b07",
+        "features": 21,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 21
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 21
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/pitch.geojson",
+        "sha256": "199cf82bed30b7c5a9b4998d6d8d434a55fd5e2fb6031bd75727806b6be1d969",
+        "features": 18,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 18
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "service_id": 18,
+          "capacity": 18
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/playground.geojson",
+        "sha256": "a3ceb667b8a9476847e58f5ff5356fdc73d797af0b62d2fa15b0a3594f529be8",
+        "features": 7,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 7
+        },
+        "missing_properties": {
+          "service_id": 7,
+          "service_name": 0,
+          "capacity": 7
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/police.geojson",
+        "sha256": "079901d4588678c0a8cc27f064358e65204aa16529b69a5232ef4248bf82af39",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 1,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/polyclinic.geojson",
+        "sha256": "0cbf929cd7aebb152cc9c4ad22477feab5f9e1947c90217fb03b03edbbc0647e",
+        "features": 4,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 4
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 4
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/post_office.geojson",
+        "sha256": "78d710de97b56d12430fa9d2037feba1008e3db4973ea351bb00306814be738f",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 3
+        },
+        "missing_properties": {
+          "capacity": 3,
+          "service_id": 0,
+          "service_name": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/pumping_station.geojson",
+        "sha256": "434786347a9b316e0e9a86fce11a8e1b339ef3deb4063ed3dc6a0df638ace7be",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 1,
+          "capacity": 1,
+          "service_name": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/recruitment.geojson",
+        "sha256": "bb024278eee950c10fbb702cc4b215f05c885733a32152d392d20a00f6af5127",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/rehabilitation.geojson",
+        "sha256": "56c9b82930f397ccabebfe0c88f2a6e8b100c4bb2cb97523c1e98318545ffe84",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/religion.geojson",
+        "sha256": "125ada9f3f92f29858dbd22fd01f57500121dcc4a0db2d1963a16f3861dc7b6a",
+        "features": 4,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 4
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 4
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/restaurant.geojson",
+        "sha256": "d603c61c5771fe6546c3bf61f4d0b87eeafc2d7b6653c9353a48126bfd4d4922",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 3
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 3
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/school.geojson",
+        "sha256": "141fd6f1bfb11eccf0e11e1552431a83eb6de33e8e1a0b012934a036cb6f8077",
+        "features": 7,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 7
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/sport_centre.geojson",
+        "sha256": "c92a00c68da5751d7972de2c1cc28e5b91beef7446fbe5c335aac551f54c8508",
+        "features": 4,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 4
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 4
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/stadium.geojson",
+        "sha256": "33523af4f31c303545d24f884926d149fa326feed63dfb69f70f557f0c0c8e46",
+        "features": 7,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 7
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 7
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/substation.geojson",
+        "sha256": "5825076449b28c6951e7d7a34a0f92112b7b3c284c1d6b0e54f59274a7554003",
+        "features": 23,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 23
+        },
+        "missing_properties": {
+          "service_name": 0,
+          "service_id": 23,
+          "capacity": 23
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/supermarket.geojson",
+        "sha256": "7fe0a085db883d2c19fc7ed4fb9ec0dee1fb408d33bd7f59fb9fdaaceda7ae0c",
+        "features": 14,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 14
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 14
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/swimming_pool.geojson",
+        "sha256": "f6e34edd892e21702bf34de3ebea04d5133f1c558b92820db0ff773340db0975",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/train_building.geojson",
+        "sha256": "06d0bb4711ccf3f43b15e27ddcca25c923dc00356ab49bed873b65d769bfdfe5",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/train_station.geojson",
+        "sha256": "dfb660bdb654ae6bb39cfe2d1166bdbb47db9d61b9e95e427e660715a047333c",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 1,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/university.geojson",
+        "sha256": "282f04866d954240561aef92055ec061fca2cb55dd3ec6ddc0a404e59d8fc8d6",
+        "features": 3,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 3
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 3
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/veterinary.geojson",
+        "sha256": "322d47cee98c0b120ac91a31f67964a508665a27ac5208a3053cb6b1be569eba",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/wastewater_plant.geojson",
+        "sha256": "5806ba6c218a8d9ce656f959a3c7ab39db6f5975ed1563b5731e5373a9ae83fe",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Polygon": 1
+        },
+        "missing_properties": {
+          "service_id": 1,
+          "capacity": 1,
+          "service_name": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/water_works.geojson",
+        "sha256": "2784cb49c83b17c3966547bdcaa9c2564e83992cb688c4bfdc6d78beea92685e",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "Point": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "capacity": 1,
+          "service_name": 0
+        }
+      },
+      {
+        "path": "01_SOURCE_DATA/masterplan/services/women_clinic.geojson",
+        "sha256": "3ee63f1540e16bf4c159dfe08fdf0254406a00dc0fe9b163172ac53f1cdfc93a",
+        "features": 1,
+        "source_crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+        "effective_crs": "OGC:CRS84",
+        "invalid_geometries": 0,
+        "empty_geometries": 0,
+        "geometry_types": {
+          "MultiPoint": 1
+        },
+        "missing_properties": {
+          "service_id": 0,
+          "service_name": 0,
+          "capacity": 1
+        }
+      }
+    ],
+    "blocks": 192,
+    "buildings": 1293,
+    "residential_buildings": 619,
+    "population": 17296,
+    "population_boundary": 9553,
+    "duplicate_block_fid_rows": 167,
+    "building_fallback": [
+      {
+        "building_id": "masterplan:building:0027",
+        "block_id": 86,
+        "distance_m": 36.45930541864162
+      },
+      {
+        "building_id": "masterplan:building:0680",
+        "block_id": 116,
+        "distance_m": 7.376922290779792
+      }
+    ],
+    "building_unassigned": 0,
+    "services": 497,
+    "services_in_blocks": 496,
+    "services_outside_blocks": 1,
+    "duplicate_source_service_id_rows": 216,
+    "service_types": 68,
+    "excluded_layers": [
+      "forest",
+      "farmland"
+    ],
+    "duplicate_recruitment_removed": true,
+    "raw_service_features": 531,
+    "service_counts_by_type": {
+      "bakery": 3,
+      "bank": 4,
+      "bar": 3,
+      "beach": 4,
+      "beauty": 8,
+      "boilerhouse": 2,
+      "bus_stop": 30,
+      "cafe": 18,
+      "cell_tower": 20,
+      "cemetery": 1,
+      "chemical": 1,
+      "clothes": 6,
+      "college": 1,
+      "community_centre": 8,
+      "construction": 3,
+      "convenience": 21,
+      "dentist": 3,
+      "electronic": 1,
+      "embankment": 3,
+      "emergency": 1,
+      "engineering": 2,
+      "extra_education": 7,
+      "fire_station": 1,
+      "food_industry": 2,
+      "fuel": 6,
+      "hairdresser": 3,
+      "historic": 13,
+      "hospital": 2,
+      "hostel": 2,
+      "hotel": 9,
+      "household": 9,
+      "houseware": 8,
+      "hydroelectric_pp": 1,
+      "kindergarten": 11,
+      "lawyer": 1,
+      "library": 2,
+      "light_industry": 2,
+      "mall": 3,
+      "marketplace": 4,
+      "mfz": 1,
+      "museum": 5,
+      "orphanage": 1,
+      "outpost": 16,
+      "park": 6,
+      "parking": 111,
+      "pharmacy": 21,
+      "pitch": 18,
+      "playground": 7,
+      "police": 1,
+      "polyclinic": 4,
+      "post_office": 3,
+      "pumping_station": 1,
+      "rehabilitation": 1,
+      "religion": 4,
+      "restaurant": 3,
+      "school": 7,
+      "sport_centre": 4,
+      "stadium": 7,
+      "substation": 23,
+      "supermarket": 14,
+      "swimming_pool": 1,
+      "train_building": 1,
+      "train_station": 1,
+      "university": 3,
+      "veterinary": 1,
+      "wastewater_plant": 1,
+      "water_works": 1,
+      "women_clinic": 1
+    },
+    "service_counts_by_group": {
+      "education": 29,
+      "healthcare": 33,
+      "social_sphere": 1,
+      "culture": 24,
+      "recreation": 50,
+      "retail": 69,
+      "food": 24,
+      "tourism": 11,
+      "household_services": 29,
+      "transport": 149,
+      "infrastructure": 51,
+      "industry": 5,
+      "nature": 0,
+      "special": 19,
+      "other": 3
+    },
+    "capacities": {
+      "school": {
+        "total_places": 2117,
+        "missing_capacity": 0
+      },
+      "kindergarten": {
+        "total_places": 1103,
+        "missing_capacity": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "existing": {
+    "nodes": 631,
+    "edges": 775,
+    "components": 6,
+    "component_sizes": [
+      615,
+      8,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total_edge_length_m": 122486.11,
+    "speed_kmh": 5,
+    "library": "iduedu==3.7.0",
+    "building_snap": {
+      "objects": 485,
+      "over_150m": 5,
+      "max_distance_m": 270.6888903634837,
+      "mean_distance_m": 52.29057442915208,
+      "unreachable_to_all_targets": 0
+    },
+    "service_snap": {
+      "objects": 275,
+      "over_150m": 8,
+      "max_distance_m": 238.60544992914018,
+      "mean_distance_m": 46.76915824664508,
+      "unreachable_to_all_targets": 2
+    },
+    "block_snap": {
+      "objects": 128,
+      "over_150m": 46,
+      "max_distance_m": 2238.334583437766,
+      "mean_distance_m": 265.0217104999948,
+      "unreachable_to_all_targets": 3
+    },
+    "reachable_building_service_pairs_share": 0.9927272727272727
+  },
+  "masterplan": {
+    "nodes": 760,
+    "edges": 944,
+    "components": 9,
+    "component_sizes": [
+      738,
+      8,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total_edge_length_m": 140570.03,
+    "speed_kmh": 5,
+    "library": "iduedu==3.7.0",
+    "building_snap": {
+      "objects": 619,
+      "over_150m": 5,
+      "max_distance_m": 159.22484565239554,
+      "mean_distance_m": 51.848046092848286,
+      "unreachable_to_all_targets": 0
+    },
+    "service_snap": {
+      "objects": 497,
+      "over_150m": 18,
+      "max_distance_m": 238.60544992914018,
+      "mean_distance_m": 55.30062050758437,
+      "unreachable_to_all_targets": 3
+    },
+    "block_snap": {
+      "objects": 192,
+      "over_150m": 44,
+      "max_distance_m": 2238.334583437766,
+      "mean_distance_m": 196.1301768828205,
+      "unreachable_to_all_targets": 3
+    },
+    "reachable_building_service_pairs_share": 0.9795964803359738
+  }
+}
