@@ -1,0 +1,27 @@
+{
+  "id": "blocksnet_median_accessibility",
+  "title": "Медианная доступность",
+  "layers": [
+    {
+      "id": "blocksnet_median_accessibility_layer",
+      "title": "Медианное время пешком до других кварталов, мин",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "До 20 мин": "#3f7f6f",
+        "20–30 мин": "#8fbf88",
+        "30–45 мин": "#f2d57e",
+        "45–60 мин": "#e39a5a",
+        "Более 60 мин": "#c85a52",
+        "Нет данных": "#D8D4CD"
+      },
+      "fields": {
+        "block_id": "Квартал",
+        "minutes": "Медианное время, мин"
+      }
+    }
+  ]
+}

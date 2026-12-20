@@ -1,0 +1,29 @@
+{
+  "id": "blocksnet_morphotype_spacematrix",
+  "title": "Морфотипы Spacematrix",
+  "layers": [
+    {
+      "id": "blocksnet_morphotype_spacematrix_layer",
+      "title": "Морфотип (Spacematrix)",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "low-rise low-density residential": "#8fbf88",
+        "low-rise low-density mixed-use": "#5fa9a0",
+        "low-rise low-density non-residential": "#d7c27a",
+        "mid-rise low-density residential": "#3f7f9f",
+        "mid-rise low-density mixed-use": "#2f6f73",
+        "high-mid-rise low-density residential": "#275b7a",
+        "mid-rise non-residential": "#b07a5a",
+        "Нет данных": "#D8D4CD"
+      },
+      "fields": {
+        "block_id": "Квартал",
+        "morphotype": "Морфотип Spacematrix"
+      }
+    }
+  ]
+}

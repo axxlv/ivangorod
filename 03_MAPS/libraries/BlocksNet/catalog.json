@@ -1,3 +1,11 @@
-{
-  "maps": []
+{"maps": [
+  "school_provision",
+  "kindergarten_provision",
+  "access_social",
+  "access_consumer",
+  "median_accessibility",
+  "mxi",
+  "morphotype_spacematrix",
+  "morphotype_strelka"
+]
 }

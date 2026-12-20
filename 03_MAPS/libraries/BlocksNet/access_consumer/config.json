@@ -1,0 +1,27 @@
+{
+  "id": "blocksnet_access_consumer",
+  "title": "Доступность: коммерческие и бытовые сервисы",
+  "layers": [
+    {
+      "id": "blocksnet_access_consumer_layer",
+      "title": "Время до ближайшего коммерческого/бытового сервиса, мин",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "До 5 мин": "#3f7f6f",
+        "5–10 мин": "#8fbf88",
+        "10–15 мин": "#f2d57e",
+        "15–30 мин": "#e39a5a",
+        "Более 30 мин": "#c85a52",
+        "Нет данных": "#D8D4CD"
+      },
+      "fields": {
+        "block_id": "Квартал",
+        "minutes": "Время пешком, мин"
+      }
+    }
+  ]
+}

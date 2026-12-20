@@ -1,0 +1,12 @@
+blocksnet==1.0.0.dev1
+iduedu==1.0.2
+geopandas>=0.14
+pandas>=2.0
+numpy>=1.26
+shapely>=2.0
+networkx>=3.2
+pyproj>=3.6
+matplotlib>=3.8
+mapclassify>=2.6
+osmnx>=1.9
+scipy>=1.11
