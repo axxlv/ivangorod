@@ -1,0 +1,32 @@
+{
+  "id": "urbanomy_spillover",
+  "title": "Влияние на соседей",
+  "layers": [
+    {
+      "id": "urbanomy_spillover_layer",
+      "title": "Вклад у соседей, ₽",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "Ниже −100 млн": "#A73937",
+        "−100…−1 млн": "#DE8560",
+        "В пределах ±1 млн": "#F5E9CE",
+        "1…100 млн": "#73BEB0",
+        "От 100 млн": "#14696D"
+      },
+      "fields": {
+        "row": "Квартал проекта",
+        "group": "Территория",
+        "own": "Своя земля, млн ₽",
+        "pct": "Свой эффект, %",
+        "others": "У соседей, млн ₽",
+        "neighbors": "Соседи до 3 км",
+        "up": "С ростом",
+        "down": "Со снижением"
+      }
+    }
+  ]
+}

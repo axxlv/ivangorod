@@ -1,0 +1,29 @@
+{
+  "id": "urbanomy_goals",
+  "title": "Цели развития",
+  "layers": [
+    {
+      "id": "urbanomy_goals_layer",
+      "title": "Оценка ChatGPT из 4",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "Менее 1": "#9DD4C4",
+        "1–2": "#50ADA5",
+        "2–3": "#28778A",
+        "3–4": "#273D61"
+      },
+      "fields": {
+        "group": "Территория",
+        "score": "Среднее из 4",
+        "skills": "Компетенции",
+        "economy": "Экономика",
+        "life": "Жизнь и работа",
+        "note": "Оценка модели"
+      }
+    }
+  ]
+}

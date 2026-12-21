@@ -1,0 +1,29 @@
+{
+  "id": "urbanomy_change",
+  "title": "Изменение стоимости",
+  "layers": [
+    {
+      "id": "urbanomy_change_layer",
+      "title": "К базе на общей сетке",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "До −10 %": "#A73937",
+        "−10…−2 %": "#DE8560",
+        "−2…+2 %": "#F5E9CE",
+        "+2…+10 %": "#73BEB0",
+        "От +10 %": "#14696D"
+      },
+      "fields": {
+        "row": "Квартал проекта",
+        "group": "Территория",
+        "total": "Земля, млн ₽",
+        "delta": "Изменение, млн ₽",
+        "pct": "Изменение, %"
+      }
+    }
+  ]
+}

@@ -1,9 +1,11 @@
 {
   "maps": [
-    "value",
-    "form",
-    "finance",
-    "effects",
-    "response192"
+    "land_value",
+    "development",
+    "change",
+    "investment",
+    "spillover",
+    "focus",
+    "goals"
   ]
 }

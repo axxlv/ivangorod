@@ -1,5 +1,5 @@
 """Ивангород. Входные слои, сценарные прогнозы и денежные потоки."""
-import json, os, sys, warnings
+import json
 from pathlib import Path
 from collections import Counter
 import numpy as np
@@ -13,15 +13,11 @@ ROOT = HERE.parents[1]
 OUT = HERE/'results'
 SRC = ROOT/'01_SOURCE_DATA'
 MAP = ROOT/'03_MAPS/libraries/Urbanomy'
-HOME = HERE/'urbanomy_qgis'  # Архивный расчёт. Блокнот работает с сохранёнными прогнозами.
-sys.path.insert(0,str(HOME/'backend/src'))
-from blocksnet.analysis.morphotypes import get_strelka_morphotypes
-from blocksnet.analysis.network.accessibility import area_accessibility
-from blocksnet.relations import calculate_distance_matrix
-from urbanomy.methods.land_value_modeling import LandPriceEstimator, ORIGINAL_FEATURES, RADIUS_LIST
-from urbanomy.methods.land_value_modeling.constants import ACCESSIBILITY_SPEED
-from urbanomy.methods.investment_potential.constants import DEFAULT_BENCHMARKS_RU, DEFAULT_DISCOUNT_RATE
-from urbanomy.methods.investment_potential.utils_metrics import make_cashflow, npv, irr, payback_period
+from urbanomy_portable.compat import get_strelka_morphotypes, calculate_distance_matrix, area_accessibility
+from urbanomy_portable.land_price_estimation import LandPriceEstimator
+from urbanomy_portable.constants import ORIGINAL_FEATURES, RADIUS_LIST, ACCESSIBILITY_SPEED
+from urbanomy_portable.rates import DEFAULT_BENCHMARKS_RU, DEFAULT_DISCOUNT_RATE
+from urbanomy_portable.utils_metrics import make_cashflow, npv, irr, payback_period
 from local_cbm import LocalCBM
 
 STATES = ['existing','masterplan']
@@ -66,6 +62,8 @@ def load():
     assert len(groups)==65
     for s in STATES:
         root=SRC/s
+        for p in sorted((root/"base").glob("*.geojson")):
+            if p.stem not in ("building","blocks","landuse","change_boundaries"): read(p)
         grid,b,z=[read(root/'base'/(k+'.geojson')) for k in ['blocks','building','landuse']]
         assert grid.area.min()>0 and grid.area.sum()-grid.union_all().area<1
         assert not z.CLASSID.isna().any()
@@ -89,9 +87,10 @@ def load():
                 for item in srv.itertuples():
                     records.append((path.stem,item.geometry.representative_point(),getattr(item,'service_name',None)))
         services=gpd.GeoDataFrame(records,columns=['kind','geometry','label'],crs=32635,geometry='geometry')
+        assert (b.number_of_floors >= 1).all()
         d[s]=(grid,b,z,services)
     csv(pd.DataFrame(AUDIT),'audit')
-    return d,groups,change
+    return d,groups
 
 def assign(grid,x):
     pairs=grid.sindex.query(x.geometry.representative_point(),predicate='intersects',sort=True)
@@ -103,7 +102,7 @@ def features(grid,inputs,groups):
     _,b,z,services=inputs
     x=grid[['geometry']].copy()
     x['row']=x.index+1
-    x['group']=x.row.map(groups).fillna('Вне перечня')
+    if groups: x['group']=x.row.map(groups).fillna('Вне перечня')
     x['site_area']=x.area
     i,j=z.sindex.query(grid.geometry,predicate='intersects')
     areas=sh.area(sh.intersection(grid.geometry.values[i],z.geometry.values[j]))
@@ -146,7 +145,7 @@ def features(grid,inputs,groups):
 
 class Model:
     def __init__(self):
-        path=HOME/'models/catboost_land_value_no_services.cbm'
+        path=HERE/'urbanomy_portable/catboost_land_value_no_services.cbm'
         self.local=LocalCBM(path)
         self.feature_names_=self.local.feature_names_
         self.native=None
@@ -170,7 +169,7 @@ def price(x,model):
     assert (y.land_value>0).all() and np.isfinite(y.land_value).all()
     return y
 
-def experiments(grids,groups,model):
+def experiments(grids,groups,model,focus):
     """Только одна строка меняется. На проектном фоне возвращаем её к базе и меняем знак."""
     summary=[]; pairs=[]
     for s,rev in zip(STATES,STATES[::-1]):
@@ -194,12 +193,12 @@ def experiments(grids,groups,model):
                 total_rub=delta.sum()))
             for k in x.index[near|(dist==0)]:
                 pairs.append((s,num,k+1,dist[k],without[k],with_project[k],delta[k],100*delta[k]/without[k]))
-            if num==19:
+            if num==focus:
                 x['impact']=delta
                 x['impact_pct']=100*delta/without
                 x['dist']=dist
-                x['with19']=with_project
-                x['without19']=without
+                x['with_focus']=with_project
+                x['without_focus']=without
     result=pd.DataFrame(summary)
     csv(result,'effects')
     csv(pd.DataFrame(pairs,columns=['background','source_row','recipient_row','distance_m','without_rub','with_rub','delta_rub','delta_pct']),'neighbors')
@@ -221,7 +220,7 @@ def finance(b,profile=None,discount=RATE,full=False):
         cash[:len(cf)]+=cf
     if not capex: return dict(capex=0,net=0,npv=0,irr=None,roi=None,payback=None,dpp=None),cash
     assert np.isclose(-cash[:3].sum(),capex)
-    return dict(capex=capex,net=cash.sum(),npv=npv(discount,cash),irr=irr(cash.tolist()) if cash.max()>0 and cash.sum()>0 else None,
+    return dict(capex=capex,net=cash.sum(),npv=npv(discount,cash),irr=irr(cash.tolist()) if cash.max()>0 else None,
                 roi=cash.sum()/capex,payback=payback_period(0,cash),dpp=payback_period(discount,cash)),cash
 
 def estimates(blocks,buildings,services,groups):
@@ -244,7 +243,10 @@ def estimates(blocks,buildings,services,groups):
                 flows.extend((s,name,case,t,n,n/(1+RATE)**t) for t,n in enumerate(flow))
         metrics=pd.DataFrame([finance(b[b.idx==i])[0] for i in x.index])
         x[metrics.columns]=metrics
-        x['increment']=pd.Series({i:finance(g)[0]['capex'] for i,g in b[b.new].groupby('idx')},dtype=float).reindex(x.index,fill_value=0.)
+        additional=pd.DataFrame([finance(b[b.new & (b.idx==i)])[0] for i in x.index])
+        x['increment']=additional.capex
+        for key in ('net','npv','irr','roi','payback','dpp'):
+            x['new_'+key]=additional[key]
     csv(pd.DataFrame(rows),'finance')
     csv(pd.DataFrame(flows,columns=['scenario','area','case','t','cash_rub','pv_rub']),'cashflows')
     save(OUT/'evidence.json',evidence)

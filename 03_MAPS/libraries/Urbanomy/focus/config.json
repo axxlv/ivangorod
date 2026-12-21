@@ -1,0 +1,32 @@
+{
+  "id": "urbanomy_focus",
+  "title": "Отклик на квартал № 19",
+  "layers": [
+    {
+      "id": "urbanomy_focus_layer",
+      "title": "Изменение цены",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "Ниже −5 %": "#A73937",
+        "−5…−0,5 %": "#DE8560",
+        "В пределах ±0,5 %": "#F5E9CE",
+        "0,5…5 %": "#73BEB0",
+        "От 5 %": "#14696D",
+        "Квартал изменения": "#493A77",
+        "Вне радиуса": "#C7CBCF"
+      },
+      "fields": {
+        "row": "Квартал",
+        "distance": "Расстояние, м",
+        "before": "Без изменения, млн ₽",
+        "after": "С изменением, млн ₽",
+        "delta": "Эффект, млн ₽",
+        "pct": "Эффект, %"
+      }
+    }
+  ]
+}

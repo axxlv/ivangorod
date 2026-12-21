@@ -1,6 +1,10 @@
-# run.py и check_existing.py выполняются на стандартной библиотеке CPython 3.12.
-# Для обновления иллюстраций в Jupyter
+# CPython 3.12.9. Расчётные модули Urbanomy и веса включены в urbanomy_portable.
+numpy==2.2.6
+pandas==2.3.3
+geopandas==1.2.0
+shapely==2.2.0
+pyproj==3.8.0
+scipy==1.18.1
+pyogrio==0.13.0
+# Для интерактивного запуска ячеек в VS Code
 ipykernel>=6,<8
-Pillow>=10,<14
-# Для повторной пространственной привязки через prepare_grid.py нужен модуль osgeo
-# из среды GDAL с GEOS и PROJ. Проверено с GDAL 3.10.3, системный пакет python3-gdal.

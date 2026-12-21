@@ -1,0 +1,34 @@
+{
+  "id": "urbanomy_investment",
+  "title": "Вложения и доходность",
+  "layers": [
+    {
+      "id": "urbanomy_investment_layer",
+      "title": "Воспроизводство, ₽",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "Нет зданий": "#C7CBCF",
+        "До 100 млн": "#9DD4C4",
+        "100–300 млн": "#50ADA5",
+        "300–600 млн": "#28778A",
+        "От 600 млн": "#273D61"
+      },
+      "fields": {
+        "row": "Квартал проекта",
+        "group": "Территория",
+        "stock": "Воспроизводство, млн ₽",
+        "added": "Новые здания",
+        "amount": "Вложения в новые, млн ₽",
+        "balance": "Сальдо новых, млн ₽",
+        "discounted": "NPV новых, млн ₽",
+        "profit": "ROI новых, %",
+        "rate": "IRR новых, %",
+        "years": "Окупаемость новых, лет"
+      }
+    }
+  ]
+}

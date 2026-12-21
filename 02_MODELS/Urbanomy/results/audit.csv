@@ -1,5 +1,10 @@
 ﻿file,crs,features,repaired,nulls
 01_SOURCE_DATA/masterplan/base/change_boundaries.geojson,OGC:CRS84,7,0,{}
+01_SOURCE_DATA/existing/base/boundary.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,1,0,{}
+01_SOURCE_DATA/existing/base/railways.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,29,0,"{""branch"": 25, ""bridge"": 27, ""construction:electrified"": 29, ""construction:frequency"": 29, ""construction:voltage"": 29, ""electrified"": 3, ""gauge"": 5, ""layer"": 27, ""loading_gauge"": 29, ""maxspeed"": 29, ""maxspeed:freight"": 29, ""operator"": 24, ""passenger_lines"": 24, ""proposed:electrified"": 28, ""proposed:frequency"": 28, ""proposed:voltage"": 28, ""railway:alsn"": 29, ""railway:traffic_mode"": 24, ""railway:train_protection"": 29, ""ref"": 29, ""service"": 5, ""source"": 29, ""tunnel"": 29, ""usage"": 24}"
+01_SOURCE_DATA/existing/base/river.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,2,0,"{""description"": 1, ""name"": 1, ""name:ru"": 2, ""alt_name"": 2, ""name:fi"": 2, ""old_name"": 2}"
+01_SOURCE_DATA/existing/base/roads.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,414,0,{}
+01_SOURCE_DATA/existing/base/water.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,31,0,"{""id"": 1, ""natural"": 2, ""water"": 20, ""name:ru"": 30, ""natural_2"": 30, ""type"": 30}"
 01_SOURCE_DATA/existing/base/blocks.geojson,urn:ogc:def:crs:EPSG::32635,128,0,{}
 01_SOURCE_DATA/existing/base/building.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,1077,0,"{""address"": 1058}"
 01_SOURCE_DATA/existing/base/landuse.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,456,0,"{""function"": 5}"
@@ -74,6 +79,11 @@
 01_SOURCE_DATA/existing/services/wastewater_plant.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,1,0,"{""service_id"": 1, ""capacity"": 1}"
 01_SOURCE_DATA/existing/services/water_works.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,1,0,"{""capacity"": 1}"
 01_SOURCE_DATA/existing/services/women_clinic.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,1,0,"{""capacity"": 1}"
+01_SOURCE_DATA/masterplan/base/boundary.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,1,0,{}
+01_SOURCE_DATA/masterplan/base/railways.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,29,0,"{""branch"": 25, ""bridge"": 27, ""construction:electrified"": 29, ""construction:frequency"": 29, ""construction:voltage"": 29, ""electrified"": 3, ""gauge"": 5, ""layer"": 27, ""loading_gauge"": 29, ""maxspeed"": 29, ""maxspeed:freight"": 29, ""operator"": 24, ""passenger_lines"": 24, ""proposed:electrified"": 28, ""proposed:frequency"": 28, ""proposed:voltage"": 28, ""railway:alsn"": 29, ""railway:traffic_mode"": 24, ""railway:train_protection"": 29, ""ref"": 29, ""service"": 5, ""source"": 29, ""tunnel"": 29, ""usage"": 24}"
+01_SOURCE_DATA/masterplan/base/river.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,2,0,"{""description"": 1, ""name"": 1, ""name:ru"": 2, ""alt_name"": 2, ""name:fi"": 2, ""old_name"": 2}"
+01_SOURCE_DATA/masterplan/base/roads.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,491,0,{}
+01_SOURCE_DATA/masterplan/base/water.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,31,0,"{""id"": 1, ""natural"": 2, ""water"": 20, ""name:ru"": 30, ""natural_2"": 30, ""type"": 30}"
 01_SOURCE_DATA/masterplan/base/blocks.geojson,urn:ogc:def:crs:EPSG::32635,192,0,{}
 01_SOURCE_DATA/masterplan/base/building.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,1293,0,"{""address"": 1274, ""population_rosstat"": 216}"
 01_SOURCE_DATA/masterplan/base/landuse.geojson,urn:ogc:def:crs:OGC:1.3:CRS84,442,0,"{""function"": 6}"

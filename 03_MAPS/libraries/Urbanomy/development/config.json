@@ -1,0 +1,33 @@
+{
+  "id": "urbanomy_development",
+  "title": "Застройка и зоны",
+  "layers": [
+    {
+      "id": "urbanomy_development_layer",
+      "title": "Средняя этажность",
+      "files": {
+        "existing": "existing/result.geojson",
+        "masterplan": "masterplan/result.geojson"
+      },
+      "field": "class",
+      "colors": {
+        "Нет зданий": "#C7CBCF",
+        "До 2 этажей": "#9DD4C4",
+        "2–3 этажа": "#50ADA5",
+        "3–5 этажей": "#28778A",
+        "От 5 этажей": "#273D61"
+      },
+      "fields": {
+        "row": "Квартал",
+        "buildings": "Здания",
+        "mean": "Средняя этажность",
+        "maximum": "Максимум этажей",
+        "foot": "Площадь застройки, м²",
+        "gfa": "Площадь этажей, м²",
+        "home": "Доля жилья, %",
+        "uses": "Зоны по площади земли",
+        "around": "Сервисы у соседей до 500 м"
+      }
+    }
+  ]
+}
