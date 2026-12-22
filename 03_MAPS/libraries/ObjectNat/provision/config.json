@@ -1,6 +1,6 @@
 {
   "id": "objectnat_provision",
-  "title": "Обеспеченность услугами (500 м)",
+  "title": "Обеспеченность школами и детскими садами · 500 м по сети",
   "layers": [
     {
       "id": "objectnat_provision_kindergarten_buildings",
@@ -11,28 +11,40 @@
       },
       "field": "class",
       "colors": {
-        "Нет обеспечения": "#B75B43",
-        "До 50%": "#D9A441",
-        "50% и более": "#54857D"
+        "Все места в пределах 500 м": "#347E73",
+        "Часть мест в пределах 500 м": "#E3B553",
+        "Путь больше 500 м": "#D8875A",
+        "В пределах 500 м мест не выделено": "#AC393A",
+        "Нет спроса": "#FFFFFF"
       },
       "fields": {
-        "demand": "Спрос",
-        "demand_left": "Необеспеченный спрос",
-        "provision_value": "Доля обеспеченности"
-      }
+        "class": "Статус",
+        "building_ref": "Код здания",
+        "min_dist": "До ближайшего сада, м",
+        "demand": "Спрос, мест",
+        "supplied_demands_within": "В пределах 500 м",
+        "supplied_demands_without": "Дальше 500 м",
+        "demand_left": "Без места",
+        "share_pct": "В пределах 500 м, %"
+      },
+      "variant": "kindergarten"
     },
     {
       "id": "objectnat_provision_kindergarten_services",
-      "title": "Объекты — детский сад",
+      "title": "Городские сервисы",
       "files": {
         "existing": "existing/kindergarten_services.geojson",
         "masterplan": "masterplan/kindergarten_services.geojson"
       },
-      "color": "#FF9408",
       "fields": {
-        "capacity": "Вместимость",
-        "service_load": "Загрузка"
-      }
+        "capacity": "Вместимость, мест",
+        "carried_capacity_within": "В пределах 500 м",
+        "carried_capacity_without": "Дальше 500 м",
+        "capacity_left": "Свободно мест",
+        "service_load": "Занято мест"
+      },
+      "serviceSymbols": true,
+      "variant": "kindergarten"
     },
     {
       "id": "objectnat_provision_school_buildings",
@@ -43,28 +55,44 @@
       },
       "field": "class",
       "colors": {
-        "Нет обеспечения": "#B75B43",
-        "До 50%": "#D9A441",
-        "50% и более": "#54857D"
+        "Все места в пределах 500 м": "#347E73",
+        "Часть мест в пределах 500 м": "#E3B553",
+        "Путь больше 500 м": "#D8875A",
+        "В пределах 500 м мест не выделено": "#AC393A",
+        "Нет спроса": "#FFFFFF"
       },
       "fields": {
-        "demand": "Спрос",
-        "demand_left": "Необеспеченный спрос",
-        "provision_value": "Доля обеспеченности"
-      }
+        "class": "Статус",
+        "building_ref": "Код здания",
+        "min_dist": "До ближайшей школы, м",
+        "demand": "Спрос, мест",
+        "supplied_demands_within": "В пределах 500 м",
+        "supplied_demands_without": "Дальше 500 м",
+        "demand_left": "Без места",
+        "share_pct": "В пределах 500 м, %"
+      },
+      "variant": "school"
     },
     {
       "id": "objectnat_provision_school_services",
-      "title": "Объекты — школа",
+      "title": "Городские сервисы",
       "files": {
         "existing": "existing/school_services.geojson",
         "masterplan": "masterplan/school_services.geojson"
       },
-      "color": "#FF9408",
       "fields": {
-        "capacity": "Вместимость",
-        "service_load": "Загрузка"
-      }
+        "capacity": "Вместимость, мест",
+        "carried_capacity_within": "В пределах 500 м",
+        "carried_capacity_without": "Дальше 500 м",
+        "capacity_left": "Свободно мест",
+        "service_load": "Занято мест"
+      },
+      "serviceSymbols": true,
+      "variant": "school"
     }
-  ]
+  ],
+  "variants": {
+    "school": "Школы",
+    "kindergarten": "Детские сады"
+  }
 }

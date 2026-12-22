@@ -1,81 +1,74 @@
 {
   "existing": {
-    "nodes": 631,
-    "edges": 775,
-    "components": 6,
+    "nodes": 626,
+    "edges": 777,
+    "components": 3,
     "component_sizes": [
-      615,
-      8,
-      2,
-      2,
+      622,
       2,
       2
     ],
     "total_edge_length_m": 122486.11,
+    "grid_m": 1e-06,
     "speed_kmh": 5,
     "library": "iduedu==3.7.0",
     "building_snap": {
       "objects": 485,
       "over_150m": 5,
-      "max_distance_m": 270.6888903634837,
-      "mean_distance_m": 52.29057442915208,
+      "max_distance_m": 270.6888902369249,
+      "mean_distance_m": 52.2905744295062,
       "unreachable_to_all_targets": 0
     },
     "service_snap": {
       "objects": 275,
       "over_150m": 8,
-      "max_distance_m": 238.60544992914018,
-      "mean_distance_m": 46.76915824664508,
-      "unreachable_to_all_targets": 2
+      "max_distance_m": 238.60545030077054,
+      "mean_distance_m": 46.769158268816746,
+      "unreachable_to_all_targets": 1
     },
     "block_snap": {
       "objects": 128,
       "over_150m": 46,
-      "max_distance_m": 2238.334583437766,
-      "mean_distance_m": 265.0217104999948,
-      "unreachable_to_all_targets": 3
+      "max_distance_m": 2238.334583581802,
+      "mean_distance_m": 265.0217105071529,
+      "unreachable_to_all_targets": 1
     },
-    "reachable_building_service_pairs_share": 0.9927272727272727
+    "reachable_building_service_pairs_share": 0.9963636363636363
   },
   "masterplan": {
-    "nodes": 760,
-    "edges": 944,
-    "components": 9,
+    "nodes": 730,
+    "edges": 948,
+    "components": 3,
     "component_sizes": [
-      738,
-      8,
-      2,
-      2,
-      2,
-      2,
-      2,
+      726,
       2,
       2
     ],
-    "total_edge_length_m": 140570.03,
+    "total_edge_length_m": 140570.05,
+    "grid_m": 1e-06,
     "speed_kmh": 5,
     "library": "iduedu==3.7.0",
     "building_snap": {
       "objects": 619,
       "over_150m": 5,
-      "max_distance_m": 159.22484565239554,
-      "mean_distance_m": 51.848046092848286,
+      "max_distance_m": 159.22484606291982,
+      "mean_distance_m": 51.951278662532424,
       "unreachable_to_all_targets": 0
     },
     "service_snap": {
       "objects": 497,
-      "over_150m": 18,
-      "max_distance_m": 238.60544992914018,
-      "mean_distance_m": 55.30062050758437,
-      "unreachable_to_all_targets": 3
+      "over_150m": 22,
+      "max_distance_m": 238.60545030077054,
+      "mean_distance_m": 55.881744940361436,
+      "unreachable_to_all_targets": 1
     },
     "block_snap": {
       "objects": 192,
       "over_150m": 44,
-      "max_distance_m": 2238.334583437766,
-      "mean_distance_m": 196.1301768828205,
-      "unreachable_to_all_targets": 3
+      "max_distance_m": 2238.334583581802,
+      "mean_distance_m": 196.29817899857048,
+      "unreachable_to_all_targets": 1
     },
-    "reachable_building_service_pairs_share": 0.9795964803359738
+    "reachable_building_service_pairs_share": 0.9979879275653923
   }
 }

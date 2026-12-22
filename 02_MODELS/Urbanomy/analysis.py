@@ -169,7 +169,7 @@ def price(x,model):
     assert (y.land_value>0).all() and np.isfinite(y.land_value).all()
     return y
 
-def experiments(grids,groups,model,focus):
+def experiments(grids,groups,model):
     """Только одна строка меняется. На проектном фоне возвращаем её к базе и меняем знак."""
     summary=[]; pairs=[]
     for s,rev in zip(STATES,STATES[::-1]):
@@ -193,12 +193,20 @@ def experiments(grids,groups,model,focus):
                 total_rub=delta.sum()))
             for k in x.index[near|(dist==0)]:
                 pairs.append((s,num,k+1,dist[k],without[k],with_project[k],delta[k],100*delta[k]/without[k]))
-            if num==focus:
-                x['impact']=delta
-                x['impact_pct']=100*delta/without
-                x['dist']=dist
-                x['with_focus']=with_project
-                x['without_focus']=without
+
+        # Совместный сценарий. Сохраняем исходные параметры всех получателей
+        # на данном фоне и меняем только кварталы из change_boundaries.
+        project = x.row.isin(groups)
+        assert project.sum()==len(groups) and x.row.equals(grids[rev].row)
+        alt=x.copy()
+        alt.loc[project,cols]=grids[rev].loc[project,cols]
+        other=price(alt,model).land_value
+        without,with_project=(x.land_value,other) if s=='existing' else (other,x.land_value)
+        x['without_project']=without.where(~project)
+        x['with_project']=with_project.where(~project)
+        x['impact']=x.with_project-x.without_project
+        x['impact_pct']=100*x.impact/x.without_project
+        assert np.isfinite(x.loc[~project,'impact_pct']).all()
     result=pd.DataFrame(summary)
     csv(result,'effects')
     csv(pd.DataFrame(pairs,columns=['background','source_row','recipient_row','distance_m','without_rub','with_rub','delta_rub','delta_pct']),'neighbors')

@@ -1,6 +1,6 @@
 {
   "id": "blocksnet_median_accessibility",
-  "title": "Медианная доступность",
+  "title": "Путь между кварталами · медианное время пешком",
   "layers": [
     {
       "id": "blocksnet_median_accessibility_layer",
@@ -16,7 +16,7 @@
         "30–45 мин": "#f2d57e",
         "45–60 мин": "#e39a5a",
         "Более 60 мин": "#c85a52",
-        "Нет данных": "#D8D4CD"
+        "Нет данных": "#FFFFFF"
       },
       "fields": {
         "block_id": "Квартал",

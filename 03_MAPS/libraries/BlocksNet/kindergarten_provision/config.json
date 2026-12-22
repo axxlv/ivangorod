@@ -1,6 +1,6 @@
 {
   "id": "blocksnet_kindergarten_provision",
-  "title": "Обеспеченность детскими садами",
+  "title": "Обеспеченность детскими садами · 7 минут пешком",
   "layers": [
     {
       "id": "blocksnet_kindergarten_provision_layer",
@@ -11,17 +11,29 @@
       },
       "field": "class",
       "colors": {
-        "0 (не обеспечен)": "#B75B43",
-        "0–1 (частично)": "#DFB45C",
+        "Нет спроса": "#FFFFFF",
         "1 (обеспечен)": "#54857D",
-        "Нет спроса": "#D8D4CD"
+        "0 (не обеспечен)": "#B75B43",
+        "0–1 (частично)": "#DFB45C"
       },
       "fields": {
         "block_id": "Квартал",
-        "provision_strong": "Обеспеченность (сильная), доля",
+        "class": "Статус",
         "demand": "Спрос, мест",
-        "capacity": "Ёмкость, мест"
+        "within": "Получено мест в пределах норматива",
+        "capacity": "Мест в самом квартале",
+        "provision_strong": "Доля обеспеченного спроса"
       }
+    },
+    {
+      "id": "blocksnet_kindergarten_provision_points_1",
+      "title": "Детские сады",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_01.geojson",
+        "masterplan": "masterplan/services_01.geojson"
+      },
+      "serviceSymbols": true
     }
   ]
 }

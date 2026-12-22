@@ -1,5 +1,5 @@
 'use strict'
-// При запуске с диска читаем снимок из HTML. На сайте запрашиваем актуальные файлы.
+// На GitHub Pages и с диска используем один снимок. Локальный сервер читает файлы для проверки правок.
 async function unpack(){
  const binary=atob(document.querySelector('#offline').textContent.trim())
  const bytes=Uint8Array.from(binary,ch=>ch.charCodeAt(0))
@@ -15,7 +15,7 @@ const make=(tag,text,parent)=>{
  return node
 }
 const json=async path=>{
- if(location.protocol==='file:'){
+ if(location.protocol==='file:'||(location.hostname?.endsWith('.github.io')&&typeof DecompressionStream==='function')){
   snapshot??=unpack()
   const data=await snapshot
   if(!Object.hasOwn(data,path))throw Error('Файл отсутствует в автономной версии: '+path)
@@ -37,16 +37,44 @@ const fields={name:'Название',address:'Адрес',number_of_floors:'Э�
  highway_type:'Тип дороги',railway:'Железная дорога',service:'Назначение',usage:'Использование',
  capacity:'Вместимость',function:'Функция',CLASSID:'Код зоны',description:'Описание',water:'Тип водоёма'}
 const capitalize=value=>String(value).trim().replace(/[а-яёa-z]/iu,letter=>letter.toLocaleUpperCase('ru'))
+// Названия классов в исходных данных остаются ключами цветовой шкалы.
+const morphotypes={
+ 'low-rise low-density residential':'Малоэтажная жилая застройка низкой плотности',
+ 'low-rise low-density mixed-use':'Малоэтажная смешанная застройка низкой плотности',
+ 'low-rise low-density non-residential':'Малоэтажная нежилая застройка низкой плотности',
+ 'mid-rise low-density residential':'Среднеэтажная жилая застройка низкой плотности',
+ 'mid-rise low-density mixed-use':'Среднеэтажная смешанная застройка низкой плотности',
+ 'high-mid-rise low-density residential':'Жилая застройка повышенной этажности и низкой плотности',
+ 'mid-rise non-residential':'Среднеэтажная нежилая застройка',
+ 'individual residential':'Индивидуальная жилая застройка',
+ 'low-rise model':'Малоэтажная застройка',
+ 'low-rise non-residential':'Малоэтажная нежилая застройка',
+ 'mid-rise':'Среднеэтажная застройка'
+}
+const accessLabels={'Нет данных':'Нет жителей','50–<70 %':'От 50 до 70 %','70–<85 %':'От 70 до 85 %','85–<95 %':'От 85 до 95 %'}
+const cardLabels={
+ block_id:'Код квартала',source_fid:'Исходный номер квартала',
+ share_15min_pct:'Доля жителей в пределах 15 мин, %',population_15min:'Жители в пределах 15 мин, чел.',
+ mean_nearest_min:'Среднее время до ближайшего объекта, мин',
+ mean_count_15min:'В среднем объектов в пределах 15 мин',
+ reachable_share_pct:'Доля жителей с доступом хотя бы к одному объекту, %'
+}
+function labelFor(key,source){
+ if(source.fields?.morphotype)return morphotypes[key]||key
+ if(source.fields?.share_15min_pct)return accessLabels[key]||key
+ return key
+}
 function card(item,title,extra){
  const p=item.props
  const lines=[capitalize(p.service_name||p.srevice_name||title)]
  if(item.blockClass)lines.push('Сервисов в квартале · '+format(item.serviceCount))
  if(item.area&&item.blockClass)lines.push('Площадь · '+format(item.area/10000)+' га')
  if(p.Is_living!=null)lines.push(p.Is_living?'Жилое здание':'Нежилое здание')
- for(const [key,label] of Object.entries({...fields,...extra})){
+ const shown=extra?.building_ref?{address:'Адрес',population:'Население',...extra}:{...fields,...extra}
+ for(const [key,label] of Object.entries(shown)){
   if(key==='service_id')continue
-  const value=key==='function'&&p.function?zoneName(p):p[key]
-  if(value!=null&&value!=='')lines.push(capitalize(label)+' · '+(typeof value==='number'?format(value):key==='address'?value:capitalize(value)))
+  const value=key==='function'&&p.function?zoneName(p):key==='morphotype'?morphotypes[p[key]]||p[key]:p[key]
+  if(value!=null&&value!=='')lines.push(capitalize(cardLabels[key]||label)+' · '+(typeof value==='number'?format(value):key==='address'?value:capitalize(value)))
  }
  return lines.join('\n')
 }
@@ -60,7 +88,8 @@ function describe(spec,state){
  const category=serviceGroup[spec]
  return {id:spec,base:!!base,title:settings.labels[spec],group:base?'Основа города':category?.title||'Сервисы',
   color:settings.serviceColors[category?.id],style:base,
-  path:'01_SOURCE_DATA/'+state+'/'+(base?'base':'services')+'/'+spec+'.geojson'}
+  path:spec==='river'?'03_MAPS/master_plan/'+state+'/river_display.geojson':
+   '01_SOURCE_DATA/'+state+'/'+(base?'base':'services')+'/'+spec+'.geojson'}
 }
 const blockBins=['Нет сервисов','1–2 сервиса','3–5 сервисов','6–10 сервисов','11 и более сервисов']
 const blockColors=['#F2EFE8','#F2D1AE','#DD9D7E','#BD6862','#813646']
@@ -81,6 +110,7 @@ const scales={
 const zoneName=p=>p.function?.replace('Сренеэтажные','Среднеэтажные')||'Без назначения'
 function classify(scheme,source,i){
  const p=i.props,id=scheme.id
+ if(id==='objectnat_provision'&&source.field==='class'&&p.demand===0)return 'Нет спроса'
  if(source.field)return String(p[source.field]??'Без значения')
  if(source.context)return ''
  if(id==='building_function')return p.Is_living==null?'Без значения':p.Is_living?'Жилые':'Нежилые'
@@ -100,14 +130,43 @@ function classify(scheme,source,i){
 let original=new Set()
 const signature=i=>i.footprint
 function layersFor(scheme,source,data,palette){
- const {id,title,context}=source
+ const {id,context}=source
+ const title=source.fields?.share_15min_pct?'Доля жителей, которые могут дойти за 15 минут':source.title
+ // На расчётных картах одна группа может содержать разные виды сервисов.
+ if(!context && source.serviceSymbols &&
+    data.items.length && data.items.every(i=>i.type==='Point' && settings.icons[i.props.service_type])){
+  const types=new Map()
+  for(const item of data.items){
+   const type=item.props.service_type
+   if(!types.has(type))types.set(type,[])
+   types.get(type).push(item)
+  }
+  return Array.from(types,([type,items])=>{
+   const label=settings.labels[type]||title
+   const style=serviceStyle(type)
+   const ink=scheme.id.startsWith('objectnat_')?style.ink:
+    ({'#45638B':'#A04668','#126E87':'#766251'})[style.ink]||style.ink||'#87604A'
+   return {id,iconId:type,icon:style.icon||new Path2D(settings.icons[type]),ink,
+    group:scheme.layers.filter(l=>l.serviceSymbols).length>1?title:source.group||'Городские сервисы',
+    title:label,items,service:true,semantic:JSON.stringify([id,type]),on:true,point:true,order:9,
+    card:i=>card(i,label,source.fields)}
+  }).sort((a,b)=>a.title.localeCompare(b.title,'ru'))
+ }
  const groups=new Map()
  for(const item of data.items){
   const key=classify(scheme,source,item)
   if(!groups.has(key))groups.set(key,[])
   groups.get(key).push(item)
  }
+ // Сохраняем одинаковый порядок и нулевые значения на обеих сторонах сравнения.
+ if((scheme.id.endsWith('_provision')||id==='objectnat_street_accessibility_ways')&&source.colors&&data.items.length){
+  for(const key of Object.keys(source.colors))if(!groups.has(key))groups.set(key,[])
+ }
  const entries=[...groups]
+ if(scheme.library&&source.colors){
+  const labels=Object.keys(source.colors)
+  entries.sort((a,b)=>labels.indexOf(a[0])-labels.indexOf(b[0]))
+ }
  if(scheme.id==='functional_zoning')entries.sort((a,b)=>Object.keys(settings.zoning).indexOf(a[0])-Object.keys(settings.zoning).indexOf(b[0]))
  if(scheme.id==='block_structure')entries.sort((a,b)=>blockBins.indexOf(a[0])-blockBins.indexOf(b[0]))
  if(scales[scheme.id]){
@@ -116,7 +175,7 @@ function layersFor(scheme,source,data,palette){
   entries.sort((a,b)=>value(a)-value(b))
  }
  return entries.map(([key,items])=>{
-  const type=items[0].type
+  const type=(items[0]||data.items[0]).type
   const point=type==='Point',line=type==='LineString'
   const color=source.color||'#87615b'
   const style={fill:color,stroke:color,...settings.serviceStyles[type],...source.style,...settings.layerStyles[id]}
@@ -129,6 +188,10 @@ function layersFor(scheme,source,data,palette){
    const index=ramp?ramp[1].filter(v=>items[0].props[ramp[0]]>v).length:palette.indexOf(key)
    const paint=key==='Без значения'?'#9ca3af':source.colors?.[key]||(ramp?settings.ramp[index]:settings.theme[index%settings.theme.length])
    style.fill=style.stroke=paint;style.opacity=.94;style.width=line?2:.55
+   if(paint==='#FFFFFF')Object.assign(style,{opacity:1,stroke:'#C4C4C4'})
+   if(scheme.id.startsWith('blocksnet_')&&!point&&!line){
+    style.stroke='#574F454D';style.width=.72
+   }
   }
   if(scheme.id==='green_network')Object.assign(style,{fill:settings.green[key||id],stroke:null,opacity:1})
   if(scheme.id==='building_function'&&!context)style.fill=key==='Жилые'?'#D75433':'#297777'
@@ -139,9 +202,9 @@ function layersFor(scheme,source,data,palette){
   if(context)style.opacity*=settings.contextOpacity
   if(id==='blocks'&&scheme.id!=='block_structure')style.fill='transparent'
   const order=scheme.id==='master_plan'&&id==='landuse'?-29.5:scheme.id==='master_plan'&&id==='blocks'?-25.5:point?9:line?7:id==='boundary'?0:id==='landuse'?1:id==='blocks'?2:id==='building'?8:id==='river'||id==='water'?3:4
-  return {...style,id,semantic:JSON.stringify([source.category||id,key]),items,on:true,order,point,line,context:context||['boundary','blocks','landuse'].includes(id),
+  return {...style,id,service:!!source.serviceSymbols,semantic:JSON.stringify([source.category||id,key]),items,on:true,order,point,line,context:context||['boundary','blocks','landuse'].includes(id),
    outline:id==='boundary'||(id==='blocks'&&scheme.id!=='block_structure'),
-   title:key||title,group:key?title:context?'Подложка':source.group||'Результаты',
+   title:labelFor(key,source)||title,group:key?title:context?'Подложка':source.group||'Результаты',
    ...(!context&&scheme.id!=='green_network'?serviceStyle(id):{}),card:i=>card(i,title,source.fields)}
  })
 }
@@ -214,7 +277,7 @@ function iconKey(row,l){
  svg.setAttribute('viewBox','-5 -5 34 34')
  svg.setAttribute('width',21);svg.setAttribute('height',21)
  svg.style.cssText='background:'+(row.className==='shared'?muted(l.ink):l.ink)+';border-radius:50%'
- path.setAttribute('d',settings.icons[l.id])
+ path.setAttribute('d',settings.icons[l.iconId||l.id])
  path.setAttribute('fill','none');path.setAttribute('stroke','white')
  path.setAttribute('stroke-width',2.2);path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round')
  svg.append(path);row.append(svg)
@@ -241,42 +304,94 @@ function prepareMaps(data){
  const [before,after]=data.map(d=>new Map(d.results.map(r=>[r.source.id,r])))
  original=new Set(before.get('building')?.data.items.map(signature))
  compareServices(before,after)
- overview.districts=new Path2D()
- for(const item of changes)overview.districts.addPath(item.path)
- overview.newPoints=[]
+ const districts=new Path2D()
+ for(const item of changes)districts.addPath(item.path)
+ const newPoints=[]
  for(const [id,r] of after)if(settings.icons[id]){
-  for(const item of r.data.items)if(item.status==='added')overview.newPoints.push(...item.points)
+  for(const item of r.data.items)if(item.status==='added')newPoints.push(...item.points)
  }
  $('#outlines').disabled=$('#changes').disabled=!changes.length
  numberAreas(after)
- overview.layers=composition('02',data[1].results).flatMap(l=>transportLayers(l,false))
- for(const l of overview.layers)if(l.id==='mask')l.order=100
- overview.layers.sort((a,b)=>a.order-b.order)
+ // Оба сценария используют одну палитру и один охват карты.
+ const variants=data.map(({results})=>{
+  const layers=composition('02',results).flatMap(l=>transportLayers(l,false))
+  for(const l of layers)if(l.id==='mask')l.order=100
+  return layers.sort((a,b)=>a.order-b.order)
+ })
+ const buttons=document.querySelectorAll('.planSwitch button')
+ function showPlan(index){
+  overview.dismiss()
+  overview.layers=variants[index]
+  overview.districts=index===1?districts:null
+  overview.newPoints=index===1?newPoints:[]
+  overview.canvas.ariaLabel=titles[index]
+  $('.overview').classList.toggle('existing',index===0)
+  buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===index)))
+  overview.draw()
+ }
+ buttons.forEach((button,j)=>{
+  button.disabled=false
+  button.onclick=()=>showPlan(j)
+ })
+ showPlan(1)
  const [x,y,u,v]=settings.planBounds
  overview.fit([{x:x-X0,y:Y0-v,u:u-X0,v:Y0-y}])
  $('#status').textContent=data.some(d=>d.errors.length)?'Часть слоёв недоступна':''
 }
-function toggleLayers(list,on){
+let serviceRestore=null
+const serviceLayers=()=>sides.flatMap(s=>s.view.layers.filter(l=>l.service))
+function toggleServices(){
+ const list=serviceLayers()
+ if(list.some(l=>l.on)){
+  serviceRestore=new Set(list.filter(l=>!l.on).map(l=>l.semantic))
+  toggleLayers(list,false,true)
+ }else{
+  const restore=list.filter(l=>!serviceRestore?.has(l.semantic))
+  serviceRestore=null
+  toggleLayers(restore,true,true)
+ }
+}
+function toggleLayers(list,on,fromServices=false){
+ if(!fromServices&&list.some(l=>l.service))serviceRestore=null
  const keys=new Set(list.map(l=>l.semantic))
  for(const side of sides){
   for(const l of side.view.layers)if(keys.has(l.semantic))l.on=on
+ }
+ for(const side of sides){
   side.view.dismiss();side.refresh()
  }
 }
 function legend(side,keep=false){
  const host=side.panel.querySelector('.legend')
+ host.classList.toggle('libraryLegend',!!active.library)
+ const results=new Set(side.view.layers.filter(l=>!l.internal&&!l.context&&!l.service).map(l=>l.group))
+ if(!keep)host.scrollTop=0
  const opened=new Set(Array.from(host.querySelectorAll('details[open]'),b=>b.dataset.group))
  host.replaceChildren()
  const summary=active.id==='master_plan'
+ if(active.variants){
+  const bar=make('div','',host)
+  bar.className='mapVariants'
+  for(const [key,title] of Object.entries(active.variants)){
+   const button=make('button',title,bar)
+   button.setAttribute('aria-pressed',String(key===variant))
+   button.onclick=()=>{
+    if(key===variant&&active.id!=='objectnat_coverage')return
+    variant=key
+    renderMaps(true,true)
+    side.panel.querySelector('.mapVariants [aria-pressed=true]')?.focus({preventScroll:true})
+   }
+  }
+ }
  const head=make('h3','',host)
  const hasNew=l=>l.items.some(i=>i.status==='added')
- const signs=side.view.layers.filter(l=>l.icon&&l.id!=='parking')
- if(signs.length){
+ const signs=side.view.layers.filter(l=>l.icon&&l.id!=='parking'&&!l.roadStop)
+ if(signs.length && (!side.view.serviceMap||signs.some(hasNew))){
   const key=make('div','',host);key.className='statusKey'
   make('span','Существующие сервисы',key)
   if(signs.some(hasNew))make('span','Новые сервисы',key).className='new'
  }
- if(side.view.layers.some(l=>l.newOutline||l.peach)){
+ if(active.id!=='objectnat_provision'&&side.view.layers.some(l=>l.newOutline||l.peach)){
   const row=make('div','',host);row.className='statusKey'
   make('span','Существующие здания',row).className='plain'
   if(side.view.layers.some(l=>(l.newOutline||l.peach)&&hasNew(l))){
@@ -284,6 +399,8 @@ function legend(side,keep=false){
   }
  }
  const all=make('button','',head),groups=new Map(),rows=[]
+ const services=active.library&&side.view.layers.some(l=>l.service)?make('button','',head):null
+ if(services)services.onclick=toggleServices
  function refresh(){
   for(const [box,list] of groups.values()){
    box.disabled=!list.length
@@ -292,6 +409,7 @@ function legend(side,keep=false){
   }
   for(const [input,l] of rows)input.checked=l.on
   all.textContent=rows.some(([,l])=>l.on)?'Скрыть всё':'Включить всё'
+  if(services)services.textContent=serviceLayers().some(l=>l.on)?'Скрыть все сервисы':'Показать сервисы'
   side.view.draw()
  }
  all.onclick=()=>{
@@ -302,13 +420,26 @@ function legend(side,keep=false){
   if(!groups.has(name)){
    const box=make('details','',parent)
    box.dataset.group=name
-   box.open=keep?opened.has(name):side.view.services&&name!=='Основа города'
+   box.open=keep?opened.has(name):active.library?results.has(name):
+    (side.view.services&&name!=='Основа города'||side.view.serviceMap&&name==='Городские сервисы')
    const title=make('summary',name,box),toggle=make('input','',title),list=[]
    toggle.type='checkbox';toggle.ariaLabel=name
    toggle.onchange=()=>toggleLayers(list,toggle.checked)
    groups.set(name,[toggle,list,box])
   }
   return groups.get(name)
+ }
+ if(active.library){
+  // Основная шкала первой, даже если исходный файл точек загружен раньше.
+  for(const name of results)group(name)
+  if(services){
+   const [,list,parent]=group('Городские сервисы')
+   for(const l of side.view.layers){
+    if(!l.service||l.internal||l.group==='Городские сервисы')continue
+    list.push(l)
+    group(l.group,parent)
+   }
+  }
  }
  if(active.id==='functional_zoning')group('Основа города')
  if(summary){
@@ -329,7 +460,8 @@ function legend(side,keep=false){
    row.title='При приближении внутри парковки появляется P'
   }else if(l.pin){
    const pin=make('i','',row)
-   pin.style.cssText='width:11px;height:11px;transform:rotate(-45deg);border-radius:50% 50% 50% 0;background:'+l.ink+';box-shadow:inset 0 0 0 3px '+l.ink+';background-color:white'
+   const size=l.roadStop?13:11
+   pin.style.cssText='width:'+size+'px;height:'+size+'px;transform:rotate(-45deg);border-radius:50% 50% 50% 0;background:'+l.ink+';box-shadow:inset 0 0 0 3px '+l.ink+';background-color:white'
   }else if(l.icon){
    const marks=make('div','',row);marks.className='marks'
    for(const state of new Set(l.items.map(i=>i.status||'normal'))){
@@ -345,6 +477,7 @@ function legend(side,keep=false){
   if(l.line||l.outline)marker.style.height=Math.max(l.width||1,1.3)+'px'
   if(l.dash)marker.style.background='repeating-linear-gradient(90deg,'+l.stroke+' 0 5px,transparent 5px 8px)'
   marker.style.opacity=l.opacity??1
+  if(l.fill==='#FFFFFF')marker.style.border='1px solid #BDBDBD'
   
   if(l.newOutline){
    const states=new Set(l.items.map(i=>i.status))
@@ -352,7 +485,13 @@ function legend(side,keep=false){
   }
   if(l.point)marker.style.borderRadius='50%'
   }
-  make('span',l.title,row);make('small',format(l.items.length),row)
+  make('span',l.title,row)
+  if(l.id==='objectnat_street_accessibility_ways'){
+   // Участки одного класса объединены по набору школ. Число полигонов зависит от разбиения.
+   const km2=l.items.reduce((area,i)=>area+i.props.area_m2,0)/1e6
+   const value=km2.toLocaleString('ru-RU',{minimumFractionDigits:3,maximumFractionDigits:3})
+   make('small',value+' км²',row).style.whiteSpace='nowrap'
+  }else make('small',format(l.items.length),row)
  }
  for(const [, ,box] of groups.values())box.ontoggle=()=>{
   const other=sides.find(s=>s!==side)
@@ -360,9 +499,11 @@ function legend(side,keep=false){
   if(peer&&box.isConnected&&peer.open!==box.open)peer.open=box.open
  }
  side.refresh=refresh
- refresh()
 }
-// Показатели подготовлены в Proposal.
+// Сохраняем единицу измерения на одной строке с числом.
+function units(value){
+ return value.replace(/(\d) (?=\d{3}(?!\d)|%|₽|(?:млрд|млн|тыс\.|мин|га|км²|км|м²|м|чел\.|шт\.)(?![а-яё]))/gi,'$1\u00a0')
+}
 function info(side,data,index){
  const host=side.panel.querySelector('.info')
  host.replaceChildren()
@@ -371,21 +512,22 @@ function info(side,data,index){
   make('p','Часть слоёв недоступна. Проверьте файлы схемы.',host);return
  }
  const result=active.indicators?.[side.state]
- const section=active.id==='master_plan'?result?.[summaryMode]:result
+ const section=active.id==='master_plan'?result?.[summaryMode]:
+  active.variants && result?.[variant] ? result[variant] : result
  for(const [label,value] of Object.entries(section?.metrics||{})){
   const line=make('div','',host)
-  make('span',label,line);make('b',String(value),line)
+  make('span',units(label),line);make('b',units(typeof value==='number'?format(value):String(value)),line)
  }
  const sentences=section?.text?[section.text]:[]
  if(!sentences.length)return
  make('h4','Вывод',host)
  const p=make('p','',host)
- for(const part of sentences.join(' ').split(/([+−]?\d[\d\u00a0\u202f]*(?:,\d+)?(?: %)?)/g)){
+ for(const part of units(sentences.join(' ')).split(/([+−]?\d(?:[\u00a0\u202f]?\d)*(?:,\d+)?(?:\u00a0%)?)/g)){
   if(/\d/.test(part))make('strong',part,p)
   else p.append(part)
  }
 }
-let manualColor=false,currentData,summaryMode='all',colored=true,highlight=false
+let variant,manualColor=false,currentData,summaryMode='all',colored=true,highlight=false
 const summaryModes={all:'Общий вид',base:'Основа города',services:'Городские сервисы'}
 function setHighlight(on){
  highlight=on
@@ -394,6 +536,14 @@ function setHighlight(on){
   side.view.outlines=on?changes:[]
   side.view.draw()
  }
+}
+function stopLayers(l){
+ if(l.id!=='bus_stop')return [l]
+ return ['shared','added'].map(status=>({
+  ...l,roadStop:true,semantic:'stops/'+status,ink:status==='added'?'#C32435':'#181819',
+  title:status==='added'?'Новые остановки':'Существующие остановки',
+  items:l.items.filter(i=>status==='added'?i.status==='added':i.status!=='added')
+ })).filter(group=>group.items.length)
 }
 function transportLayers(l,emphasis){
  if(!['roads','railways'].includes(l.id))return [l]
@@ -409,7 +559,7 @@ function transportLayers(l,emphasis){
   order:l.order+(key==='new' ? .4:key==='федеральная' ? .2:0),line:true,opacity:1,round:true
  }))
 }
-function renderMaps(keep=false){
+function renderMaps(keep=false,variantChanged=false){
  const scheme=active,data=currentData
  if(!scheme||!data)return
  const summary=scheme.id==='master_plan'
@@ -436,6 +586,8 @@ function renderMaps(keep=false){
   side.view.summary=summary
   side.view.pointsOnly=summary&&summaryMode==='services'
   side.view.services=scheme.category==='urban_services'
+  side.view.serviceMap=thematic.some(r=>r.source.serviceSymbols)
+  side.view.objectServices=scheme.id.startsWith('objectnat_')
   for(const l of base){
    if(l.id==='mask')Object.assign(l,settings.profiles['01'].find(r=>r.id==='mask'))
    else if(l.extra){
@@ -449,7 +601,31 @@ function renderMaps(keep=false){
    if(l.id==='building')l.fill='#B4B4B4'
    if(side.view.pointsOnly&&!l.extra&&!l.internal)l.opacity=.52
   }
-  const subjects=thematic.flatMap(r=>layersFor(scheme,r.source,r.data,keys))
+  const subjects=thematic.filter(r=>!r.source.variant||variant==='all'||r.source.variant===variant)
+   .flatMap(r=>layersFor(scheme,r.source,r.data,keys))
+  // Подложка города → картограмма → детали основы → пиктограммы.
+  // При наведении сохраняем приоритет карточки квартала над деталями основы.
+  if(scheme.library){
+   const ground=base.find(l=>l.id==='boundary')
+   for(const l of subjects){
+    if(l.point||l.line)continue
+    if(scheme.id==='objectnat_provision'){
+     // Цвет относится к самому зданию. Серый контур основы остаётся снизу.
+     l.order=(base.find(b=>b.id==='building')?.order??-25)+.5
+     l.stroke='#49453D';l.width=.5
+    }else l.order=(ground?.order??-30)+.5
+   }
+   for(const l of base){
+    if(l.internal)continue
+    l.underlayHit=true
+    if(l.id==='park'||landscape.has(l.id))l.on=false
+    if(l.id==='building')Object.assign(l,{stroke:'#615D59',width:.48})
+    if(l.id==='roads')Object.assign(l,{stroke:'#FAF9F6',width:1.05,casing:'#49535560'})
+    if(l.id==='railways')Object.assign(l,{stroke:'#524F4C',width:1.1})
+    if(l.id==='park')Object.assign(l,{opacity:.67,stroke:colored?'#586E45':'#747971',width:.85})
+    if(l.id==='forest'||l.id==='farmland')l.opacity=.27
+   }
+  }
   // Отдельные площадные слои и точечные обозначения используют одну геометрию.
   if(summary){
    const drawn=new Set(base.map(l=>l.id))
@@ -461,6 +637,7 @@ function renderMaps(keep=false){
   }
   let layers=[...subjects,...base]
   layers=layers.flatMap(l=>transportLayers(l,!l.context&&!summary))
+  if(scheme.id==='road_network')layers=layers.flatMap(stopLayers)
   for(const l of layers){
    if(scheme.id==='road_network'&&l.icon)l.group='Транспортные объекты'
    if(!summary&&!l.context&&['roads','railways'].includes(l.id))l.group=scheme.id==='road_network'?'Транспортная сеть':'Транспортная инфраструктура'
@@ -487,11 +664,11 @@ function renderMaps(keep=false){
     }
    }
    if(l.id==='parking'&&!l.symbolOnly){
-    l.fill='#3978B9';l.stroke=null;l.opacity=1
+    l.fill=scheme.id==='road_network'?'#686563':'#3978B9';l.stroke=null;l.opacity=1
     l.order=6
    }
    l.pin=l.id==='bus_stop'&&!!l.icon
-   if(l.pin)l.ink=settings.serviceOverrides.bus_stop.color
+   if(l.pin&&!l.roadStop)l.ink=settings.serviceOverrides.bus_stop.color
    if(scheme.id==='functional_zoning'&&l.context&&!l.internal&&l.id!=='landuse'){
     l.on=false;l.order=l.id==='building'?6:4
     if(l.id==='building')l.fill='#B4B4B4'
@@ -502,27 +679,32 @@ function renderMaps(keep=false){
    l.peach=l.id==='building'&&l.context
    if(scheme.id==='block_structure'&&l.id==='building')l.skip=true
    if(l.internal)l.on=true
+   else if(l.service&&serviceRestore)l.on=false
+   else if(variantChanged&&scheme.id==='objectnat_coverage'&&!l.service&&!l.context)l.on=true
    else if(keep&&visible.has(l.semantic))l.on=visible.get(l.semantic)
   }
   side.view.layers=layers.filter(l=>!l.skip)
   side.view.outlines=highlight?changes:[]
-  if(!keep)side.panel.scrollTop=0
+  if(!keep||variantChanged)side.panel.scrollTop=0
   side.notice.textContent=scheme.id==='empty'?'':results.some(r=>!r.source.context&&r.data.items.length)?'':'Нет объектов для отображения'
   side.view.dismiss()
   if(scheme.id!=='empty')info(side,data,i)
-  legend(side,keep)
+  legend(side,keep&&!variantChanged)
   side.view.layers.sort((a,b)=>a.order-b.order)
   if(!side.view.extent){side.view.initialFocus=changes;side.view.fit(anchor)}
-  side.view.draw()
  })
+ // Обе стороны уже собраны, в том числе сервисы только в проекте.
+ for(const side of sides)side.refresh()
  alignPanels()
 }
 async function selectScheme(scheme){
  const ticket=++version
  currentData=null
  active=scheme
+ serviceRestore=null
+ variant=Object.keys(scheme?.variants||{})[0]
  for(const side of sides){
-  side.select.textContent=scheme?.title||'Карты пока не добавлены'
+  side.select.textContent=mapTitle(scheme)||'Карты пока не добавлены'
   side.select.setAttribute('aria-disabled',String(!scheme))
   side.select.onclick=scheme?null:e=>e.preventDefault()
   for(const b of side.panel.querySelectorAll('.options button'))b.setAttribute('aria-pressed',String(b.dataset.id===scheme?.id))
@@ -533,7 +715,7 @@ async function selectScheme(scheme){
 
   side.panel.querySelector('.choose').hidden=mode===0
   side.panel.querySelector('.key').hidden=false
-  side.panel.querySelector('.key').open=scheme?.category==='urban_services'
+  side.panel.querySelector('.key').open=scheme?.category==='urban_services'||!!scheme?.library
   side.panel.querySelector('.info').replaceChildren()
   side.panel.querySelector('.legend').replaceChildren()
   side.view.dismiss()
@@ -592,6 +774,11 @@ async function selectScheme(scheme){
  if(!active)active=scheme
  renderMaps()
 }
+function mapTitle(scheme){
+ if(!scheme?.library)return scheme?.title
+ // При переносе строки точка остаётся с темой, число с единицей измерения.
+ return scheme.title.replace(' · ','\u00a0· ').replace(/(\d) (?=[а-яё])/gi,'$1\u00a0')
+}
 function menu(branch,key){
  if(mode!==branch&&!manualColor){
   colored=branch===0
@@ -626,7 +813,7 @@ function menu(branch,key){
   const options=box.querySelector('.options')
   options.replaceChildren()
   for(const s of list){
-   const b=make('button',s.title,options)
+   const b=make('button',mapTitle(s),options)
    b.dataset.id=s.id
    b.onclick=()=>{box.open=false;selectScheme(s);side.select.focus()}
   }
@@ -674,11 +861,17 @@ function pairScrolling(nodes){
 }
 function alignPanels(){
  const panels=sides.map(s=>s.panel)
- const pairs=['.choose>h3','.picker>summary','.info>h3',...Array.from(panels[0].querySelectorAll('.info>div'),(_,i)=>'.info>div:nth-of-type('+(i+1)+')')]
+ const pairs=['.choose>h3','.picker>summary','.key>summary','.info>h3',...Array.from(panels[0].querySelectorAll('.info>div'),(_,i)=>'.info>div:nth-of-type('+(i+1)+')')]
  const rows=pairs.map(selector=>panels.map(p=>p.querySelector(selector))).filter(pair=>pair.every(Boolean))
+ const titles=sides.map(side=>side.heading)
+ if(titles.every(Boolean))rows.push(titles)
  for(const row of rows)for(const e of row)e.style.removeProperty('--pair-height')
  const heights=rows.map(row=>Math.max(...row.map(e=>e.offsetHeight)))
  rows.forEach((row,i)=>row.forEach(e=>e.style.setProperty('--pair-height',heights[i]+'px')))
+ // Высоты легенд различаются, если в проекте добавляются классы или обозначения.
+ const legends=panels.map(p=>p.querySelector('.key').getBoundingClientRect().height)
+ const maxHeight=Math.max(...legends)
+ panels.forEach((p,i)=>p.querySelector('.info').style.marginTop=(maxHeight-legends[i])+'px')
 }
 async function loadCatalog(){
  const root='03_MAPS/'
@@ -694,7 +887,7 @@ async function loadCatalog(){
    for(const state of states)files[state]=local(spec.files?.[state]||state+'/'+(cfg.files?.[spec.id]||spec.id+'.geojson'))
    return {...spec,files}
   })
-  return {...cfg,folder,layers,indicators}
+  return {...cfg,folder,layers,indicators,library}
  }
  const proposal=await json(root+'proposal/catalog.json')
  const schemes=await Promise.all([scheme(root+'master_plan'),...proposal.maps.map(p=>scheme(root+'proposal/'+p))])
@@ -725,7 +918,8 @@ async function start(){
   const fragment=$('#side').content.cloneNode(true)
   const panel=fragment.querySelector('aside'),select=panel.querySelector('.picker summary')
   const canvas=fragment.querySelector('canvas'),notice=fragment.querySelector('.notice')
-  fragment.querySelector('h2').textContent=titles[i]
+  const heading=fragment.querySelector('h2')
+  heading.textContent=titles[i]
   canvas.ariaLabel=titles[i]
   $('#compare').append(fragment)
   const view=new MapView(canvas,settings)
@@ -735,7 +929,7 @@ async function start(){
    const other=sides[1-i].view
    other.dismiss();other.camera={...c};other.draw()
   }
-  return {state,view,select,panel,notice}
+  return {state,view,select,panel,notice,heading}
  })
  pairScrolling(sides.map(s=>s.panel))
  pairScrolling(sides.map(s=>s.panel.querySelector('.legend')))
@@ -743,6 +937,7 @@ async function start(){
  for(const side of sides){
   syncLayout.observe(side.panel)
   const key=side.panel.querySelector('.key')
+  syncLayout.observe(key)
   key.ontoggle=()=>{sides.find(s=>s!==side).panel.querySelector('.key').open=key.open}
  }
  $('#fit').onclick=()=>{if(anchor)sides.forEach(s=>s.view.fit(anchor))}
@@ -776,8 +971,7 @@ async function start(){
   if(e.key==='Escape'){circle(false);overview.dismiss()}
  }
  window.addEventListener('online',()=>{tiles.clear();[overview,...sides.map(s=>s.view)].forEach(v=>v.draw())})
- const [city,south]=await Promise.all([load(settings.districts.path),load(settings.districts.south)])
- changes=[...city.items.filter(i=>i.props.group_id!==7),...south.items].sort((a,b)=>a.props.group_id-b.props.group_id)
+ changes=(await load(settings.districts.path)).items
  await menu(0)
 }
 function failure(e){

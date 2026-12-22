@@ -1,21 +1,21 @@
 {
   "id": "blocksnet_mxi",
-  "title": "Смешанность землепользования (MXI)",
+  "title": "Доля жилой площади · MXI",
   "layers": [
     {
       "id": "blocksnet_mxi_layer",
-      "title": "Индекс смешанности MXI",
+      "title": "Доля жилья в площади этажей",
       "files": {
         "existing": "existing/result.geojson",
         "masterplan": "masterplan/result.geojson"
       },
       "field": "class",
       "colors": {
-        "0 (монофункциональный)": "#d7d3cc",
-        "0–0.3 (низкая)": "#b7d7d0",
-        "0.3–0.6 (средняя)": "#5fa9a0",
-        "0.6–1.0 (высокая)": "#2f6f73",
-        "Нет данных": "#efeeea"
+        "Нет жилой площади": "#d7d3cc",
+        "Более 0 и менее 30 %": "#b7d7d0",
+        "От 30 до 60 % (не включая 60)": "#5fa9a0",
+        "60 % и более": "#2f6f73",
+        "Нет данных": "#FFFFFF"
       },
       "fields": {
         "block_id": "Квартал",

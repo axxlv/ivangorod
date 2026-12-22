@@ -16,7 +16,7 @@
         "70–<85 %": "#E1D2A0",
         "85–<95 %": "#80B4A3",
         "95–100 %": "#3A817B",
-        "Нет данных": "#D9D8D2"
+        "Нет данных": "#FFFFFF"
       },
       "fields": {
         "block_id": "Квартал № (с 0)",
@@ -30,6 +30,16 @@
         "point_nearest_min": "От внутренней точки квартала, мин",
         "point_count_15min": "От внутренней точки, объектов за 15 мин"
       }
+    },
+    {
+      "id": "iduedu_walk_bus_stop_points_1",
+      "title": "Остановки",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_01.geojson",
+        "masterplan": "masterplan/services_01.geojson"
+      },
+      "serviceSymbols": true
     }
   ]
 }

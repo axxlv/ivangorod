@@ -70,6 +70,23 @@ def validate():
                 assert layer["id"] not in model_layer_ids
                 model_layer_ids.add(layer["id"])
             assert layer["field"] == "class" and layer["colors"] == COLORS
+            symbols = [x for x in config["layers"] if x.get("serviceSymbols")]
+            assert symbols, (key, "Нет подписей сервисов")
+            points = [f for layer_spec in symbols
+                      for f in strict(folder/layer_spec["files"][state])["features"]]
+            assert len(points) == city.loc[key, "services"], (state, key, len(points))
+            assert all(f["geometry"]["type"]=="Point" and f["properties"]["service_type"]
+                       for f in points)
+            if key == "park":
+                # Обе спорные территории должны иметь маршруты. Долю считаем от зданий.
+                rows = quarters.loc[quarters.key == key].set_index("block_id")
+                assert rows.loc[[39,77], "reachable_share_pct"].eq(100).all()
+                homes = pd.read_csv(OUT/state/"building_metrics.csv")
+                homes = homes.loc[homes.key == key]
+                for block_id in (39, 77):
+                    group = homes.loc[homes.block_id == block_id]
+                    assert group.nearest_min.notna().all()
+                    assert group.loc[group.nearest_min <= 15, "population"].sum() == rows.at[block_id, "population_15min"]
             result = strict(folder/layer["files"][state])
             assert result["type"] == "FeatureCollection" and len(result["features"]) == n_blocks
             ref = quarters.loc[quarters.key == key].set_index("block_id")

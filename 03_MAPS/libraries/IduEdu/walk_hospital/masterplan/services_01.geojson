@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"service_name":"Больница","service_type":"hospital"},"geometry":{"type":"Point","coordinates":[28.20877777,59.36167116]}},{"type":"Feature","properties":{"service_name":"Больница","service_type":"hospital"},"geometry":{"type":"Point","coordinates":[28.20749678,59.36121365]}}]}

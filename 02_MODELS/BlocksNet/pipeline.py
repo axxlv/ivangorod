@@ -27,7 +27,7 @@ from blocksnet.analysis.network.accessibility import area_accessibility, median_
 from blocksnet.analysis.provision import competitive_provision
 from blocksnet.analysis.services.count import services_count
 from blocksnet.analysis.services.density import services_density
-from blocksnet.blocks.aggregation import aggregate_objects
+from blocksnet.blocks.aggregation import aggregate_objects as aggregate_parts
 from blocksnet.blocks.assignment import assign_land_use
 from blocksnet.config import service_types_config
 from blocksnet.enums import LandUse
@@ -38,7 +38,7 @@ from blocksnet.relations import (
 )
 
 ROOT = Path(__file__).resolve().parent
-# ??????????? ivangorod-main: ???????? ?????? ????? ? 01_SOURCE_DATA ???????????? ????? ???????.
+# Данные дашборда лежат в 01_SOURCE_DATA.
 PROJECT_ROOT = ROOT.parents[1] if (ROOT.name == "BlocksNet" and len(ROOT.parents) >= 2) else ROOT
 SOURCE_DATA = PROJECT_ROOT / "01_SOURCE_DATA"
 if SOURCE_DATA.exists():
@@ -47,7 +47,7 @@ if SOURCE_DATA.exists():
     PROCESSED_ROOT = ROOT / "data" / "processed"
     RESULTS_ROOT = ROOT / "results"
 else:
-    # ???????????? ????????? ??????????? ivangorod-blocksnet
+    # Отдельная копия модели BlocksNet.
     DATA_DIR = ROOT / "data"
     INPUT_ROOT = DATA_DIR / "input"
     PROCESSED_ROOT = DATA_DIR / "processed"
@@ -281,11 +281,11 @@ def output_context(scenario: str):
 def resolve_paths(scenario: str = "before") -> dict[str, Path | str]:
     if scenario == "before":
         # ivangorod-main layout: 01_SOURCE_DATA/existing/{base,services}
-        existing_base = _find_any_child(_find_child(INPUT_ROOT, "existing") or INPUT_ROOT, ("base", "??????"))
+        existing_base = _find_any_child(_find_child(INPUT_ROOT, "existing") or INPUT_ROOT, ("base", "Основа"))
         if existing_base and (existing_base / "blocks.geojson").exists():
             territory_dir = existing_base
             existing_root = existing_base.parent
-            services_dir = _find_any_child(existing_root, ("services", "???????")) or _find_services_dir(existing_root)
+            services_dir = _find_any_child(existing_root, ("services", "Сервисы")) or _find_services_dir(existing_root)
         else:
             proposal_resolved = _proposal_root().resolve()
             candidates = sorted(INPUT_ROOT.rglob("boundary.geojson"))
@@ -301,34 +301,34 @@ def resolve_paths(scenario: str = "before") -> dict[str, Path | str]:
                 if (parent / "blocks.geojson").exists():
                     likely.append(parent)
             if not likely:
-                raise FileNotFoundError(f"?? ?????? ??????? ????? ????? ?????? {INPUT_ROOT}")
+                raise FileNotFoundError(f"Не найдена папка исходных данных в {INPUT_ROOT}")
             territory_dir = likely[0]
             services_dir = _find_services_dir(territory_dir)
         if services_dir is None:
-            raise FileNotFoundError(f"?? ??????? ????? ???????? ? {territory_dir}")
+            raise FileNotFoundError(f"Не найдены сервисы в {territory_dir}")
     elif scenario == "after":
         # ivangorod-main layout: 01_SOURCE_DATA/masterplan/{base,services}
-        masterplan_base = _find_any_child(_find_child(INPUT_ROOT, "masterplan") or INPUT_ROOT, ("base", "??????"))
+        masterplan_base = _find_any_child(_find_child(INPUT_ROOT, "masterplan") or INPUT_ROOT, ("base", "Основа"))
         if masterplan_base and (masterplan_base / "blocks.geojson").exists():
             territory_dir = masterplan_base
             master_root = masterplan_base.parent
-            services_dir = _find_any_child(master_root, ("services", "???????")) or _find_services_dir(master_root)
+            services_dir = _find_any_child(master_root, ("services", "Сервисы")) or _find_services_dir(master_root)
         else:
             proposal_root = _proposal_root()
             if not proposal_root.exists():
-                raise FileNotFoundError(f"?? ??????? ????? ???????????: {proposal_root}")
-            territory_dir = _find_any_child(proposal_root, ("??????", "base"))
+                raise FileNotFoundError(f"Не найдена папка предложения {proposal_root}")
+            territory_dir = _find_any_child(proposal_root, ("Основа", "base"))
             if territory_dir is None:
                 territory_dir = next((path.parent for path in proposal_root.rglob("boundary.geojson") if (path.parent / "blocks.geojson").exists()), None)
             if territory_dir is None:
-                raise FileNotFoundError(f"?? ??????? ????? '??????'/'base' ? blocks.geojson ? {proposal_root}")
-            services_dir = _find_any_child(proposal_root, ("???????", "services"))
+                raise FileNotFoundError(f"Не найден слой кварталов в {proposal_root}")
+            services_dir = _find_any_child(proposal_root, ("Сервисы", "services"))
             if services_dir is None:
                 services_dir = _find_services_dir(proposal_root)
         if services_dir is None:
-            raise FileNotFoundError(f"?? ??????? ????? '???????'/'services' ? {territory_dir}")
+            raise FileNotFoundError(f"Не найдены сервисы в {territory_dir}")
     else:
-        raise ValueError(f"??????????? ????????: {scenario}")
+        raise ValueError(f"Неизвестный сценарий {scenario}")
     for name in ("blocks.geojson", "building.geojson", "landuse.geojson", "roads.geojson"):
         path = territory_dir / name
         if not path.exists():
@@ -385,20 +385,25 @@ def save_geojson(gdf: gpd.GeoDataFrame | None, path: str | Path) -> None:
     print(f"Сохранено: {path}")
 
 
-def _largest_polygon(geometry) -> Polygon | None:
+def _polygonal(geometry):
+    """Сохраняем полную площадь одной записи, в том числе раздельные части."""
     if geometry is None or geometry.is_empty:
-        return None
-    if not geometry.is_valid:
-        geometry = geometry.buffer(0)
-    if geometry.geom_type == "Polygon":
-        return geometry
-    if geometry.geom_type == "MultiPolygon":
-        return max(geometry.geoms, key=lambda part: part.area)
-    if geometry.geom_type == "GeometryCollection":
-        polygons = [part for part in geometry.geoms if part.geom_type == "Polygon"]
-        if polygons:
-            return max(polygons, key=lambda part: part.area)
-    return None
+        raise ValueError("У квартала отсутствует геометрия")
+    fixed = shapely.make_valid(geometry)
+    if isinstance(fixed, (Polygon, MultiPolygon)):
+        return fixed
+    parts = [g for g in shapely.get_parts(fixed) if isinstance(g, (Polygon, MultiPolygon))]
+    if not parts:
+        raise ValueError("В геометрии квартала нет полигонов")
+    return unary_union(parts)
+
+
+def aggregate_objects(blocks, objects):
+    # Схема BlocksNet принимает Polygon. Суммируем части до округления спроса.
+    parts = blocks[["geometry"]].explode(index_parts=False)
+    totals, outside = aggregate_parts(parts.reset_index(drop=True), objects)
+    sums = totals.drop(columns="geometry").groupby(parts.index).sum()
+    return blocks[["geometry"]].join(sums), outside
 
 
 def _iter_lines(geometry):
@@ -463,7 +468,7 @@ def prepare_blocks(blocks_raw: gpd.GeoDataFrame, work_crs: int) -> gpd.GeoDataFr
         blocks = blocks.set_crs(work_crs)
     blocks = blocks.to_crs(work_crs)
     blocks["source_fid"] = blocks["FID"] if "FID" in blocks.columns else pd.NA
-    blocks["geometry"] = blocks.geometry.apply(_largest_polygon)
+    blocks["geometry"] = blocks.geometry.apply(_polygonal)
     blocks = blocks[blocks.geometry.notna() & ~blocks.geometry.is_empty].copy()
     blocks = blocks.drop(columns=["FID"], errors="ignore")
     blocks = blocks.reset_index(drop=True)
@@ -474,6 +479,22 @@ def prepare_blocks(blocks_raw: gpd.GeoDataFrame, work_crs: int) -> gpd.GeoDataFr
     print(f"Кварталов: {len(blocks)}")
     print(f"Площадь кварталов: {blocks.area.sum() / 1_000_000:.2f} км²")
     return blocks
+
+
+def routing_blocks(blocks, buildings):
+    """Одна точка маршрутизации на квартал. Не начинаем путь в удалённой нежилой части."""
+    routing = blocks.copy()
+    homes = buildings.loc[buildings["population"] > 0]
+    points = homes.representative_point()
+    for i, g in blocks.geometry.items():
+        if isinstance(g, MultiPolygon):
+            # При равенстве населения выбираем более крупную часть.
+            def weight(part):
+                return homes.loc[points.covered_by(part), "population"].sum(), part.area
+            best = max(g.geoms, key=weight)
+            if weight(best)[0] > 0:
+                routing.at[i, "geometry"] = best
+    return routing
 
 
 def prepare_land_use(blocks: gpd.GeoDataFrame, landuse: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
@@ -491,7 +512,14 @@ def prepare_land_use(blocks: gpd.GeoDataFrame, landuse: gpd.GeoDataFrame) -> gpd
     unknown = sorted(present - set(LAND_USE_RULES))
     print("Зоны без правила:", unknown if unknown else "нет")
 
-    blocks_land_use = assign_land_use(blocks, zones, LAND_USE_RULES)
+    parts = blocks[["geometry"]].explode(index_parts=False)
+    classified = assign_land_use(parts.reset_index(drop=True), zones, LAND_USE_RULES)
+    names = [lu.value for lu in LandUse]
+    weights = parts.area / blocks.area.reindex(parts.index)
+    shares = classified[names].mul(weights.to_numpy(), axis=0).groupby(parts.index).sum()
+    blocks_land_use = blocks[["geometry"]].join(shares)
+    blocks_land_use["share"] = shares.max(axis=1).replace(0, np.nan)
+    blocks_land_use["land_use"] = shares.idxmax(axis=1).where(blocks_land_use["share"].notna())
     blocks_land_use["source_fid"] = blocks.loc[blocks_land_use.index, "source_fid"]
     blocks_land_use["block_id"] = blocks_land_use.index.astype(int)
     blocks_land_use = blocks_land_use.set_index("block_id", drop=False)
@@ -531,7 +559,9 @@ def prepare_buildings(blocks: gpd.GeoDataFrame, buildings: gpd.GeoDataFrame) -> 
         print("Пропусков в полях зданий нет — готовые атрибуты используются как есть.")
 
     ready = ready[BUILDING_COLUMNS + ["geometry"]].copy()
-    buildings_blocks = aggregate_objects(blocks, ready)[0]
+    buildings_blocks, outside = aggregate_objects(blocks, ready)
+    if outside["population"].sum() or buildings_blocks["population"].sum() != ready["population"].sum():
+        raise ValueError("Число жителей кварталов не совпадает с населением зданий")
     buildings_blocks["block_id"] = buildings_blocks.index.astype(int)
     buildings_blocks = buildings_blocks.set_index("block_id", drop=False)
     buildings_blocks.index.name = "block_id"
@@ -1053,6 +1083,7 @@ def _provision(
     provision_input = provision_input.rename(columns={capacity_column: "capacity"})
     provision_input["capacity"] = provision_input["capacity"].fillna(0).round().astype(int)
 
+    provision_input["demand"] = (provision_input["population"].astype(int) * int(config["demand"]) + 999) // 1000
     if provision_input["population"].sum() > 0 and provision_input["capacity"].sum() > 0:
         provision_df, links = competitive_provision(
             provision_input,
@@ -1065,7 +1096,7 @@ def _provision(
         provision_df = pd.DataFrame(index=provision_input.index)
         for column in PROVISION_COLUMNS:
             provision_df[column] = 0.0
-        provision_df["demand"] = 0
+        provision_df["demand"] = provision_input["demand"]
         links = pd.DataFrame(columns=["source", "target", "value"])
 
     provision_df.index.name = "block_id"
@@ -1462,18 +1493,19 @@ def run_pipeline(
 
     graph = build_roads_graph(inputs["roads"], inputs["work_crs"])
     save_graph(graph, "graph_walk")
-    acc_mx, accessibility_summary = calculate_matrix(blocks, graph)
+    routing = routing_blocks(blocks, inputs["buildings"])
+    acc_mx, accessibility_summary = calculate_matrix(routing, graph)
     mode_matrices: dict[str, pd.DataFrame] = {"walk": acc_mx}
     mode_graphs: dict[str, nx.Graph] = {"walk": graph}
     service_access, service_access_summary, service_access_long = (
-        calculate_service_group_accessibility(blocks, services_all, graph)
+        calculate_service_group_accessibility(routing, services_all, graph)
     )
 
     if build_osm:
         osm_graph = build_osm_graph(inputs["boundary_4326"])
         if osm_graph is not None:
             osm_mx, osm_summary = calculate_matrix(
-                blocks, osm_graph, output_name="accessibility_matrix_walk_osm_min.csv"
+                routing, osm_graph, output_name="accessibility_matrix_walk_osm_min.csv"
             )
             comparison = pd.DataFrame(
                 [
@@ -1572,6 +1604,171 @@ def run_all_scenarios(
     return results
 
 
+def export_dashboard() -> None:
+    """Обновить восемь карт по результатам --both. Слои значков остаются отдельными."""
+    from shapely.geometry import mapping
+    root = PROJECT_ROOT / "03_MAPS" / "libraries" / "BlocksNet"
+
+    def write(path, obj):
+        pretty = path.suffix == ".json"
+        path.write_text(json.dumps(obj, ensure_ascii=False, allow_nan=False,
+                                   indent=2 if pretty else None,
+                                   separators=None if pretty else (",", ":")), encoding="utf-8")
+
+    def number(x, digits=1):
+        return f"{x:.{digits}f}".replace(".", ",")
+
+    def provision(t, prefix, state):
+        v = t[prefix + "provision_strong"]
+        demand = t[prefix + "demand"]
+        supplied = t[prefix + "demand_within"]
+        capacity = t[prefix + "capacity"]
+        assert v.isna().equals(demand.eq(0))
+        assert np.allclose(v[demand > 0], (supplied / demand)[demand > 0])
+        assert (supplied.between(0, demand)).all() and supplied.sum() <= capacity.sum()
+        rows = []
+        for i, x in v.items():
+            label = ("Нет спроса" if pd.isna(x) else "1 (обеспечен)" if x == 1
+                     else "0 (не обеспечен)" if x == 0 else "0–1 (частично)")
+            rows.append(dict(population=int(t.population[i]), demand=int(demand[i]),
+                             capacity=int(capacity[i]), within=int(supplied[i]),
+                             provision_strong=None if pd.isna(x) else round(x, 5),
+                             **{"class": label}))
+        full, partial, zero = int((v == 1).sum()), int(((v > 0) & (v < 1)).sum()), int((v == 0).sum())
+        n = full + partial + zero
+        norm, minutes = ("61 место", 7) if prefix else ("120 мест", 15)
+        share = number(100 * supplied.sum() / demand.sum())
+        stats = {"Кварталов со спросом": f"{n} из {len(t)}", "Обеспечены полностью": full,
+                 "Обеспечены частично": partial, "Не обеспечены": zero, "Без спроса": len(t) - n,
+                 "Спрос, мест": int(demand.sum()), "Вместимость, мест": int(capacity.sum()),
+                 f"Распределено в пределах {minutes} мин": int(supplied.sum()), "Доля обеспеченного спроса": share + " %"}
+        if state == "existing":
+            text = (f"В {full} из {n} кварталов со спросом модель полностью покрывает потребность в местах "
+                    f"в пределах {minutes} минут ходьбы. На 1 000 жителей принято {norm}. "
+                    "Спрос округляется вверх по каждому кварталу. Белым показаны кварталы без спроса.")
+        else:
+            before = scenarios["existing"][0]
+            prev = number(100 * before[prefix+"demand_within"].sum() / before[prefix+"demand"].sum())
+            text = (f"В пределах {minutes} минут ходьбы обеспечено {share} % спроса против {prev} % сейчас. "
+                    f"Полностью обеспечены {full} из {n} кварталов со спросом. ")
+            if not prefix and 33 in t.index and 33 in before.index and capacity[33] != before.capacity[33]:
+                text += (f"Вместимость школы в квартале с кодом 33 по проекту составляет "
+                         f"{int(capacity[33])} мест вместо {int(before.capacity[33])}. ")
+            # Поясняем нулевые значения по штатной матрице, не меняя результат BlocksNet.
+            if zero:
+                path = scenario_output_dirs("after")[1] / "accessibility_matrix_walk_min.csv"
+                walk = pd.read_csv(path, index_col=0)
+                walk.columns = walk.columns.astype(int)
+                reachable = walk.loc[v.index[v == 0], capacity.index[capacity > 0]].le(minutes)
+                outside = int((~reachable.any(axis=1)).sum())
+                remaining = t.loc[reachable.columns, prefix + "capacity_left"]
+                full_nearby = int((reachable.any(axis=1) & ~reachable.loc[:, remaining > 0].any(axis=1)).sum())
+                if outside == zero:
+                    text += (f"Во всех {zero} кварталах без выделенных мест путь до ближайшего "
+                             f"учреждения превышает {minutes} минут. ")
+                else:
+                    text += f"Кварталов без выделенных мест — {zero}. "
+                    if outside:
+                        text += f"В {outside} из них до ближайшего учреждения больше {minutes} минут по модели. "
+                if full_nearby:
+                    text += f"Ещё в {full_nearby} кварталах путь укладывается в норматив, но все доступные места уже распределены. "
+            text += "Время в пути рассчитано между условными точками кварталов. Маршрут от дома может отличаться."
+        return rows, dict(metrics=stats, text=text)
+
+    def other(t, key, labels):
+        if key.startswith("morphotype_"):
+            v = t[key.removeprefix("morphotype_") + "_morphotype"]
+            rows = [{"morphotype": None if pd.isna(x) else x, "class": "Нет данных" if pd.isna(x) else x}
+                    for x in v]
+            stats = {"Кварталов с типом": int(v.count()), "Нет данных": int(v.isna().sum())}
+            text = (f"Из {len(t)} кварталов тип определён для {v.count()}. "
+                    f"Самый частый тип по классификации {key.split('_')[1].capitalize()} — "
+                    f"{v.mode()[0]} ({v.value_counts().max()} кварталов).")
+        elif key == "mxi":
+            v = t.mxi
+            rows = [{"mxi": None if pd.isna(x) else round(x, 4),
+                     "class": labels[4 if pd.isna(x) else 0 if x == 0 else 1 if x < .3 else 2 if x < .6 else 3]}
+                    for x in v]
+            stats = {"Медиана MXI": number(v.median(), 3), "Жильё занимает ≥ 60 %": int((v >= .6).sum()),
+                     "Без жилой площади": int((v == 0).sum()), "Нет данных": int(v.isna().sum())}
+            text = (f"Медианная доля жилой площади в застройке квартала составляет {number(v.median()*100)} %. "
+                    "Чем выше индекс, тем больше доля жилья. Разнообразие услуг здесь не учитывается.")
+        else:
+            median = key == "median_accessibility"
+            column = key if median else "service_access_" + key.removeprefix("access_") + "_min"
+            v = t[column]
+            edges = [20, 30, 45, 60] if median else [5, 10, 15, 30]
+            rows = [{"minutes": None if pd.isna(x) else round(x, 3),
+                     "class": labels[5 if pd.isna(x) else sum(x > b for b in edges)]} for x in v]
+            near, far = (30, 60) if median else (15, 30)
+            count = int((v <= near).sum())
+            stats = {"Медиана, мин": number(v.median()), f"До {near} мин (кварталов)": count,
+                     f"Более {far} мин (кварталов)": int((v > far).sum()), "Нет данных": int(v.isna().sum())}
+            destination = ("социального объекта" if key == "access_social" else "объекта группы")
+            text = (f"В {count} из {v.count()} кварталов медианное время пути до других кварталов "
+                    f"не превышает {near} минут." if median else
+                    f"Для {count} из {v.count()} кварталов с расчётом путь до ближайшего "
+                    f"{destination} занимает не более {near} минут.")
+        return rows, dict(metrics=stats, text=text)
+
+    scenarios = {}
+    for scenario, state in [("before", "existing"), ("after", "masterplan")]:
+        table = pd.read_csv(scenario_output_dirs(scenario)[1] / "blocks_metrics.csv").set_index("block_id")
+        blocks = gpd.read_file(resolve_paths(scenario)["blocks"])
+        assert table.index.equals(blocks.index)
+        shapes = []
+        for g in blocks.to_crs(4326).geometry:
+            fixed = _polygonal(g)
+            if isinstance(fixed, MultiPolygon) and not g.is_valid:
+                # После make_valid на самокасаниях бывают вырожденные микрокольца.
+                # Отбрасываем только части нулевой площади при возврате в метры.
+                pieces = gpd.GeoSeries(list(fixed.geoms), crs=4326)
+                keep = pieces.to_crs(32635).area > 0
+                fixed = MultiPolygon(list(pieces[keep]))
+            assert fixed.is_valid and abs(fixed.area - g.area) < 0.0001 * g.area
+            shapes.append(mapping(fixed))
+        scenarios[state] = table, shapes
+
+    for folder in sorted(root.glob("*/config.json")):
+        key = folder.parent.name
+        config = json.loads(folder.read_bytes())
+        layer = config["layers"][0]
+        if key.endswith("_provision"):
+            layer["fields"] = {"block_id": "Квартал", "class": "Статус", "demand": "Спрос, мест",
+                               "within": "Получено мест в пределах норматива", "capacity": "Мест в самом квартале",
+                               "provision_strong": "Доля обеспеченного спроса"}
+            layer["colors"] = {"Нет спроса": "#FFFFFF", "1 (обеспечен)": "#54857D",
+                               "0 (не обеспечен)": "#B75B43", "0–1 (частично)": "#DFB45C"}
+            write(folder, config)
+        elif key == "mxi":
+            config["title"] = "Доля жилой площади · MXI"
+            layer["title"] = "Доля жилья в площади этажей"
+            layer["colors"] = dict(zip(["Нет жилой площади", "Более 0 и менее 30 %", "От 30 до 60 % (не включая 60)",
+                                        "60 % и более", "Нет данных"], layer["colors"].values(), strict=True))
+            write(folder, config)
+        elif key == "access_consumer":
+            config["title"] = "Доступность пешком · торговля, услуги и транспорт"
+            layer["title"] = "Путь до ближайшего объекта группы"
+            write(folder, config)
+        indicators = {}
+        cache = folder.parent / "indicators.json"
+        previous = json.loads(cache.read_bytes()) if cache.exists() else {}
+        for state, (t, shapes) in scenarios.items():
+            labels = list(layer["colors"])
+            if key.endswith("_provision"):
+                rows, indicators[state] = provision(t, "kindergarten_" if key.startswith("kindergarten") else "", state)
+            else:
+                rows, indicators[state] = other(t, key, labels)
+                prior = previous.get(state, {})
+                if prior.get("metrics") == indicators[state]["metrics"] and prior.get("text"):
+                    indicators[state]["text"] = prior["text"]
+            assert all(p["class"] in labels for p in rows)
+            features = [dict(type="Feature", properties=dict(block_id=i, **p), geometry=g)
+                        for i, (p, g) in enumerate(zip(rows, shapes, strict=True))]
+            write(folder.parent / state / "result.geojson", dict(type="FeatureCollection", features=features))
+        write(folder.parent / "indicators.json", indicators)
+
+
 def main() -> None:
     build_osm = "--osm" in sys.argv
     build_modes = "--modes" in sys.argv
@@ -1581,6 +1778,8 @@ def main() -> None:
         run_pipeline(scenario="after", build_osm=build_osm, build_modes=build_modes)
     else:
         run_pipeline(scenario="before", build_osm=build_osm, build_modes=build_modes)
+    if "--dashboard" in sys.argv:
+        export_dashboard()
     if "--report" in sys.argv:
         import subprocess
 

@@ -1,6 +1,6 @@
 {
   "id": "blocksnet_access_social",
-  "title": "Доступность: социальные сервисы",
+  "title": "Доступность пешком · социальные объекты",
   "layers": [
     {
       "id": "blocksnet_access_social_layer",
@@ -16,12 +16,62 @@
         "10–15 мин": "#f2d57e",
         "15–30 мин": "#e39a5a",
         "Более 30 мин": "#c85a52",
-        "Нет данных": "#D8D4CD"
+        "Нет данных": "#FFFFFF"
       },
       "fields": {
         "block_id": "Квартал",
         "minutes": "Время пешком, мин"
       }
+    },
+    {
+      "id": "blocksnet_access_social_points_1",
+      "title": "Рекреация",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_01.geojson",
+        "masterplan": "masterplan/services_01.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "blocksnet_access_social_points_2",
+      "title": "Образование",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_02.geojson",
+        "masterplan": "masterplan/services_02.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "blocksnet_access_social_points_3",
+      "title": "Здравоохранение",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_03.geojson",
+        "masterplan": "masterplan/services_03.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "blocksnet_access_social_points_4",
+      "title": "Культура",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_04.geojson",
+        "masterplan": "masterplan/services_04.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "blocksnet_access_social_points_5",
+      "title": "Социальная сфера",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_05.geojson",
+        "masterplan": "masterplan/services_05.geojson"
+      },
+      "serviceSymbols": true
     }
   ]
 }

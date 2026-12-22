@@ -16,7 +16,7 @@
         "70–<85 %": "#E1D2A0",
         "85–<95 %": "#80B4A3",
         "95–100 %": "#3A817B",
-        "Нет данных": "#D9D8D2"
+        "Нет данных": "#FFFFFF"
       },
       "fields": {
         "block_id": "Квартал № (с 0)",
@@ -30,6 +30,146 @@
         "point_nearest_min": "От внутренней точки квартала, мин",
         "point_count_15min": "От внутренней точки, объектов за 15 мин"
       }
+    },
+    {
+      "id": "iduedu_walk_any_service_points_1",
+      "title": "Торговля",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_01.geojson",
+        "masterplan": "masterplan/services_01.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "iduedu_walk_any_service_points_2",
+      "title": "Услуги",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_02.geojson",
+        "masterplan": "masterplan/services_02.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "iduedu_walk_any_service_points_3",
+      "title": "Общепит",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_03.geojson",
+        "masterplan": "masterplan/services_03.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "iduedu_walk_any_service_points_4",
+      "title": "Рекреация",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_04.geojson",
+        "masterplan": "masterplan/services_04.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "iduedu_walk_any_service_points_5",
+      "title": "Инфраструктура",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_05.geojson",
+        "masterplan": "masterplan/services_05.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "iduedu_walk_any_service_points_6",
+      "title": "Транспорт",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_06.geojson",
+        "masterplan": "masterplan/services_06.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "iduedu_walk_any_service_points_7",
+      "title": "Специальное",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_07.geojson",
+        "masterplan": "masterplan/services_07.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "iduedu_walk_any_service_points_8",
+      "title": "Промышленность",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_08.geojson",
+        "masterplan": "masterplan/services_08.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "iduedu_walk_any_service_points_9",
+      "title": "Образование",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_09.geojson",
+        "masterplan": "masterplan/services_09.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "iduedu_walk_any_service_points_10",
+      "title": "Прочее",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_10.geojson",
+        "masterplan": "masterplan/services_10.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "iduedu_walk_any_service_points_11",
+      "title": "Здравоохранение",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_11.geojson",
+        "masterplan": "masterplan/services_11.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "iduedu_walk_any_service_points_12",
+      "title": "Культура",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_12.geojson",
+        "masterplan": "masterplan/services_12.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "iduedu_walk_any_service_points_13",
+      "title": "Туризм",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_13.geojson",
+        "masterplan": "masterplan/services_13.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "iduedu_walk_any_service_points_14",
+      "title": "Социальная сфера",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_14.geojson",
+        "masterplan": "masterplan/services_14.geojson"
+      },
+      "serviceSymbols": true
     }
   ]
 }

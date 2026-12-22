@@ -12,7 +12,7 @@ COLORS = {
     "70–<85 %": "#E1D2A0",
     "85–<95 %": "#80B4A3",
     "95–100 %": "#3A817B",
-    "Нет данных": "#D9D8D2",
+    "Нет данных": "#FFFFFF",
 }
 FIELDS = {
     "block_id": "Квартал № (с 0)",
@@ -52,11 +52,11 @@ def label_pct(x):
 
 
 def indicator(row):
-    return {"Объектов данного типа": fmt(row.services, 0),
-            "Население в 15 мин пешком": label_pct(row.share_15min_pct),
-            "Жителей в 15 мин пешком": fmt(row.population_15min, 0) + " чел." if pd.notna(row.population_15min) else "нет данных",
-            "Среднее время до ближайшего": fmt(row.mean_nearest_min) + " мин" if pd.notna(row.mean_nearest_min) else "нет данных",
-            "Среднее число объектов в 15 мин": fmt(row.mean_count_15min)}
+    return {"Всего объектов": fmt(row.services, 0),
+            "Доля жителей в пределах 15 мин": label_pct(row.share_15min_pct),
+            "Жители в пределах 15 мин": fmt(row.population_15min, 0) + " чел." if pd.notna(row.population_15min) else "нет данных",
+            "Среднее время до ближайшего объекта": fmt(row.mean_nearest_min) + " мин" if pd.notna(row.mean_nearest_min) else "нет данных",
+            "В среднем объектов в пределах 15 мин": fmt(row.mean_count_15min)}
 
 
 def wgs84_geometries(blocks):
@@ -107,7 +107,12 @@ def export(prepared, quarters, cities):
                 "field": "class", "colors": COLORS, "fields": FIELDS,
             }],
         }
-        save_json(folder/"config.json", config)
+        # Сохраняем группы пиктограмм и привязки файлов обеих сторон при пересчёте.
+        path = folder / "config.json"
+        if path.exists():
+            config["layers"].extend(layer for layer in read_json(path)["layers"]
+                                    if layer.get("serviceSymbols"))
+        save_json(path, config)
         summary = {}
         for state in STATES:
             row = cities[state].loc[cities[state].key == key].iloc[0]
@@ -129,6 +134,9 @@ def export(prepared, quarters, cities):
                     f"объекта этой категории за 15 минут пешком ({label_pct(row.share_15min_pct)}). "
                     "Расчёт по дорожной сети сценария, 5 км/ч; среднее время — только для достижимых жителей. "
                     "Кварталы без жителей не окрашиваются по доле доступности.")
+            if key == "park":
+                note += (" Цвет показывает долю жителей всего квартала. Время считается от домов "
+                         "до внутренней точки парка по сети с учётом подходов. Входы в парк не моделируются.")
             summary[state] = {"metrics": indicator(row), "text": note}
         a = cities["existing"].loc[cities["existing"].key == key].iloc[0]
         b = cities["masterplan"].loc[cities["masterplan"].key == key].iloc[0]
@@ -137,7 +145,12 @@ def export(prepared, quarters, cities):
                       f"Доля снизилась на {fmt(-delta)} п.п." if delta < 0 else
                       "Доля не изменилась.")
         summary["masterplan"]["text"] += " " + delta_text
-        save_json(folder/"indicators.json", summary)
+        target = folder / "indicators.json"
+        previous = read_json(target) if target.exists() else {}
+        for state, note in previous.items():
+            if state in summary and note.get("metrics") == summary[state]["metrics"] and note.get("text"):
+                summary[state]["text"] = note["text"]
+        save_json(target, summary)
         if name not in order:
             order.append(name)
     catalog["maps"] = order

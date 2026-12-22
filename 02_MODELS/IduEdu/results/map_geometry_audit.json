@@ -1,29 +1,38 @@
 {
-  "existing": [],
+  "existing": [
+    {
+      "block_id": 95,
+      "relative_area_change_wgs84": 3.294559559245332e-16
+    }
+  ],
   "masterplan": [
     {
       "block_id": 0,
-      "relative_area_change_wgs84": 1.3532913477693313e-09
+      "relative_area_change_wgs84": 1.3532911930292116e-09
     },
     {
       "block_id": 39,
-      "relative_area_change_wgs84": 3.9517070504899723e-07
+      "relative_area_change_wgs84": 3.951700821877676e-07
     },
     {
       "block_id": 45,
-      "relative_area_change_wgs84": 1.4205396000656301e-16
+      "relative_area_change_wgs84": 1.420539600064349e-16
     },
     {
       "block_id": 50,
-      "relative_area_change_wgs84": 1.7147102412619905e-08
+      "relative_area_change_wgs84": 1.7147034437560017e-08
+    },
+    {
+      "block_id": 95,
+      "relative_area_change_wgs84": 3.294559559245332e-16
     },
     {
       "block_id": 103,
-      "relative_area_change_wgs84": 2.0798570773788835e-08
+      "relative_area_change_wgs84": 2.079857077380278e-08
     },
     {
       "block_id": 108,
-      "relative_area_change_wgs84": 4.0984957717932424e-05
+      "relative_area_change_wgs84": 4.098495771783454e-05
     }
   ]
 }

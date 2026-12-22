@@ -1,6 +1,6 @@
 {
   "id": "building_footprint",
-  "title": "Площадь застройки на земле",
+  "title": "Площадь застройки",
   "category": "development",
   "layers": [
     "building"

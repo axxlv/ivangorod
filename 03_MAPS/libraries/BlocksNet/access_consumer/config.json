@@ -1,10 +1,10 @@
 {
   "id": "blocksnet_access_consumer",
-  "title": "Доступность: коммерческие и бытовые сервисы",
+  "title": "Доступность пешком · торговля, услуги и транспорт",
   "layers": [
     {
       "id": "blocksnet_access_consumer_layer",
-      "title": "Время до ближайшего коммерческого/бытового сервиса, мин",
+      "title": "Путь до ближайшего объекта группы",
       "files": {
         "existing": "existing/result.geojson",
         "masterplan": "masterplan/result.geojson"
@@ -16,12 +16,62 @@
         "10–15 мин": "#f2d57e",
         "15–30 мин": "#e39a5a",
         "Более 30 мин": "#c85a52",
-        "Нет данных": "#D8D4CD"
+        "Нет данных": "#FFFFFF"
       },
       "fields": {
         "block_id": "Квартал",
         "minutes": "Время пешком, мин"
       }
+    },
+    {
+      "id": "blocksnet_access_consumer_points_1",
+      "title": "Торговля",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_01.geojson",
+        "masterplan": "masterplan/services_01.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "blocksnet_access_consumer_points_2",
+      "title": "Услуги",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_02.geojson",
+        "masterplan": "masterplan/services_02.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "blocksnet_access_consumer_points_3",
+      "title": "Общепит",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_03.geojson",
+        "masterplan": "masterplan/services_03.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "blocksnet_access_consumer_points_4",
+      "title": "Транспорт",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_04.geojson",
+        "masterplan": "masterplan/services_04.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "blocksnet_access_consumer_points_5",
+      "title": "Туризм",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/services_05.geojson",
+        "masterplan": "masterplan/services_05.geojson"
+      },
+      "serviceSymbols": true
     }
   ]
 }

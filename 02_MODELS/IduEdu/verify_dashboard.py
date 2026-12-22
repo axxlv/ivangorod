@@ -38,7 +38,10 @@ with sync_playwright() as pw:
         page.wait_for_function("typeof catalog !== 'undefined' && catalog && typeof currentData !== 'undefined' && !!currentData",timeout=60000)
         assert page.locator("#error").is_hidden()
         counts=page.evaluate("({proposal:catalog.schemes.length,libraries:Object.fromEntries(Object.entries(catalog.libraries).map(([k,v])=>[k,v.length]))})")
-        assert counts=={"proposal":24,"libraries":{"BlocksNet":0,"IduEdu":9,"ObjectNat":0,"Urbanomy":6}}, counts
+        libraries=ROOT/"03_MAPS/libraries"
+        expected={d.name:len(json.loads((d/"catalog.json").read_bytes())["maps"])
+                  for d in libraries.iterdir() if (d/"catalog.json").is_file()}
+        assert counts["libraries"]==expected and counts["proposal"]==24, counts
         page.get_by_role("button",name="Расчёты по библиотекам",exact=True).click()
         page.get_by_role("button",name="IduEdu",exact=True).click()
         checked=[]
@@ -59,6 +62,13 @@ with sync_playwright() as pw:
             })""")
             assert status["error"]==[[],[]],status
             assert status["results"]==status["rendered"]==[128,192],status
+            assert page.evaluate("""() => sides.every(({view,panel})=>{
+              const order=id=>view.layers.findIndex(l=>l.id===id)
+              const blocks=view.layers.findLastIndex(l=>l.id===active.layers[0].id)
+              const icons=view.layers.findIndex(l=>l.iconId)
+              return blocks>=0 && ['building','roads','park'].every(id=>blocks<order(id)&&order(id)<icons)
+                 && !!panel.querySelector('.legend .marks svg path[d]')
+            })"""), key
             assert status["metrics"]==[5,5],status
             assert all("Нет данных" in x for x in status["legends"]),status
             assert status["titles"][0]==status["titles"][1],status

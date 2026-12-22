@@ -1,5 +1,5 @@
 {
-  "python": "3.12.16",
+  "python": "3.12.10",
   "iduedu": "3.7.0",
   "geopandas": "1.2.1",
   "networkx": "3.7",

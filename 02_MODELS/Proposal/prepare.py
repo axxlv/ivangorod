@@ -3,7 +3,7 @@ import json, gzip, base64, re
 from pathlib import Path
 from collections import Counter
 from functools import lru_cache
-from shapely.geometry import shape, Polygon
+from shapely.geometry import mapping, shape, Polygon
 from shapely.ops import transform, unary_union
 from pyproj import Transformer
 
@@ -106,11 +106,11 @@ def indicators(scheme, layers, districts, names, services, state, mode='all'):
             size = sum(n[k] for k in services)
             stat('Городские сервисы', size)
         if mode == 'services':
-            stat('В границах девяти территорий', sum(districts.values()))
+            stat('В границах десяти проектов', sum(districts.values()))
             for i, name in sorted(names.items()):
                 code = f'{i:02}'
                 stat(f'{code} · {name}', districts[i])
-            stat('За пределами девяти территорий', size - sum(districts.values()))
+            stat('За пределами десяти проектов', size - sum(districts.values()))
         if mode == 'base':
             types([('park','Парки'),('farmland','Поля'),('forest','Лесные контуры')])
     elif key == 'functional_zoning':
@@ -165,25 +165,84 @@ def indicators(scheme, layers, districts, names, services, state, mode='all'):
     return dict(metrics=metrics, text=text)
 
 
+def projects(source):
+    """Десять проектов. Входные кварталы и границы не редактируем."""
+    city = read(source / 'masterplan/base/change_boundaries.geojson')
+    blocks = read(source / 'masterplan/base/blocks.geojson')
+    south = read(MAPS / 'master_plan/south.geojson')
+    rows = []
+    def add(name, geometry, area):
+        number = len(rows) + 1
+        props = dict(name=name, group_id=number, code=f'{number:02}', area_ha=area)
+        rows.append(dict(type='Feature', properties=props, geometry=geometry))
+
+    to_lonlat = Transformer.from_crs(32635, 4326, always_xy=True).transform
+    for feature in sorted(city['features'], key=lambda f: f['properties']['group_id']):
+        p = feature['properties']
+        if p['group_id'] == 7:
+            continue  # Южная территория уже разделена в south.geojson.
+        if p['group_id'] != 1:
+            add(p['name'], feature['geometry'], p['area_ha'])
+            continue
+        north = Polygon(metric(city, feature).geoms[0].coords)
+        # Строка 185 из rows_v12. FID могут повторяться.
+        park = north.intersection(metric(blocks, blocks['features'][184]))
+        housing = north.difference(park)
+        if not (6.90 < park.area / 10000 < 6.92 and housing.is_valid and park.is_valid):
+            raise ValueError('Проверьте границы северного парка и порядок кварталов')
+        for title, part in [('Северный микрорайон', housing), ('Парк культуры и отдыха', park)]:
+            add(title, mapping(transform(to_lonlat, part)), round(part.area / 10000, 2))
+
+    for feature in sorted(south['features'], key=lambda f: f['properties']['group_id']):
+        p = feature['properties']
+        add(p['name'], feature['geometry'], p['area_ha'])
+    layer = dict(type='FeatureCollection', features=rows)
+    save(MAPS / 'master_plan/projects.geojson', layer)
+    return layer
+
+
+def display_river(layers):
+    """Для отрисовки дополняем русло только примыкающими пробелами в зоне акваторий."""
+    from shapely import get_parts, make_valid
+
+    def geoms(key):
+        return [metric(layers[key], f) for f in layers[key]['features']]
+
+    rivers = geoms('river')
+    main = max(range(len(rivers)), key=lambda j: rivers[j].area)
+    water = unary_union([metric(layers['landuse'], f) for f in layers['landuse']['features']
+                         if f['properties'].get('function') == 'Акватории'])
+    city = unary_union(geoms('boundary'))
+    occupied = unary_union(rivers + geoms('water') + geoms('blocks'))
+    gaps = city.intersection(water).difference(occupied)
+    missing = [g for g in get_parts(gaps)
+               if g.area > 1 and g.distance(rivers[main]) < .001]
+    if not missing:
+        return layers['river']
+    # Добавляем только воду. Кварталы, стоимость земли и число объектов остаются прежними.
+    to_ll = Transformer.from_crs(32635, 4326, always_xy=True).transform
+    full = unary_union([rivers[main], *missing])
+    geom = make_valid(transform(to_ll, full))
+    polygons = [part for part in get_parts(geom) if part.geom_type in ('Polygon', 'MultiPolygon')]
+    result = unary_union(polygons)
+    assert result.is_valid and not result.is_empty
+    features = list(layers['river']['features'])
+    features[main] = dict(features[main], geometry=mapping(result))
+    return dict(type='FeatureCollection', features=features)
+
+
 def build(direction=None):
     """Пересчитать выбранное направление или весь проект."""
     catalog = read(HERE / 'schemes.json')
     source = ROOT / '01_SOURCE_DATA'
-    boundaries = read(source / 'masterplan/base/change_boundaries.geojson')
-    south = read(MAPS/'master_plan/south.geojson')
+    boundaries = projects(source)
     names, areas = {}, {}
     for f in boundaries['features']:
         p = f['properties']
         i = p['group_id']
-        if i == 7:
-            continue
-        names[i] = 'Детский сад в центре' if i == 3 else p['name']
-        areas[i] = [Polygon(g.coords) for g in metric(boundaries, f).geoms]
-    for f in south['features']:
-        i = f['properties']['group_id']
-        names[i] = f['properties']['name']
-        polygon = metric(south, f)
-        areas[i] = [polygon]
+        names[i] = p['name']
+        g = metric(boundaries, f)
+        areas[i] = [g] if g.geom_type == 'Polygon' else [Polygon(line.coords) for line in g.geoms]
     by_state, districts = {}, {}
     for state in STATES:
         layers = {}
@@ -196,6 +255,7 @@ def build(direction=None):
             layers['recruitment']['features'] = []
         services = {p.stem for p in (source/state/'services').glob('*.geojson')} - {'forest','farmland'}
         districts[state] = spatial(layers, services, areas)
+        save(MAPS / 'master_plan' / state / 'river_display.geojson', display_river(layers))
         by_state[state] = layers
     paths = []
     for scheme in catalog['schemes']:

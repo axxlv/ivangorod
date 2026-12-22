@@ -1,10 +1,10 @@
 {
   "id": "urbanomy_goals",
-  "title": "Цели развития",
+  "title": "Цели развития · проектные предложения",
   "layers": [
     {
       "id": "urbanomy_goals_layer",
-      "title": "Оценка ChatGPT из 4",
+      "title": "Оценка ChatGPT по шкале от 0 до 4",
       "files": {
         "existing": "existing/result.geojson",
         "masterplan": "masterplan/result.geojson"
@@ -17,12 +17,13 @@
         "3–4": "#273D61"
       },
       "fields": {
-        "group": "Территория",
-        "score": "Среднее из 4",
+        "proposal": "Проектное предложение",
+        "scope": "Оценка",
+        "score": "Средний балл по трём критериям",
         "skills": "Компетенции",
         "economy": "Экономика",
         "life": "Жизнь и работа",
-        "note": "Оценка модели"
+        "note": "Обоснование оценки"
       }
     }
   ]

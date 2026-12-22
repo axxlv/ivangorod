@@ -1,6 +1,6 @@
 {
   "id": "blocksnet_morphotype_spacematrix",
-  "title": "Морфотипы Spacematrix",
+  "title": "Морфотипы застройки · Spacematrix",
   "layers": [
     {
       "id": "blocksnet_morphotype_spacematrix_layer",
@@ -18,7 +18,7 @@
         "mid-rise low-density mixed-use": "#2f6f73",
         "high-mid-rise low-density residential": "#275b7a",
         "mid-rise non-residential": "#b07a5a",
-        "Нет данных": "#D8D4CD"
+        "Нет данных": "#FFFFFF"
       },
       "fields": {
         "block_id": "Квартал",

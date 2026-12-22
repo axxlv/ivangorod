@@ -126,7 +126,11 @@ function parse(data){
 // Векторные знаки используют те же SVG-пути, что и экспликация.
 function drawSymbols(view,symbols,k){
  const {ctx:g,w,h,camera:c,style:s}=view
- const size=view.services?Math.min(26,20+Math.log2(c.k)):Math.min(19,12+Math.log2(c.k))
+ const serviceMap=view.serviceMap
+ const dense=serviceMap&&symbols.length>45
+ // На насыщенной схеме ObjectNat оставляем точки на месте объектов до приближения.
+ const compact=view.objectServices&&dense&&k<.09
+ const size=serviceMap?Math.max(dense?16:21,Math.min(26,(dense?18:22)+Math.log2(c.k))):view.services?Math.min(26,20+Math.log2(c.k)):Math.min(19,12+Math.log2(c.k))
  const detailed=c.k>=(view.pointsOnly?1.8:view.summary?4.1:5)
  const pins=[]
  view.signs=[]
@@ -142,25 +146,27 @@ function drawSymbols(view,symbols,k){
    continue
   }
   if(l.pin){
-   const r=detailed?6.5:4.5
+   const r=l.roadStop?(detailed?8:6):(detailed?6.5:4.5)
    pins.push({x,y,r,l,added})
    view.signs.push({a:x,b:y-r*1.85,i,l,r:r+1});continue
   }
-  if(!detailed&&!view.services){
-   const r=view.summary?4.25:3.25
+  if(compact||(!detailed&&!view.services&&!serviceMap)){
+   const r=compact?3:view.summary?4.25:3.25
    g.save();g.beginPath();g.arc(x,y,r,0,Math.PI*2)
-   g.fillStyle=added?l.ink:muted(l.ink);g.fill()
+   g.fillStyle=i.status==='shared'?muted(l.ink):l.ink;g.fill()
    g.lineWidth=added?1:.85;g.strokeStyle=added?s.status.ring:'white';g.stroke();g.restore()
    view.signs.push({a:x,b:y,i,l,r:r+1});continue
   }
   let a=x,b=y,free=false
-  for(let n=0;n<=(view.services?96:view.pointsOnly?40:view.summary&&c.k<5?8:30);n++){
+  for(let n=0;n<=(serviceMap?(dense?8:32):view.services?96:view.pointsOnly?40:view.summary&&c.k<5?8:30);n++){
    const r=n===0?0:size*(n<=8?1.12:1.12+Math.floor((n-1)/8)*.72)
    a=x+r*Math.cos(n*2.4);b=y+r*Math.sin(n*2.4)
-   if(a<0||a>w||b<0||b>h)continue
+   const pad=serviceMap?size/2:0
+   if(a<pad||a>w-pad||b<pad||b>h-pad)continue
    if(!view.signs.some(m=>Math.hypot(m.a-a,m.b-b)<size+1)){free=true;break}
   }
   if(!free){
+   if(serviceMap)continue
    if(view.signs.some(m=>Math.hypot(m.a-x,m.b-y)<m.r+2))continue
    g.save();g.fillStyle=l.ink;g.beginPath();g.arc(x,y,3,0,Math.PI*2);g.fill();g.restore()
    view.signs.push({a:x,b:y,i,l,r:4});continue
@@ -191,7 +197,7 @@ function drawSymbols(view,symbols,k){
    g.beginPath();g.moveTo(0,0)
    g.lineTo(-r*.86,-r*1.35);g.arc(0,-r*1.85,r,Math.PI*5/6,Math.PI*13/6)
    g.closePath();g.fillStyle=l.ink;g.fill()
-   g.lineWidth=.85;g.strokeStyle=added?'#103F56':'white';g.stroke()
+   g.lineWidth=l.roadStop?1.15:.85;g.strokeStyle=added&&!l.roadStop?'#103F56':'white';g.stroke()
    g.beginPath();g.arc(0,-r*1.85,r*.42,0,Math.PI*2);g.fillStyle='white';g.fill()
    g.restore()
  }
@@ -256,6 +262,7 @@ class MapView{
    g.save();g.translate(w/2,h/2);g.scale(k,k);g.translate(-c.x,-c.y)
    const [x,y]=this.world(-10,-10),[u,v]=this.world(w+10,h+10)
    this.visible=[]
+   const context=[]
    const symbols=[]
    for(const l of this.layers){
     if(!l.on)continue
@@ -272,7 +279,10 @@ class MapView{
     g.setLineDash((l.dash||[]).map(n=>n/k))
     for(const i of l.items){
      if(i.x>u||i.y>v||i.u<x||i.v<y)continue
-     if(l.id!=='boundary'&&!l.backdrop&&!l.symbolOnly)this.visible.push([i,l])
+     if(l.id!=='boundary'&&!l.backdrop&&!l.symbolOnly){
+      const target=l.underlayHit?context:this.visible
+      target.push([i,l])
+     }
      if(l.icon&&l.point){
       g.fillStyle=i.status==='shared'?muted(l.ink):l.ink
       g.strokeStyle=i.status==='added'?s.status.ring:'#fff'
@@ -303,6 +313,9 @@ class MapView{
        if(l.peach)g.fillStyle=i.status==='added'?s.newBuilding:l.fill
        g.fill(i.path,'evenodd')
       }
+      if(l.casing){
+       g.save();g.strokeStyle=l.casing;g.lineWidth=(l.width+.9)/k;g.stroke(i.path);g.restore()
+      }
       if(l.stroke)g.stroke(i.path)
       if(l.newOutline&&i.status==='added'){
        g.save();g.globalAlpha=1;g.strokeStyle='#70422D';g.lineWidth=1.55/k;g.stroke(i.path);g.restore()
@@ -310,8 +323,9 @@ class MapView{
      }
     }
    }
+   if(context.length)this.visible=context.concat(this.visible)
    if(!this.interactive&&this.districts){
-    g.save();g.globalAlpha=1;g.strokeStyle=s.districts.color;g.lineWidth=s.districts.width/k
+    g.save();g.globalAlpha=1;g.lineJoin='round';g.strokeStyle=s.districts.color;g.lineWidth=s.districts.overviewWidth/k
     g.setLineDash([]);g.stroke(this.districts)
     g.setLineDash([]);g.fillStyle=s.districts.color;g.lineWidth=.85/k;g.strokeStyle='white'
     for(const p of this.newPoints){g.beginPath();g.arc(...p,2.4/k,0,Math.PI*2);g.fill();g.stroke()}

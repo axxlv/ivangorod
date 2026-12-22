@@ -6,6 +6,7 @@ import iduedu as ie
 import networkx as nx
 import numpy as np
 import pandas as pd
+from shapely import union_all
 
 from prepare_scenarios import GROUPS, KEY_TYPES, OUT, CRS_METRIC
 
@@ -15,8 +16,16 @@ THRESHOLDS = (5, 10, 15, 20, 30)
 MODE = "walk"
 
 
+# В проекции соседние концы дорог расходятся на несколько нанометров.
+# Разбиваем линии в общих узлах на сетке в один микрометр только в памяти.
+GRID_M = 1e-6
+
+
 def build_network(roads):
-    directed = ie.gdf2graph(roads, speed=SPEED_KMH, check_intersections=True)
+    assert roads.crs.to_epsg() == CRS_METRIC
+    lines = union_all(roads.geometry.to_numpy(), grid_size=GRID_M)
+    network = gpd.GeoDataFrame(geometry=[lines], crs=roads.crs)
+    directed = ie.gdf2graph(network, speed=SPEED_KMH, check_intersections=True)
     # Пешая сеть двусторонняя; сохраняем CRS и геометрию сегментов.
     graph = nx.Graph()
     graph.graph.update(directed.graph)
@@ -30,7 +39,7 @@ def build_network(roads):
     audit = {"nodes": graph.number_of_nodes(), "edges": graph.number_of_edges(),
              "components": len(components), "component_sizes": [len(c) for c in components],
              "total_edge_length_m": sum(float(d["length_meter"]) for _, _, d in graph.edges(data=True)),
-             "speed_kmh": SPEED_KMH, "library": "iduedu==3.7.0"}
+             "grid_m": GRID_M, "speed_kmh": SPEED_KMH, "library": "iduedu==3.7.0"}
     return urban, audit
 
 

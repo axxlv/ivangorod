@@ -1,6 +1,6 @@
 {
   "id": "blocksnet_morphotype_strelka",
-  "title": "Морфотипы Strelka",
+  "title": "Морфотипы застройки · Strelka",
   "layers": [
     {
       "id": "blocksnet_morphotype_strelka_layer",
@@ -15,7 +15,7 @@
         "low-rise model": "#8fbf88",
         "low-rise non-residential": "#5fa9a0",
         "mid-rise": "#3f7f9f",
-        "Нет данных": "#D8D4CD"
+        "Нет данных": "#FFFFFF"
       },
       "fields": {
         "block_id": "Квартал",
