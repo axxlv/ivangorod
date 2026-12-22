@@ -26,6 +26,13 @@ def calculate_all(data):
         cities[state], quarters[state], network[state] = calculate(state, *data[state][:4])
         print(state, "граф:", network[state]["nodes"], "узлов,", network[state]["edges"], "рёбер")
     save_json(OUT/"network_audit.json", network)
+    comparison = compare(cities, quarters)
+    save_json(OUT/"versions.json", {"python": platform.python_version(),
+                                    **{p: version(p) for p in ("iduedu", "geopandas", "networkx", "shapely", "numpy", "pandas", "pyproj", "scipy", "pyogrio")}})
+    return cities, quarters, comparison
+
+
+def compare(cities, quarters):
     pd.concat(cities.values(), ignore_index=True).to_csv(OUT/"city_metrics.csv", index=False, encoding="utf-8")
     pd.concat(quarters.values(), ignore_index=True).to_csv(OUT/"block_metrics.csv", index=False, encoding="utf-8")
     a, b = [cities[s].set_index(["kind", "key"]) for s in STATES]
@@ -35,9 +42,7 @@ def calculate_all(data):
     for col in numeric:
         comparison["delta_"+col] = b[col] - a[col]
     comparison.reset_index().to_csv(OUT/"comparison.csv", index=False, encoding="utf-8")
-    save_json(OUT/"versions.json", {"python": platform.python_version(),
-                                    **{p: version(p) for p in ("iduedu", "geopandas", "networkx", "shapely", "numpy", "pandas", "pyproj", "scipy", "pyogrio")}})
-    return cities, quarters, comparison
+    return comparison
 
 
 def build_maps(data, cities, quarters):

@@ -70,9 +70,9 @@ with sync_playwright() as pw:
                  && !!panel.querySelector('.legend .marks svg path[d]')
             })"""), key
             assert status["metrics"]==[5,5],status
-            assert all("Нет данных" in x for x in status["legends"]),status
+            assert all("Нет жителей" in x for x in status["legends"]),status
             assert status["titles"][0]==status["titles"][1],status
-            if key=="walk_polyclinic":
+            if key=="walk_medical":
                 page.locator(".key summary").first.click()
                 page.wait_for_timeout(150)
                 # Найдите фактически видимую жилую квартальную область и наведите указатель.

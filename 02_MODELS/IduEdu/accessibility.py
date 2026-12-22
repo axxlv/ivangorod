@@ -2,13 +2,11 @@
 from __future__ import annotations
 
 import geopandas as gpd
-import iduedu as ie
-import networkx as nx
 import numpy as np
 import pandas as pd
 from shapely import union_all
 
-from prepare_scenarios import GROUPS, KEY_TYPES, OUT, CRS_METRIC
+from prepare_scenarios import GROUPS, KEY_TYPES, MEDICAL_TYPES, OUT, CRS_METRIC
 
 SPEED_KMH = 5
 SPEED_M_MIN = SPEED_KMH * 1000 / 60
@@ -22,6 +20,8 @@ GRID_M = 1e-6
 
 
 def build_network(roads):
+    import iduedu as ie
+    import networkx as nx
     assert roads.crs.to_epsg() == CRS_METRIC
     lines = union_all(roads.geometry.to_numpy(), grid_size=GRID_M)
     network = gpd.GeoDataFrame(geometry=[lines], crs=roads.crs)
@@ -44,6 +44,7 @@ def build_network(roads):
 
 
 def snap(urban, objects):
+    import iduedu as ie
     nodes = ie.nearest_nodes(urban, objects)
     # Индекс nodes_gdf — узлы UrbanGraph, в метрическом CRS.
     node_geoms = urban.nodes_gdf.geometry.loc[nodes.to_numpy()].reset_index(drop=True)
@@ -54,6 +55,7 @@ def snap(urban, objects):
 
 
 def time_matrix(urban, from_nodes, to_nodes, from_dist, to_dist):
+    import iduedu as ie
     origins = pd.unique(from_nodes)
     destinations = pd.unique(to_nodes)
     times = ie.od_matrix(urban, origins_nodes=origins, destination_nodes=destinations,
@@ -113,8 +115,6 @@ def calculate(state, blocks, homes, services, roads):
     block_matrix = combined[len(homes):]
     folder = OUT/state
     folder.mkdir(parents=True, exist_ok=True)
-    weights = homes.population.to_numpy(dtype=int)
-    block_ids = homes.block_id.to_numpy(dtype=int)
 
     def snap_table(frame, nodes, distances, kind, id_col, travel_times):
         df = pd.DataFrame(frame.drop(columns="geometry"))
@@ -147,10 +147,23 @@ def calculate(state, blocks, homes, services, roads):
                         block_ids=blocks.block_id.to_numpy(dtype=int), service_ids=services.service_id.to_numpy(dtype=str),
                         building_time_min=matrix, block_time_min=block_matrix)
 
+    city, quarter = summarize(state, blocks, homes, services, matrix, block_matrix)
+    return city, quarter, graph_stats
+
+
+def summarize(state, blocks, homes, services, matrix, block_matrix):
+    """Пересчитать показатели по матрицам маршрутов. Строки и столбцы идут в порядке объектов."""
+    folder = OUT/state
+    weights = homes.population.to_numpy(dtype=int)
+    block_ids = homes.block_id.to_numpy(dtype=int)
+    assert matrix.shape == (len(homes), len(services))
+    assert block_matrix.shape == (len(blocks), len(services))
     selections = [("group", key, label, (services.service_group == key).to_numpy())
                   for key, (label, _) in GROUPS.items()]
     selections += [("type", key, label, (services.service_type == key).to_numpy())
-                   for key, label in KEY_TYPES.items() if key != "any_service"]
+                   for key, label in KEY_TYPES.items() if key not in ("any_service", "medical")]
+    # Один минимум для дома по обоим типам учреждений исключает двойной учёт жителей.
+    selections.append(("combined", "medical", KEY_TYPES["medical"], services.service_type.isin(MEDICAL_TYPES).to_numpy()))
     selections += [("total", "any_service", KEY_TYPES["any_service"], np.ones(len(services), dtype=bool))]
     city_rows, block_rows, building_tables = [], [], []
     for kind, key, label, mask in selections:
@@ -177,4 +190,4 @@ def calculate(state, blocks, homes, services, roads):
     city.to_csv(folder/"city_metrics.csv", index=False, encoding="utf-8")
     quarter.to_csv(folder/"block_metrics.csv", index=False, encoding="utf-8")
     buildings.to_csv(folder/"building_metrics.csv", index=False, encoding="utf-8")
-    return city, quarter, graph_stats
+    return city, quarter

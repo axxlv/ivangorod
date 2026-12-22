@@ -1628,51 +1628,49 @@ def export_dashboard() -> None:
         assert (supplied.between(0, demand)).all() and supplied.sum() <= capacity.sum()
         rows = []
         for i, x in v.items():
-            label = ("Нет спроса" if pd.isna(x) else "1 (обеспечен)" if x == 1
-                     else "0 (не обеспечен)" if x == 0 else "0–1 (частично)")
+            label = ("Нет спроса" if pd.isna(x) else "Полное покрытие" if x == 1
+                     else "Покрытие 0 %" if x == 0 else "Частичное покрытие")
             rows.append(dict(population=int(t.population[i]), demand=int(demand[i]),
                              capacity=int(capacity[i]), within=int(supplied[i]),
                              provision_strong=None if pd.isna(x) else round(x, 5),
                              **{"class": label}))
         full, partial, zero = int((v == 1).sum()), int(((v > 0) & (v < 1)).sum()), int((v == 0).sum())
         n = full + partial + zero
-        norm, minutes = ("61 место", 7) if prefix else ("120 мест", 15)
+        rate, minutes = (61, 7) if prefix else (120, 15)
+        # Общегородская потребность округляется один раз, поквартальная — по каждому кварталу.
+        city = (int(t.population.sum()) * rate + 999) // 1000
+        capacity_total = int(capacity.sum())
         share = number(100 * supplied.sum() / demand.sum())
-        stats = {"Кварталов со спросом": f"{n} из {len(t)}", "Обеспечены полностью": full,
-                 "Обеспечены частично": partial, "Не обеспечены": zero, "Без спроса": len(t) - n,
-                 "Спрос, мест": int(demand.sum()), "Вместимость, мест": int(capacity.sum()),
-                 f"Распределено в пределах {minutes} мин": int(supplied.sum()), "Доля обеспеченного спроса": share + " %"}
+        def count(x):
+            return f"{int(x):,}".replace(",", " ")
+        def places(n):
+            suffix = "мест" if 11 <= n % 100 <= 14 else {1:"место", 2:"места", 3:"места", 4:"места"}.get(n % 10, "мест")
+            return f"{count(n)} {suffix}"
+        stats = {"Мест в городе": count(capacity_total), "Потребность по городу, мест": count(city),
+                 "Спрос с округлением по кварталам, мест": count(demand.sum()),
+                 f"Распределено в пределах {minutes} мин": count(supplied.sum()),
+                 f"Покрытие спроса за {minutes} мин пешком": share + " %",
+                 "Кварталов со спросом": f"{n} из {len(t)}", "Спрос покрыт полностью": full,
+                 "Спрос покрыт частично": partial, f"Покрытие 0 % за {minutes} мин": zero,
+                 "Без спроса": len(t) - n}
         if state == "existing":
-            text = (f"В {full} из {n} кварталов со спросом модель полностью покрывает потребность в местах "
-                    f"в пределах {minutes} минут ходьбы. На 1 000 жителей принято {norm}. "
-                    "Спрос округляется вверх по каждому кварталу. Белым показаны кварталы без спроса.")
+            norm = "61 место" if prefix else "120 мест"
+            text = (f"На 1 000 жителей в расчёте принято {norm}. Для города в целом нужно {count(city)} мест. "
+                    f"Если округлять спрос вверх в каждом квартале, получается {count(demand.sum())}. "
+                    f"В пределах {minutes} минут ходьбы модель покрывает {share} % этого спроса. "
+                    "Путь рассчитан между условными точками кварталов.")
         else:
             before = scenarios["existing"][0]
             prev = number(100 * before[prefix+"demand_within"].sum() / before[prefix+"demand"].sum())
-            text = (f"В пределах {minutes} минут ходьбы обеспечено {share} % спроса против {prev} % сейчас. "
-                    f"Полностью обеспечены {full} из {n} кварталов со спросом. ")
-            if not prefix and 33 in t.index and 33 in before.index and capacity[33] != before.capacity[33]:
-                text += (f"Вместимость школы в квартале с кодом 33 по проекту составляет "
-                         f"{int(capacity[33])} мест вместо {int(before.capacity[33])}. ")
-            # Поясняем нулевые значения по штатной матрице, не меняя результат BlocksNet.
-            if zero:
-                path = scenario_output_dirs("after")[1] / "accessibility_matrix_walk_min.csv"
-                walk = pd.read_csv(path, index_col=0)
-                walk.columns = walk.columns.astype(int)
-                reachable = walk.loc[v.index[v == 0], capacity.index[capacity > 0]].le(minutes)
-                outside = int((~reachable.any(axis=1)).sum())
-                remaining = t.loc[reachable.columns, prefix + "capacity_left"]
-                full_nearby = int((reachable.any(axis=1) & ~reachable.loc[:, remaining > 0].any(axis=1)).sum())
-                if outside == zero:
-                    text += (f"Во всех {zero} кварталах без выделенных мест путь до ближайшего "
-                             f"учреждения превышает {minutes} минут. ")
-                else:
-                    text += f"Кварталов без выделенных мест — {zero}. "
-                    if outside:
-                        text += f"В {outside} из них до ближайшего учреждения больше {minutes} минут по модели. "
-                if full_nearby:
-                    text += f"Ещё в {full_nearby} кварталах путь укладывается в норматив, но все доступные места уже распределены. "
-            text += "Время в пути рассчитано между условными точками кварталов. Маршрут от дома может отличаться."
+            facility, subject = ("детских садах", "детские сады") if prefix else ("школах", "школы")
+            text = (f"В пределах {minutes} минут ходьбы {subject} покрывают {share} % спроса вместо {prev} %. "
+                    f"В {facility} предусмотрено {places(capacity_total)}. ")
+            if capacity_total >= city:
+                text += f"Этого достаточно для расчётной потребности города по норме BlocksNet ({places(city)}). "
+            else:
+                text += f"Потребность города по норме BlocksNet составляет {places(city)}. "
+            text += ("Время пути зависит от расположения домов и детских садов, а также от уличной сети."
+                     if prefix else "Пешая доступность зависит от расположения школ, уличной сети и распределения мест между кварталами.")
         return rows, dict(metrics=stats, text=text)
 
     def other(t, key, labels):
@@ -1689,10 +1687,19 @@ def export_dashboard() -> None:
             rows = [{"mxi": None if pd.isna(x) else round(x, 4),
                      "class": labels[4 if pd.isna(x) else 0 if x == 0 else 1 if x < .3 else 2 if x < .6 else 3]}
                     for x in v]
-            stats = {"Медиана MXI": number(v.median(), 3), "Жильё занимает ≥ 60 %": int((v >= .6).sum()),
+            stats = {"Медиана MXI": number(v.median(), 3), "Доля жилья от 30 до 60 % (без 60 %)": int(((v >= .3) & (v < .6)).sum()),
+                     "Доля жилья 60 % и более": int((v >= .6).sum()),
                      "Без жилой площади": int((v == 0).sum()), "Нет данных": int(v.isna().sum())}
-            text = (f"Медианная доля жилой площади в застройке квартала составляет {number(v.median()*100)} %. "
-                    "Чем выше индекс, тем больше доля жилья. Разнообразие услуг здесь не учитывается.")
+            if t is scenarios["existing"][0]:
+                text = ("MXI (Mixed-Use Index) — индекс смешанности использования территории. "
+                        "В BlocksNet он равен доле жилой площади в общей площади этажей квартала. "
+                        f"Медиана по городу составляет {number(v.median() * 100)} %. При MXI 0,5 жильё занимает половину площади этажей.")
+            else:
+                prev = scenarios["existing"][0].mxi
+                text = (f"Число кварталов, где жильё занимает от 30 до 60 % площади этажей, растёт "
+                        f"с {int(((prev >= .3) & (prev < .6)).sum())} до {int(((v >= .3) & (v < .6)).sum())}. "
+                        f"Медианная доля жилья растёт с {number(prev.median() * 100)} до {number(v.median() * 100)} %. "
+                        "Чем ближе MXI к 1, тем сильнее в застройке преобладает жильё.")
         else:
             median = key == "median_accessibility"
             column = key if median else "service_access_" + key.removeprefix("access_") + "_min"
@@ -1734,15 +1741,18 @@ def export_dashboard() -> None:
         config = json.loads(folder.read_bytes())
         layer = config["layers"][0]
         if key.endswith("_provision"):
-            layer["fields"] = {"block_id": "Квартал", "class": "Статус", "demand": "Спрос, мест",
-                               "within": "Получено мест в пределах норматива", "capacity": "Мест в самом квартале",
-                               "provision_strong": "Доля обеспеченного спроса"}
-            layer["colors"] = {"Нет спроса": "#FFFFFF", "1 (обеспечен)": "#54857D",
-                               "0 (не обеспечен)": "#B75B43", "0–1 (частично)": "#DFB45C"}
+            minutes = 7 if key.startswith("kindergarten") else 15
+            layer["title"] = f"Покрытие спроса в пределах {minutes} минут пешком"
+            layer["fields"] = {"block_id": "Квартал", "class": f"Покрытие за {minutes} мин", "demand": "Спрос, мест",
+                               "within": f"Распределено мест в пределах {minutes} мин", "capacity": "Мест в самом квартале",
+                               "provision_strong": f"Покрытие спроса за {minutes} мин (0–1)"}
+            layer["colors"] = {"Нет спроса": "#FFFFFF", "Полное покрытие": "#54857D",
+                               "Покрытие 0 %": "#B75B43", "Частичное покрытие": "#DFB45C"}
             write(folder, config)
         elif key == "mxi":
-            config["title"] = "Доля жилой площади · MXI"
-            layer["title"] = "Доля жилья в площади этажей"
+            config["title"] = "Смешанность использования территории · MXI"
+            layer["title"] = "Доля жилой площади в общей площади этажей"
+            layer["fields"]["mxi"] = "Индекс смешанности MXI (0–1)"
             layer["colors"] = dict(zip(["Нет жилой площади", "Более 0 и менее 30 %", "От 30 до 60 % (не включая 60)",
                                         "60 % и более", "Нет данных"], layer["colors"].values(), strict=True))
             write(folder, config)
@@ -1760,7 +1770,7 @@ def export_dashboard() -> None:
             else:
                 rows, indicators[state] = other(t, key, labels)
                 prior = previous.get(state, {})
-                if prior.get("metrics") == indicators[state]["metrics"] and prior.get("text"):
+                if key != "mxi" and prior.get("metrics") == indicators[state]["metrics"] and prior.get("text"):
                     indicators[state]["text"] = prior["text"]
             assert all(p["class"] in labels for p in rows)
             features = [dict(type="Feature", properties=dict(block_id=i, **p), geometry=g)

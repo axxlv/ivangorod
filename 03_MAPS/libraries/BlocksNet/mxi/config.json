@@ -1,10 +1,10 @@
 {
   "id": "blocksnet_mxi",
-  "title": "Доля жилой площади · MXI",
+  "title": "Смешанность использования территории · MXI",
   "layers": [
     {
       "id": "blocksnet_mxi_layer",
-      "title": "Доля жилья в площади этажей",
+      "title": "Доля жилой площади в общей площади этажей",
       "files": {
         "existing": "existing/result.geojson",
         "masterplan": "masterplan/result.geojson"
@@ -19,7 +19,7 @@
       },
       "fields": {
         "block_id": "Квартал",
-        "mxi": "MXI (0–1)"
+        "mxi": "Индекс смешанности MXI (0–1)"
       }
     }
   ]

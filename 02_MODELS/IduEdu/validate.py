@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from shapely.geometry import shape
 
-from prepare_scenarios import ROOT, OUT, STATES, GROUPS, KEY_TYPES, load_layer
+from prepare_scenarios import ROOT, OUT, STATES, GROUPS, KEY_TYPES, MAP_TYPES, load_layer
 from maps import MAPS, COLORS, klass, wgs84_geometries
 
 
@@ -24,7 +24,7 @@ def strict(path):
 
 def validate():
     catalog = strict(MAPS/"catalog.json")["maps"]
-    expected = [f"walk_{key}" for key in KEY_TYPES]
+    expected = [f"walk_{key}" for key in MAP_TYPES]
     assert len(catalog) == len(set(catalog)) and all(key in catalog for key in expected)
     # ID самих схем уникальны в проекте (общие исходные слои Proposal могут повторяться).
     all_ids = [strict(p)["id"] for p in (ROOT/"03_MAPS").rglob("config.json")]
@@ -61,7 +61,7 @@ def validate():
                     assert rows[f"population_{t}min"].sum() == city.loc[key, f"population_{t}min"]
                     assert np.isclose(city.loc[key,f"share_{t}min_pct"], 100*rows[f"population_{t}min"].sum()/total_pop)
                 assert np.all(np.diff(city.loc[key,[f"share_{t}min_pct" for t in (5,10,15,20,30)]].to_numpy(dtype=float)) >= -1e-8)
-        for key in KEY_TYPES:
+        for key in MAP_TYPES:
             folder = MAPS/f"walk_{key}"
             config = strict(folder/"config.json")
             layer = config["layers"][0]
@@ -117,9 +117,17 @@ def validate():
         assert mats["block_time_min"].shape == (n_blocks, total_services)
         assert not np.isnan(mats["building_time_min"]).any()
         assert (mats["building_time_min"] >= 0).all()
+        services = pd.read_csv(OUT/state/"service_snap.csv")
+        homes = pd.read_csv(OUT/state/"building_snap.csv")
+        assert np.array_equal(mats["service_ids"], services.service_id)
+        assert np.array_equal(mats["building_ids"], homes.building_id)
+        times = mats["building_time_min"]
+        reach = [(times[:, services.service_type == kind] <= 15).any(axis=1)
+                 for kind in ("hospital", "polyclinic")]
+        assert homes.population[reach[0] | reach[1]].sum() == city.at["medical", "population_15min"]
         assert len(set(mats["service_ids"])) == total_services
         assert len(set(mats["building_ids"])) == len(mats["building_ids"])
-    print("Проверено: 9 схем, 18 слоёв, 128/192 полных квартала на каждой карте; классы, OD и сводки согласованы.")
+    print("Проверено: 8 схем, 16 слоёв кварталов, 128/192 полных квартала на каждой карте; классы, OD и сводки согласованы.")
 
 
 def validate_snapshot():

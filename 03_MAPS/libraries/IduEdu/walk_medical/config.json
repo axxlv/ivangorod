@@ -1,9 +1,9 @@
 {
-  "id": "iduedu_walk_polyclinic",
-  "title": "Поликлиники · 15 минут пешком",
+  "id": "iduedu_walk_medical",
+  "title": "Поликлиники и больницы · 15 минут пешком",
   "layers": [
     {
-      "id": "iduedu_walk_polyclinic_layer",
+      "id": "iduedu_walk_medical_layer",
       "title": "Доля жителей в 15 мин пешком",
       "files": {
         "existing": "existing/result.geojson",
@@ -32,12 +32,22 @@
       }
     },
     {
-      "id": "iduedu_walk_polyclinic_points_1",
+      "id": "iduedu_walk_medical_polyclinic",
       "title": "Поликлиники",
       "group": "Городские сервисы",
       "files": {
-        "existing": "existing/services_01.geojson",
-        "masterplan": "masterplan/services_01.geojson"
+        "existing": "existing/polyclinic.geojson",
+        "masterplan": "masterplan/polyclinic.geojson"
+      },
+      "serviceSymbols": true
+    },
+    {
+      "id": "iduedu_walk_medical_hospital",
+      "title": "Больницы",
+      "group": "Городские сервисы",
+      "files": {
+        "existing": "existing/hospital.geojson",
+        "masterplan": "masterplan/hospital.geojson"
       },
       "serviceSymbols": true
     }

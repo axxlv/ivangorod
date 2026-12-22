@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from prepare_scenarios import ROOT, OUT, STATES, KEY_TYPES, read_json, save_json
+from prepare_scenarios import ROOT, OUT, STATES, MAP_TYPES, read_json, save_json
 
 MAPS = ROOT / "03_MAPS/libraries/IduEdu"
 COLORS = {
@@ -90,12 +90,12 @@ def export(prepared, quarters, cities):
     from shapely.geometry import mapping
     catalog_path = MAPS/"catalog.json"
     catalog = read_json(catalog_path)
-    order = list(catalog["maps"])
+    order = [f"walk_{key}" for key in MAP_TYPES]
     geoms, repairs = {}, {}
     for state in STATES:
         geoms[state], repairs[state] = wgs84_geometries(prepared[state][0])
     save_json(OUT/"map_geometry_audit.json", repairs)
-    for key, label in KEY_TYPES.items():
+    for key, label in MAP_TYPES.items():
         name = f"walk_{key}"
         folder = MAPS/name
         config = {
@@ -151,7 +151,5 @@ def export(prepared, quarters, cities):
             if state in summary and note.get("metrics") == summary[state]["metrics"] and note.get("text"):
                 summary[state]["text"] = note["text"]
         save_json(target, summary)
-        if name not in order:
-            order.append(name)
     catalog["maps"] = order
     save_json(catalog_path, catalog)

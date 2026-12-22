@@ -42,6 +42,7 @@ TYPE_GROUP = {t: group for group, (_, types) in GROUPS.items() for t in types.sp
 KEY_TYPES = {
     "school": "Школы",
     "kindergarten": "Детские сады",
+    "medical": "Поликлиники и больницы",
     "polyclinic": "Поликлиники",
     "hospital": "Больницы",
     "pharmacy": "Аптеки",
@@ -50,6 +51,11 @@ KEY_TYPES = {
     "bus_stop": "Остановки",
     "any_service": "Любой городской сервис",
 }
+
+
+# Раздельные строки сохраняются для проверки расчёта, на карте показан общий охват.
+MEDICAL_TYPES = ("polyclinic", "hospital")
+MAP_TYPES = {key: title for key, title in KEY_TYPES.items() if key not in MEDICAL_TYPES}
 
 
 def save_json(path, obj):
