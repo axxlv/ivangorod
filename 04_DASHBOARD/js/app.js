@@ -664,7 +664,7 @@ function renderMaps(keep=false,variantChanged=false){
     }
    }
    if(l.id==='parking'&&!l.symbolOnly){
-    l.fill=scheme.id==='road_network'?'#686563':'#3978B9';l.stroke=null;l.opacity=1
+    l.fill='#3978B9';l.stroke=null;l.opacity=1
     l.order=6
    }
    l.pin=l.id==='bus_stop'&&!!l.icon
@@ -779,7 +779,7 @@ function mapTitle(scheme){
  // При переносе строки точка остаётся с темой, число с единицей измерения.
  return scheme.title.replace(' · ','\u00a0· ').replace(/(\d) (?=[а-яё])/gi,'$1\u00a0')
 }
-function menu(branch,key){
+function menu(branch,key,schemeId){
  if(mode!==branch&&!manualColor){
   colored=branch===0
   $('#colorBase').setAttribute('aria-pressed',String(colored))
@@ -787,16 +787,12 @@ function menu(branch,key){
  mode=branch
  const groups=$('#groups')
  groups.replaceChildren()
- document.querySelectorAll('nav button').forEach((btn,i)=>{
-  btn.classList.toggle('active',i===branch)
-  btn.setAttribute('aria-pressed',String(i===branch))
-  btn.onclick=()=>menu(i)
- })
+ showIndicators(location.hash==='#tep')
  const options=[summaryModes,catalog.categories,Object.fromEntries(['BlocksNet','IduEdu','ObjectNat','Urbanomy'].map(id=>[id,id]))][branch]
  const ids=Object.keys(options)
  make('span',['Содержание','Тематика','Библиотека'][branch],groups).className='navLabel'
  category=key||ids[0]
- groups.hidden=!ids.length
+ groups.hidden=location.hash==='#tep'||!ids.length
  for(const id of ids){
   const btn=make('button',options[id],groups)
   btn.classList.toggle('active',id===category)
@@ -830,7 +826,7 @@ function menu(branch,key){
    }
   }
  }
- return selectScheme(list[0])
+ return selectScheme(list.find(s=>s.id===schemeId)||list[0])
 }
 document.addEventListener('pointerdown',e=>{
  for(const box of document.querySelectorAll('.picker[open]'))if(!box.contains(e.target))box.open=false
@@ -839,8 +835,24 @@ function pick(p){
  for(const {view} of sides){view.selection=p;view.draw()}
 
 }
+const mapTabs=[...document.querySelectorAll('#maps nav button')]
+const mapsTitle=$('#maps header h1').textContent
+function showIndicators(on){
+ for(const el of document.querySelectorAll('#groups,#maps .tools,#compare'))el.hidden=on
+ $('#tep').hidden=!on
+ $('#maps').classList.toggle('show-tep',on)
+ $('#maps header h1').textContent=on?'Мастер-план Ивангорода':mapsTitle
+ mapTabs.forEach((btn,i)=>{
+  const selected=i===(on?3:mode)
+  btn.classList.toggle('active',selected)
+  btn.setAttribute('aria-pressed',String(selected))
+ })
+}
 function page(){
- const key=['#plan','#maps'].includes(location.hash)?location.hash:'#home'
+ const [target,library,id]=location.hash.split('/')
+ const key=target==='#tep'?'#maps':['#plan','#maps'].includes(target)?target:'#home'
+ showIndicators(target==='#tep')
+ if(target==='#maps'&&sides&&Object.hasOwn(catalog.libraries,library))menu(2,library,id)
  for(const el of document.querySelectorAll('section'))el.hidden=el!==$(key)
  window.scrollTo(0,0)
  overview?.resize()
@@ -909,6 +921,7 @@ async function start(){
  page()
  window.onhashchange=page
  settings=await json('04_DASHBOARD/config/dashboard.json')
+ json('03_MAPS/indicators.json').then(data=>renderIndicators($('#tep'),data,settings.icons)).catch(failure)
  document.documentElement.style.setProperty('--new-building',settings.newBuilding)
  catalog=await loadCatalog()
  for(const s of catalog.schemes.filter(s=>s.category==='urban_services'))
@@ -972,8 +985,19 @@ async function start(){
  }
  window.addEventListener('online',()=>{tiles.clear();[overview,...sides.map(s=>s.view)].forEach(v=>v.draw())})
  changes=(await load(settings.districts.path)).items
+ mapTabs.forEach((btn,i)=>{
+  btn.onclick=()=>{
+   if(i===3){location.hash='tep';return}
+   if(location.hash!=='#maps')history.pushState(null,'','#maps')
+   menu(i)
+   window.scrollTo(0,0)
+   sides.forEach(s=>s.view.resize())
+  }
+ })
  await menu(0)
+ if(location.hash.startsWith('#maps/'))page()
 }
+
 function failure(e){
  $('#error').hidden=false
  $('#error').textContent='Не удалось открыть данные. '+e.message

@@ -1,0 +1,63 @@
+/* Обложка. Фотография крепости и надпись на титуле сохранены в исходной вёрстке. */
+#home main{
+ --heading-gap:clamp(22px,3.55dvh,48px);
+ width:clamp(620px,49vw,1040px);max-width:100%;height:auto;min-height:100dvh;
+ background:linear-gradient(180deg,#121618a8,#121618bf 58%,#121618cd);
+ padding:clamp(34px,6dvh,88px) clamp(18px,2.1vw,48px) clamp(24px,4.6dvh,78px);
+ justify-content:space-between;gap:clamp(22px,3.8dvh,56px);text-transform:none;
+ font-weight:400;line-height:1.28;text-shadow:0 1px 5px #1114;
+}
+#home .coverHeading,#home .coverTeam,#home .coverLibs{width:100%}
+#home main h1{width:min(90%,93vh);max-width:100%;margin:clamp(21px,4.5dvh,74px) auto 0}
+#home h1 svg{display:block;width:100%}
+.coverSchool{font-size:clamp(13px,1vw,20px);font-weight:500;letter-spacing:.015em}
+.coverSchool span{margin:0 .28em}
+#home h2{
+ display:flex;gap:16px;justify-content:center;align-items:center;margin:0 auto var(--heading-gap);
+ font:600 clamp(11px,.78vw,16px)/1.2 "Segoe UI",sans-serif;
+ text-transform:uppercase;letter-spacing:.16em;color:#ffffffda;min-height:0;
+}
+#home h2:before,#home h2:after{content:"";flex:1;height:1px;background:#ffffff42}
+.coverTeam ul{padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;list-style:none}
+.coverTeam li{display:flex;flex-direction:column;align-items:center}
+.coverTeam img{
+ display:block;border-radius:50%;border:2px solid #fff9;width:min(78%,11.6dvh);height:auto;
+ background:#eee;aspect-ratio:1;margin-bottom:clamp(7px,1.3dvh,16px);
+}
+.coverTeam b{font-size:clamp(13px,1.04vw,21px);line-height:1.15;font-weight:650}
+.coverLibs>div{display:flex;justify-content:center;align-items:center;gap:10px 0;flex-wrap:wrap}
+.coverLibs a{color:white;display:flex;align-items:center;font-size:clamp(14px,1.12vw,22px);font-weight:600;line-height:.8}
+.coverLibs a+a:before{content:"";width:4px;height:4px;background:#fff;border-radius:50%;margin:0 clamp(10px,1.1vw,25px)}
+.coverLibs a:hover,.coverLibs a:focus-visible,#home .coverFigures:hover{color:#ffd4c5}
+.coverActions{display:grid;justify-items:center;gap:clamp(10px,1.8dvh,26px);width:100%}
+#home .cta{position:relative;inset:auto;transform:none;width:min(94%,24em);height:clamp(48px,6.6dvh,78px);font-size:clamp(15px,1.07vw,22px);text-shadow:none;text-transform:none;letter-spacing:0;border-radius:9px}
+#home .cta:hover{color:#472d27;background:#f1d6cd}
+#home .cta span{right:1em;font-size:1.55em}
+#home .coverFigures{font-size:clamp(14px,1vw,20px);font-weight:550;display:flex;align-items:center;gap:.45em;padding:4px}
+#home .coverFigures svg{width:1.2em;height:1.2em}
+#home a:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-height:730px) and (min-width:701px){
+ #home main{padding-block:26px 19px;gap:16px}
+ #home main h1{width:min(75%,78vh);margin-top:15px}
+ #home main{--heading-gap:clamp(16px,3dvh,23px)}
+ #home .coverActions{gap:7px}
+}
+@media(max-width:850px){
+ #home main{padding-top:64px;width:100%}
+ #home main>*{max-width:620px}
+ #home h2{gap:10px}
+}
+@media(max-width:580px){
+ #home main{padding:58px 15px 20px;gap:22px}
+ #home main h1{margin-top:21px;width:min(94%,66vh)}
+ .coverTeam ul{display:flex;flex-wrap:wrap;justify-content:center;gap:15px 0}
+ .coverTeam li{width:33.3%}
+ .coverTeam img{width:clamp(56px,8.5dvh,76px)}
+ .coverTeam b{font-size:13px}
+ .coverLibs a{font-size:clamp(10px,3.16vw,14px)}
+ .coverLibs a+a:before{width:3px;height:3px;margin:0 1.35vw}
+ .coverSchool{font-size:12px}
+ #home .cta{font-size:14px}
+ #home .cta span{right:.55em}
+ #home main{--heading-gap:clamp(15px,2.4dvh,22px)}
+}

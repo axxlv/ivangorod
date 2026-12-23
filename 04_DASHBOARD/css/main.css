@@ -172,14 +172,13 @@ aside>label,aside>.key,.info{flex:none}
 .ideas>div{border:0;padding:0;display:grid;grid-template-columns:30px 1fr;gap:0 12px;font-size:clamp(13px,1vw,18px)}
 .ideas b{font-size:1.08em}
 .ideas p{grid-column:2;color:#555}
-.ideas em,.areaNumber{display:grid;place-items:center;align-self:start;grid-row:span 2;width:28px;height:28px;border:1.5px solid #3d3d3d;border-radius:50%;font:600 13px "Segoe UI",sans-serif;background:white;color:#3d3d3d}
 .areaNumber{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
 #planKey{gap:5px 16px;font-size:13px}
 #planKey strong{display:none}
 #plan .cta{padding:13px 22px}
 @media(max-width:1100px){#compare{grid-template-columns:21% 1fr 1fr 21%}.info,.analysis,.key{font-size:13px}.key{padding:0 7px}.info div{flex-wrap:wrap}}
 @media(max-width:950px){#compare{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(510px,70dvh) 52dvh}.analysis{min-height:7em}.tools small{text-align:left}.brand{right:2vw}}
-@media(max-width:700px){#maps{gap:10px}#groups{grid-template-columns:1fr 1fr;gap:6px}#groups button{font-size:12px;padding:8px 3px}.analysis{font-size:12px;min-height:11em;max-height:12em}.key,.info{font-size:12px}.row{font-size:11px}.row svg{width:15px}.areaNumber{width:21px;height:21px;font-size:10px}.credit{font-size:10px}}
+@media(max-width:700px){#maps{gap:10px}#groups{grid-template-columns:1fr 1fr;gap:6px}#groups button{font-size:12px;padding:8px 3px}.analysis{font-size:12px;min-height:11em;max-height:12em}.key,.info{font-size:12px}.row{font-size:11px}.row svg{width:15px}.credit{font-size:10px}}
 
 :root{--chosen:#ccc;--radius:8px;--gutter:2vw;--top:18px}
 button,.cta,main .cta,#plan .cta,.frame,.key,.picker,.picker>summary,.zoom,.zoom button,nav button,#groups button{border-radius:var(--radius)}
@@ -195,7 +194,6 @@ body:has(#plan:not([hidden])) .brand,body:has(#maps:not([hidden])) .brand{top:22
 #plan article{padding:clamp(76px,10vh,124px) 5vw 5vh;gap:23px}
 #plan article h1{font-size:clamp(29px,2.7vw,54px);line-height:1.05;letter-spacing:-.03em}
 .ideas{gap:clamp(13px,2.15vh,30px)}
-.ideas em,.areaNumber{color:#393939;border-color:#393939}
 #plan .cta,main .cta{font-size:clamp(14px,1.05vw,19px);padding:15px 24px;min-height:54px}
 nav button{text-transform:uppercase;letter-spacing:.035em;font-weight:700;font-size:clamp(13px,1vw,17px)}
 #groups{display:flex;padding:5px 0;gap:10px;justify-content:stretch}
@@ -247,7 +245,7 @@ summary::-webkit-details-marker{display:none}
 .zoom button{box-shadow:0 1px 5px #0001}
 @media(max-width:1100px){.key>summary,.picker>summary,.options button{padding:10px 11px;font-size:13px}.legend{padding:8px}.legend .row{gap:4px}.marks svg{width:17px;height:17px}}
 @media(max-width:950px){#maps{height:auto}#compare{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:58dvh minmax(360px,55dvh)}.overview{margin-top:0}#plan article{padding-top:74px}.brand{top:25px}nav button{font-size:12px}}
-@media(max-width:680px){#maps{gap:9px}#maps header{display:block;padding:40px 0 0}#maps header h1{font-size:17px}nav button,#groups button{padding:8px 4px;letter-spacing:0;font-size:10px;overflow-wrap:anywhere}#groups{gap:4px;padding:0}.tools button{font-size:11px}.info{font-size:12px}.key>summary,.picker>summary,.options button{padding:9px;font-size:12px}.choose h3{font-size:11px}.legend .row{flex-wrap:wrap}.legend .row span{max-width:100%}.legend .row small{margin-left:auto}.view h2{line-height:1.15}.areaNumber{font-size:10px}.credit{font-size:9px}}
+@media(max-width:680px){#maps{gap:9px}#maps header{display:block;padding:40px 0 0}#maps header h1{font-size:17px}nav button,#groups button{padding:8px 4px;letter-spacing:0;font-size:10px;overflow-wrap:anywhere}#groups{gap:4px;padding:0}.tools button{font-size:11px}.info{font-size:12px}.key>summary,.picker>summary,.options button{padding:9px;font-size:12px}.choose h3{font-size:11px}.legend .row{flex-wrap:wrap}.legend .row span{max-width:100%}.legend .row small{margin-left:auto}.view h2{line-height:1.15}.credit{font-size:9px}}
 
 #maps aside,#maps .options{scrollbar-width:thin;scrollbar-color:#ccc transparent}
 #maps aside{scrollbar-gutter:stable}
@@ -312,7 +310,6 @@ summary::-webkit-details-marker{display:none}
 #plan .overview{justify-self:end}
 #plan .ideas{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vh,29px) 2vw}
 #plan .ideas>div{grid-template-columns:27px 1fr;gap:3px 10px;font-size:clamp(12px,.94vw,17px);line-height:1.35}
-#plan .ideas em{width:26px;height:26px;font-size:12px}
 #plan .ideas b{font-size:1.08em}
 #plan .areaKey{display:flex;flex-wrap:wrap;gap:10px 24px;color:#5a524c;font-size:13px}
 .areaKey span{display:inline-flex;align-items:center;gap:5px}
@@ -468,8 +465,17 @@ summary::-webkit-details-marker{display:none}
 .statusKey .peach:before{border-radius:2px;background:var(--new-building)}
 .statusKey .plain:before{background:#b4b4b4}
 .statusKey .saturated:before{border:1.5px solid #70422d}
-#plan .ideas>div{grid-template-columns:34px 1fr;grid-template-rows:auto auto auto;align-content:start;align-self:start}
-#plan .ideas em,.areaNumber.subarea{width:33px;height:29px;font-size:11px;border-radius:20px}
+/* Все номера проектов в перечне и на схеме используют один размер и начертание. */
+#plan{--number-size:28px;--number-font:13px}
+@media(max-width:700px){#plan{--number-size:21px;--number-font:10px}}
+#plan .ideas>div{grid-template-columns:var(--number-size) 1fr;grid-template-rows:auto auto auto;align-content:start;align-self:start}
+#plan .ideas em,#plan .areaNumber{
+ display:grid;place-items:center;align-self:start;box-sizing:border-box;
+ width:var(--number-size);height:var(--number-size);border-radius:50%;padding:0;
+ background:white;color:#393939;border:1.5px solid currentColor;
+ font:600 var(--number-font)/1 "Segoe UI",sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+#plan .overview.existing .areaNumber{display:none}
 #plan .ideas small{margin:0;align-self:start}
 @media(min-width:601px){
  #plan .ideas{grid-template-rows:repeat(var(--rows),max-content);gap:clamp(8px,1.55vh,20px) 1.65vw;align-content:start}
@@ -481,7 +487,6 @@ summary::-webkit-details-marker{display:none}
 .planSwitch button{font:600 clamp(13px,1vw,16px)/1.35 "Segoe UI",sans-serif;min-height:36px;padding:7px 17px;color:#553b35;background:white}
 .planSwitch button[aria-pressed=true]{background:#e8c9bf;box-shadow:inset 0 0 0 1px #c99f91}
 .planSwitch button:hover:not(:disabled,:active,[aria-pressed=true]){background:#f6eeeb;color:#553b35}
-.overview.existing .areaNumber{display:none}
 @media(max-width:600px){.planSwitch button{padding:5px 12px;min-height:32px}}
 .legend .mapVariants{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
 .legend .mapVariants button{font:inherit;font-weight:500;line-height:1.35;color:#3e3b39;background:#fff;border:1px solid #d6cfca;border-radius:6px;padding:5px 9px;cursor:pointer}
