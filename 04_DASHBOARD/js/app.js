@@ -383,16 +383,18 @@ function legend(side,keep=false){
    }
   }
  }
- const head=make('h3','',host)
+ const intro=make('div','',host)
+ intro.className='legendIntro'
+ const head=make('h3','',intro)
  const hasNew=l=>l.items.some(i=>i.status==='added')
  const signs=side.view.layers.filter(l=>l.icon&&l.id!=='parking'&&!l.roadStop)
  if(signs.length && (!side.view.serviceMap||signs.some(hasNew))){
-  const key=make('div','',host);key.className='statusKey'
+  const key=make('div','',intro);key.className='statusKey'
   make('span','Существующие сервисы',key)
   if(signs.some(hasNew))make('span','Новые сервисы',key).className='new'
  }
  if(active.id!=='objectnat_provision'&&side.view.layers.some(l=>l.newOutline||l.peach)){
-  const row=make('div','',host);row.className='statusKey'
+  const row=make('div','',intro);row.className='statusKey'
   make('span','Существующие здания',row).className='plain'
   if(side.view.layers.some(l=>(l.newOutline||l.peach)&&hasNew(l))){
    make('span','Новые здания',row).className=side.view.layers.some(l=>l.peach)?'peach':'saturated'
@@ -715,7 +717,7 @@ async function selectScheme(scheme){
 
   side.panel.querySelector('.choose').hidden=mode===0
   side.panel.querySelector('.key').hidden=false
-  side.panel.querySelector('.key').open=!phoneLayout.matches&&(scheme?.category==='urban_services'||!!scheme?.library)
+  side.panel.querySelector('.key').open=phoneLayout.matches||scheme?.category==='urban_services'||!!scheme?.library
   side.panel.querySelector('.info').replaceChildren()
   side.panel.querySelector('.legend').replaceChildren()
   side.view.dismiss()
@@ -833,12 +835,19 @@ function mobileMaps(){
   for(const b of scenes)b.setAttribute('aria-pressed',String(b.dataset.scene===name))
   for(const side of sides)side.view.dismiss()
   if(name==='both')split(50)
+  alignPanels()
  }
  function layout(){
   enlarge(false)
+  sides.forEach((side,i)=>{
+   const label=i?'По проекту':'Сейчас'
+   side.heading.textContent=phoneLayout.matches?label:titles[i]
+   side.panel.setAttribute('aria-label',titles[i])
+   side.panel.querySelector('.key>summary').setAttribute('aria-label','Экспликация · '+label)
+  })
   if(phoneLayout.matches){
    controls.append(tools)
-   scenario(container.dataset.scene||'masterplan')
+   scenario('pair')
   }else{
    container.before(tools)
    container.removeAttribute('data-scene')
@@ -981,16 +990,18 @@ function pairScrolling(nodes){
 function alignPanels(){
  const panels=sides.map(s=>s.panel)
  const pairs=['.choose>h3','.picker>summary','.key>summary','.info>h3',...Array.from(panels[0].querySelectorAll('.info>div'),(_,i)=>'.info>div:nth-of-type('+(i+1)+')')]
+ if(phoneLayout.matches)pairs.push('.legend>.legendIntro')
  const rows=pairs.map(selector=>panels.map(p=>p.querySelector(selector))).filter(pair=>pair.every(Boolean))
  const titles=sides.map(side=>side.heading)
  if(titles.every(Boolean))rows.push(titles)
  for(const row of rows)for(const e of row)e.style.removeProperty('--pair-height')
+ // На телефоне экспликации и показатели стоят на общих строках сетки.
+ const heights=rows.map(row=>Math.max(...row.map(e=>e.offsetHeight)))
+ rows.forEach((row,i)=>row.forEach(e=>e.style.setProperty('--pair-height',heights[i]+'px')))
  if(phoneLayout.matches){
   for(const panel of panels)panel.querySelector('.info').style.removeProperty('margin-top')
   return
  }
- const heights=rows.map(row=>Math.max(...row.map(e=>e.offsetHeight)))
- rows.forEach((row,i)=>row.forEach(e=>e.style.setProperty('--pair-height',heights[i]+'px')))
  // Высоты легенд различаются, если в проекте добавляются классы или обозначения.
  const legends=panels.map(p=>p.querySelector('.key').getBoundingClientRect().height)
  const maxHeight=Math.max(...legends)

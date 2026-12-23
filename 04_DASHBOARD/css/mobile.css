@@ -1,3 +1,4 @@
+.coverTeam .portrait,.legendIntro{display:contents}
 /* Телефон. На больших экранах остаются две независимые колонки. */
 .phoneOnly, .shortLabel {display:none}
 @media screen and (max-width:680px), screen and (max-width:950px) and (max-height:500px) and (pointer:coarse){
@@ -10,23 +11,33 @@
  body:has(#plan:not([hidden])) .brand,body:has(#maps:not([hidden])) .brand{top:21px;width:62px}
  .back,header .back{height:42px;font-size:14px;gap:8px}
 
- /* Отступы не зависят от того, раскрыта ли адресная строка. */
+ /* Обложка. Поля портретов выровнены по лицам только для узких экранов. */
  #home{min-height:100svh;background-position:55% center}
  #home main{
-  --edge:clamp(16px,4svh,40px);--heading-gap:clamp(13px,2.1svh,21px);
+  --edge:clamp(16px,calc(10svh - 58px),40px);--heading-gap:clamp(12px,2svh,21px);
   width:100%;min-height:100svh;height:auto;justify-content:space-evenly;
-  gap:clamp(19px,4.1svh,43px);padding:max(var(--edge),env(safe-area-inset-top)) var(--gutter) max(var(--edge),env(safe-area-inset-bottom));
+  gap:clamp(17px,3.6svh,42px);padding:max(var(--edge),env(safe-area-inset-top)) var(--gutter) max(var(--edge),env(safe-area-inset-bottom));
  }
  #home main>*{max-width:500px}
  #home .coverSchool{font:500 clamp(12px,3.25vw,15px)/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:0}
  #home .coverSchool span{display:block;font-size:0}
  #home .coverSchool::first-line{font-size:1.12em;font-weight:650;letter-spacing:.015em}
- #home main h1{width:min(97%,57svh);max-width:100%;margin:clamp(15px,2.75svh,26px) auto 0}
+ #home main h1{width:min(97%,57svh);max-width:100%;margin:clamp(15px,2.4svh,26px) auto 0}
  #home h2{gap:12px;font-size:11px;letter-spacing:.16em}
- #home .coverTeam ul{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,2.2svh,22px) 0}
+ #home .coverTeam ul{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,2.1svh,22px) 0}
  #home .coverTeam li{width:33.333%}
- #home .coverTeam img{width:clamp(52px,9.4svh,82px);margin-bottom:7px}
- #home .coverTeam b{font:650 clamp(12px,3.42vw,15px)/1.18 "Segoe UI",Arial,sans-serif}
+ #home .portrait{
+  display:block;position:relative;overflow:hidden;border-radius:12px;
+  width:min(87%,12.7svh,120px);aspect-ratio:1/1.03;margin-bottom:7px;
+  background:#e9e9e9;box-shadow:0 2px 6px #0002
+ }
+ #home .coverTeam img{display:block;width:100%;height:100%;margin:0;border:0;border-radius:0;object-fit:cover;transform-origin:center top;transform:translate(var(--x,0%),var(--y,0%)) scale(var(--crop,1.08))}
+ #home .coverTeam li:first-child{--crop:1.12;--x:-6%;--y:-2%}
+ #home .coverTeam li:nth-child(2){--crop:1.1;--y:-2%}
+ #home .coverTeam li:nth-child(3){--crop:1.12;--y:0%}
+ #home .coverTeam li:nth-child(4){--crop:1.08;--y:0%}
+ #home .coverTeam li:nth-child(5){--crop:1.05;--x:1.5%;--y:-4%}
+ #home .coverTeam b{font:600 clamp(12px,3.35vw,15px)/1.19 "Segoe UI",Arial,sans-serif}
  #home .coverLibs>div{flex-wrap:nowrap;white-space:nowrap;min-height:32px}
  #home .coverLibs a{min-height:32px;font-size:clamp(10px,3.25vw,16px);line-height:1.2}
  #home .coverLibs a+a:before{width:3px;height:3px;margin:0 min(1.55vw,8px)}
@@ -68,46 +79,81 @@
  #maps #groups:has(button:nth-of-type(4)) button{font-size:clamp(11px,3.03vw,14px)}
  #maps #groups button.active{font-weight:650}
  #maps #compare{
-  --map-height:clamp(280px,calc(100svh - 352px),680px);
-  display:grid;grid-template-columns:100%;gap:9px;grid-template-rows:auto auto var(--map-height);
-  grid-template-areas:'pick' 'controls' 'map';align-content:start;flex:none;isolation:isolate
+  --map-height:clamp(280px,calc(100svh - 350px),690px);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;grid-template-rows:auto auto var(--map-height) auto auto;
+  grid-template-areas:'pick pick' 'controls controls' 'map map' 'leftKey rightKey' 'leftInfo rightInfo';
+  align-content:start;flex:none;isolation:isolate
  }
- #maps #compare:not(.expanded):has(.choose[hidden]){--map-height:clamp(286px,calc(100svh - 286px),680px);grid-template-rows:auto var(--map-height);grid-template-areas:'controls' 'map'}
+ #maps #compare:not(.expanded):has(.choose[hidden]){
+  --map-height:clamp(296px,calc(100svh - 284px),690px);
+  grid-template-rows:auto var(--map-height) auto auto;
+  grid-template-areas:'controls controls' 'map map' 'leftKey rightKey' 'leftInfo rightInfo'
+ }
  #maps #compare aside{display:contents}
- #maps #compare aside:nth-child(3) .choose{display:none}
+ #maps #compare aside[data-side="masterplan"] .choose{display:none}
  #maps .choose{grid-area:pick;position:relative;z-index:6}
- #maps .picker>summary,#maps .key>summary{padding:10px 14px;gap:12px;text-wrap:pretty;min-height:46px}
+ #maps .picker>summary{padding:10px 14px;gap:12px;text-wrap:pretty;min-height:46px}
  #maps .picker[open] .options{position:absolute;top:100%;width:100%;max-height:min(46svh,415px);box-shadow:0 8px 26px #40231421;overscroll-behavior:contain}
  #maps .picker .options button{min-height:44px;padding:9px 10px;text-wrap:pretty}
- #maps #compare .view{grid-area:map;min-width:0;position:static}
+ #maps #compare .view{grid-area:map;min-width:0;position:static;gap:0}
+ #maps #compare [data-side="existing"]{--tone:#efefed;--label:#353937}
+ #maps #compare [data-side="masterplan"]{--tone:#f3e5e0;--label:#644035}
+ #maps #compare[data-scene="pair"] .view[data-side="existing"]{grid-column:1}
+ #maps #compare[data-scene="pair"] .view[data-side="masterplan"]{grid-column:2}
+ #maps #compare[data-scene="pair"] .view h2{
+  position:static;clip-path:none;width:100%;display:grid;place-items:center;min-height:32px;height:auto;
+  font:650 clamp(12px,3.55vw,15px)/1.2 "Segoe UI",Arial,sans-serif;
+  text-transform:none;letter-spacing:0;border-radius:9px 9px 0 0;background:var(--tone);color:var(--label)
+ }
  #maps .view .frame{border-radius:11px;box-shadow:0 0 0 1px #deded9;isolation:auto}
- #maps .zoom{z-index:4;top:10px;left:10px;gap:3px;box-shadow:0 1px 6px #0001}
- #maps .zoom button{background:#fffffff5;width:41px;height:41px;font-size:23px;padding:0}
- #maps .credit{z-index:2;font-size:11px}
- #maps .tip,#plan .tip{font-size:13px;padding:11px;z-index:5}
+ #maps #compare[data-scene="pair"] .frame{border-radius:0 0 9px 9px;box-shadow:none;background:#fff}
+ #maps .zoom{z-index:4;top:9px;left:8px;gap:3px;box-shadow:0 1px 6px #0001}
+ #maps .zoom button{background:#fffffff5;width:39px;height:39px;font-size:23px;padding:0}
+ #maps #compare[data-scene="pair"] .zoom{left:5px;top:6px;gap:2px}
+ #maps #compare[data-scene="pair"] .zoom button{width:33px;height:33px;font-size:20px}
+ #maps .credit{z-index:2;font-size:10px}
+ #maps .tip,#plan .tip{overflow-wrap:anywhere;hyphens:auto;font-size:13px;padding:10px;z-index:5}
  #maps .notice{font-size:13px;z-index:2}
  #maps .tip.fixed{max-height:64%;overscroll-behavior:contain}
+ #maps #compare aside[data-side="existing"] .key{grid-area:leftKey}
+ #maps #compare aside[data-side="masterplan"] .key{grid-area:rightKey}
+ #maps #compare aside[data-side="existing"] .info{grid-area:leftInfo}
+ #maps #compare aside[data-side="masterplan"] .info{grid-area:rightInfo}
+ #maps #compare aside>.key{min-width:0;align-self:start;background:#f7f7f6}
+ #maps #compare .key>summary{
+  padding:8px 9px;gap:4px;line-height:1.2;min-height:42px;font-size:clamp(12px,3.52vw,14px);
+  color:var(--label);background:var(--tone)
+ }
  #maps #compare aside>.key[open] .legend,#maps #compare aside>.key[open] .legend.libraryLegend{max-height:none;overflow:visible;scrollbar-gutter:auto}
- #maps .legend{padding:10px 12px}
- #maps .legend summary{min-height:43px}
- #maps .legend .row{min-height:38px;flex-wrap:nowrap;gap:7px}
- #maps .legend input{width:17px;height:17px}
- #maps .legend .row>span{flex:initial;min-width:0}
- #maps .legend .row small{margin-left:auto}
- #maps .legend h3{gap:6px;justify-content:flex-start}
- #maps .legend h3 button,#maps .legend .mapVariants button{font-size:13px;padding:7px 9px;min-height:38px}
- #maps .legend .mapVariants{display:flex}
- #maps .info{padding:5px 2px 14px;margin:0}
- #maps .info div{grid-template-columns:minmax(0,1fr) fit-content(48%);gap:10px;padding-block:6px}
- #maps .info div b{text-align:right;margin-left:auto}
- #maps .info h3{font-size:16px}
- #maps .info h4+p{line-height:1.55}
+ #maps #compare .legend{padding:7px}
+ #maps .legendIntro{display:flow-root;min-height:var(--pair-height,0px)}
+ #maps .legend details details{margin-left:2px}
+ #maps .legend details>summary,#maps .legend .row{font-size:clamp(11px,3.18vw,14px);line-height:1.27;min-height:35px;gap:5px;overflow-wrap:anywhere;hyphens:auto}
+ #maps .legend details>summary:before{width:5px;height:5px;margin-left:2px}
+ #maps .legend input{width:15px;height:15px;flex-shrink:0}
+ #maps #compare .legend .row{display:flex;flex-wrap:wrap;gap:4px;padding-block:6px;border-bottom:1px solid #e8e8e5}
+ #maps .legend .row>span{flex:1 1 57px;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+ #maps .legend .row i{width:13px}
+ #maps .legend .row small{margin-left:auto;font-size:11px;max-width:100%;font-variant-numeric:tabular-nums}
+ #maps .legend .marks svg{width:15px;height:15px}
+ #maps .legend .statusKey{line-height:1.2;gap:5px;font-size:11px}
+ #maps .legend .statusKey span:before{flex:none}
+ #maps .legend h3,#maps .legend .mapVariants{display:flex;flex-direction:column;gap:5px;align-items:stretch}
+ #maps .legend h3 button,#maps .legend .mapVariants button{font:550 clamp(11px,3.16vw,14px)/1.24 "Segoe UI",Arial,sans-serif;padding:6px 3px;min-height:34px;width:100%;overflow-wrap:anywhere}
+ #maps #compare .info{align-self:start;min-width:0;padding:0;--body-size:clamp(12px,3.4vw,15px)}
+ #maps #compare .info div{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:3px;border-bottom:1px solid #eae8e5;padding:7px 3px}
+ #maps #compare .info div b{text-align:left;margin:auto 0 0;white-space:normal;overflow-wrap:anywhere}
+ #maps #compare .info h3{line-height:1.3;text-align:center;padding:8px 3px;border-radius:8px;background:var(--tone);color:var(--label);margin:0}
+ #maps #compare .info h4{margin-top:0;border:0;padding:10px 3px 0}
+ #maps #compare .info p{padding:0 3px;line-height:1.5;overflow-wrap:anywhere;hyphens:auto}
+ #maps #compare .info strong{white-space:normal}
 
- /* Переключение момента времени сохраняет один масштаб и центр. */
+ /* При смене расположения карт сохраняются масштаб и центр. */
  #compare #phoneControls{grid-area:controls;display:flex;align-items:stretch;gap:6px;position:relative;z-index:5}
  #phoneControls .scenarios{display:flex;flex:1;background:#f1f1ef;border-radius:10px;padding:3px;gap:1px}
- #phoneControls .scenarios button{flex:auto;min-width:0;background:transparent;font-size:clamp(11px,3.2vw,14px);padding:4px 5px;min-height:38px;white-space:nowrap;line-height:1.2}
+ #phoneControls .scenarios button{display:inline-flex;justify-content:center;align-items:center;gap:6px;flex:auto;min-width:0;background:transparent;font-size:clamp(11px,3.2vw,14px);padding:4px 5px;min-height:38px;white-space:nowrap;line-height:1.2}
  #phoneControls .scenarios button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #0002;color:#292624;font-weight:650}
+ #phoneControls .scenarios svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
  #phoneControls .mapIcon{display:grid;place-items:center;width:44px;background:white;border:1px solid #deded9;padding:0}
  #phoneControls .mapIcon[aria-expanded=true],#phoneControls .mapIcon[aria-pressed=true]{background:#f6eeeb;color:#754538;border-color:#dbc6bf}
  .mapIcon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -117,8 +163,6 @@
  #maps #phoneControls #colorBase{grid-column:1/-1}
  #maps #phoneControls #radiusBox{grid-column:1/-1;min-height:40px;font-size:14px}
  #maps #radiusBox #radius{font-size:16px;width:75px}
- #compare[data-scene="existing"] .view[data-side="masterplan"],#compare[data-scene="masterplan"] .view[data-side="existing"]{visibility:hidden;pointer-events:none}
- #compare[data-scene="existing"] aside[data-side="masterplan"]>:is(.key,.info),#compare[data-scene="masterplan"] aside[data-side="existing"]>:is(.key,.info){display:none}
  #compare[data-scene="both"] .view[data-side="masterplan"] .frame{pointer-events:none;background:transparent;box-shadow:none}
  #compare[data-scene="both"] .view[data-side="masterplan"] canvas{clip-path:inset(0 0 0 var(--split,50%));pointer-events:none}
  #compare[data-scene="both"] .view[data-side="masterplan"] :is(.credit,.zoom){display:none}
@@ -129,9 +173,6 @@
  }
  #compare[data-scene="both"] .view[data-side="masterplan"] .frame:after{left:auto;right:8px;content:"По проекту"}
  #compare.nearLeft .view[data-side="existing"] .frame:after,#compare.nearRight .view[data-side="masterplan"] .frame:after{display:none}
- #compare[data-scene="both"] aside[data-side="existing"]>.key>summary:after{content:"Сейчас"}
- #compare[data-scene="both"] aside[data-side="masterplan"]>.key>summary:after{content:"По проекту"}
- #compare[data-scene="both"] aside>.key>summary:after{margin-left:auto;color:#62625e;font-size:12px;font-weight:500}
  #compare[data-scene="both"] #mapDivider{
   grid-area:map;display:grid;place-items:center;align-self:stretch;justify-self:start;z-index:3;position:relative;
   left:var(--split,50%);transform:translateX(-50%);width:44px;padding:0;background:transparent;
@@ -144,23 +185,32 @@
  body:has(#compare.expanded){overflow:hidden}
  #maps #compare.expanded{
   position:fixed;inset:0;width:100%;height:100dvh;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
-  z-index:12;background:#fff;grid-template-areas:'controls' 'map';grid-template-rows:auto minmax(0,1fr)
+  z-index:12;background:#fff;grid-template-areas:'controls controls' 'map map';grid-template-rows:auto minmax(0,1fr)
  }
  #compare.expanded aside,#compare.expanded #expandMap .enlarge,#compare:not(.expanded) #expandMap .reduce{display:none!important}
 }
 @media screen and (max-width:365px){
  #phoneControls{gap:4px}
  #phoneControls .scenarios button{padding-inline:3px;font-size:11px}
+ #phoneControls .scenarios svg{width:14px;height:14px}
+ #phoneControls .scenarios button{gap:3px}
  #phoneControls .mapIcon{width:39px}
  #maps #groups button{padding-inline:1px;font-size:11px}
  #home .coverLibs a+a:before{margin:0 1vw}
 }
-@media screen and (max-width:680px) and (max-height:715px){
+@media screen and (max-width:680px) and (max-height:760px){
  #home main{--edge:17px;--heading-gap:12px;gap:clamp(15px,3svh,21px)}
  #home main h1{margin-top:14px;width:min(93%,48svh)}
- #home .coverTeam img{width:clamp(48px,9svh,65px);margin-bottom:5px}
+ #home .portrait{width:min(86%,12.25svh);margin-bottom:5px}
  #home .coverTeam ul{row-gap:12px}
  #home .coverTeam b{font-size:12px}
  #home .coverActions{gap:3px}
  #home .coverFigures{min-height:36px}
+}
+
+@media screen and (max-width:680px) and (max-height:610px){
+ #home main{--edge:11px;gap:12px;--heading-gap:10px}
+ #home main h1{width:min(92%,46svh);margin-top:11px}
+ #home .portrait{width:min(84%,11.8svh)}
+ #home .coverTeam ul{row-gap:10px}
 }
