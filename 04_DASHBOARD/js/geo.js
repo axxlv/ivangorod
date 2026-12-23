@@ -385,7 +385,20 @@ class MapView{
  }
  controls(interactive){
   const el=this.canvas,tip=el.parentElement.querySelector('.tip')
-  let drag
+  let drag,pinch
+  const fingers=new Map()
+  // Пересчитываем масштаб вокруг точки между пальцами, сохраняя её на карте.
+  function gesture(){
+   const [[x,y],[u,v]]=fingers.values()
+   return {x:(x+u)/2,y:(y+v)/2,distance:Math.max(1,Math.hypot(u-x,v-y))}
+  }
+  const lift=e=>{
+   if(!fingers.delete(e.pointerId)||!pinch)return false
+   pinch=null
+   const last=fingers.values().next().value
+   drag=last?{x:last[0],y:last[1],c:{...this.camera},moved:true}:null
+   return true
+  }
   this.dismiss=()=>{tip.hidden=true;tip.classList.remove('fixed')}
   tip.onclick=this.dismiss
   this.follow=()=>{
@@ -405,10 +418,20 @@ class MapView{
    if(['+','=','-'].includes(e.key))zoom(e.key==='-' ? 1/1.4 : 1.4)
   }
   el.onpointerdown=e=>{
-   if(!this.extent||!e.isPrimary||e.button!==0)return
+   if(!this.extent||e.button!==0)return
+   if(interactive&&e.pointerType==='touch'){
+    if(fingers.size>=2)return
+    fingers.set(e.pointerId,[e.offsetX,e.offsetY])
+   }else if(!e.isPrimary)return
    el.setPointerCapture(e.pointerId)
+   if(fingers.size===2){
+    pinch=gesture();drag=null
+    this.dismiss()
+    return
+   }
    drag={x:e.offsetX,y:e.offsetY,c:{...this.camera}}
   }
+  const hitAt=(x,y)=>(this.viewAt?.(x)||this).hit(x,y)
   function show(x,y,result,fixed=false){
    tip.hidden=!result
    tip.classList.toggle('fixed',fixed&&!!result)
@@ -420,8 +443,20 @@ class MapView{
    tip.style.top=Math.max(2,Math.min(y+12,el.clientHeight-tip.offsetHeight-4))+'px'
   }
   el.onpointermove=e=>{
-   if(!this.extent||!e.isPrimary)return
+   if(!this.extent)return
    const x=e.offsetX,y=e.offsetY
+   if(fingers.has(e.pointerId)){
+    fingers.set(e.pointerId,[x,y])
+    if(pinch){
+     const next=gesture(),c=this.camera
+     const [a,b]=this.world(pinch.x,pinch.y)
+     c.k=Math.min(this.style.navigation.maxZoom,Math.max(1,c.k*next.distance/pinch.distance))
+     const [u,v]=this.world(next.x,next.y)
+     c.x+=a-u;c.y+=b-v
+     this.pointer=[next.x,next.y];pinch=next;change()
+     return
+    }
+   }else if(!e.isPrimary||fingers.size)return
    this.pointer=[x,y]
    if(!drag)this.follow()
    if(drag){
@@ -430,19 +465,21 @@ class MapView{
     this.camera.x=drag.c.x+(drag.x-x)/this.scale()
     this.camera.y=drag.c.y+(drag.y-y)/this.scale()
     change()
-   }else if(!this.circle&&!tip.classList.contains('fixed')&&e.pointerType==='mouse')show(x,y,this.hit(x,y))
+   }else if(!this.circle&&!tip.classList.contains('fixed')&&e.pointerType==='mouse')show(x,y,hitAt(x,y))
   }
   el.onpointerup=e=>{
-   if(!drag||!e.isPrimary)return
+   if(fingers.size&&!fingers.has(e.pointerId))return
+   if(lift(e)||!drag)return
    const x=e.offsetX,y=e.offsetY,click=!drag.moved&&Math.hypot(x-drag.x,y-drag.y)<5
    drag=null
    if(click){
-    const hit=this.hit(x,y)
+    const hit=hitAt(x,y)
     show(x,y,hit,true)
     if(this.circle)this.pick(this.world(x,y))
    }
   }
-  el.onpointercancel=()=>drag=null
+  el.onpointercancel=e=>{if(!lift(e))drag=null}
+  el.onlostpointercapture=e=>{if(fingers.has(e.pointerId)&&!lift(e))drag=null}
   el.onpointerleave=()=>{this.pointer=null;if(!tip.classList.contains('fixed'))this.dismiss()}
  }
 }

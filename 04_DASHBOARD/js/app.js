@@ -715,7 +715,7 @@ async function selectScheme(scheme){
 
   side.panel.querySelector('.choose').hidden=mode===0
   side.panel.querySelector('.key').hidden=false
-  side.panel.querySelector('.key').open=scheme?.category==='urban_services'||!!scheme?.library
+  side.panel.querySelector('.key').open=!phoneLayout.matches&&(scheme?.category==='urban_services'||!!scheme?.library)
   side.panel.querySelector('.info').replaceChildren()
   side.panel.querySelector('.legend').replaceChildren()
   side.view.dismiss()
@@ -779,6 +779,106 @@ function mapTitle(scheme){
  // При переносе строки точка остаётся с темой, число с единицей измерения.
  return scheme.title.replace(' · ','\u00a0· ').replace(/(\d) (?=[а-яё])/gi,'$1\u00a0')
 }
+// На телефоне обе карты всегда одного размера и с одинаковым центром.
+// Меняем видимость и границу между ними, не пересоздавая слои.
+const phoneLayout=matchMedia('(max-width:680px), (max-width:950px) and (max-height:500px) and (pointer:coarse)')
+function mobileMaps(){
+ const container=$('#compare'),controls=$('#phoneControls'),divider=$('#mapDivider')
+ const tools=$('#mapTools'),toggle=$('#toggleTools'),expand=$('#expandMap')
+ const scenes=controls.querySelectorAll('[data-scene]')
+ const peers=sides.map(s=>s.view.canvas.closest('.view'))
+ sides.forEach((side,i)=>{
+  side.panel.dataset.side=peers[i].dataset.side=side.state
+  // Если заголовок был внизу экрана, покажем начало легенды вместе с частью карты.
+  const key=side.panel.querySelector('.key')
+  key.querySelector('summary').addEventListener('click',()=>{
+   if(!phoneLayout.matches||key.open)return
+   requestAnimationFrame(()=>{
+    if(!key.open||!key.offsetHeight)return
+    const box=key.getBoundingClientRect()
+    const delta=Math.min(box.bottom-innerHeight+12,box.top-innerHeight*.32)
+    if(delta>0)window.scrollBy({top:delta,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+   })
+  })
+ })
+ // В режиме сравнения касания с обеих сторон идут на одно полотно.
+ // Карточку объекта берём из сценария под пальцем.
+ const [current,project]=sides.map(side=>side.view)
+ let boundary=50
+ current.viewAt=x=>container.dataset.scene==='both'&&x>current.w*boundary/100?project:current
+ container.append(controls,divider)
+ function drawer(open){
+  controls.classList.toggle('openTools',open)
+  toggle.setAttribute('aria-expanded',String(open))
+ }
+ function enlarge(on){
+  drawer(false)
+  container.classList.toggle('expanded',on)
+  expand.setAttribute('aria-pressed',String(on))
+  expand.setAttribute('aria-label',on?'Свернуть карту':'Развернуть карту')
+  for(const node of document.querySelectorAll('#maps header,#maps nav,#groups'))node.inert=on
+ }
+ function split(value){
+  const n=Math.max(10,Math.min(90,Math.round(value)))
+  boundary=n
+  container.style.setProperty('--split',n+'%')
+  container.classList.toggle('nearLeft',n<28)
+  container.classList.toggle('nearRight',n>64)
+  divider.setAttribute('aria-valuenow',n)
+  divider.setAttribute('aria-valuetext','Сейчас '+n+' %, по проекту '+(100-n)+' %')
+ }
+ function scenario(name){
+  drawer(false)
+  container.dataset.scene=name
+  for(const b of scenes)b.setAttribute('aria-pressed',String(b.dataset.scene===name))
+  for(const side of sides)side.view.dismiss()
+  if(name==='both')split(50)
+ }
+ function layout(){
+  enlarge(false)
+  if(phoneLayout.matches){
+   controls.append(tools)
+   scenario(container.dataset.scene||'masterplan')
+  }else{
+   container.before(tools)
+   container.removeAttribute('data-scene')
+  }
+  alignPanels()
+ }
+ for(const b of scenes)b.onclick=()=>scenario(b.dataset.scene)
+ toggle.onclick=()=>drawer(!controls.classList.contains('openTools'))
+ expand.onclick=()=>enlarge(!container.classList.contains('expanded'))
+ document.addEventListener('pointerdown',e=>{
+  if(controls.classList.contains('openTools')&&!controls.contains(e.target))drawer(false)
+ })
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return
+  if(controls.classList.contains('openTools')){drawer(false);toggle.focus()}
+  else if(container.classList.contains('expanded'))enlarge(false)
+ })
+ tools.addEventListener('click',e=>{
+  if(e.target.closest('#changes,#fit'))drawer(false)
+ })
+ divider.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  divider.setPointerCapture(e.pointerId)
+  for(const side of sides)side.view.dismiss()
+ }
+ divider.onpointermove=e=>{
+  if(!divider.hasPointerCapture(e.pointerId))return
+  const rect=container.querySelector('.frame').getBoundingClientRect()
+  split((e.clientX-rect.left)*100/rect.width)
+ }
+ divider.onkeydown=e=>{
+  const n=Number(divider.getAttribute('aria-valuenow'))
+  const next={ArrowLeft:n-5,ArrowRight:n+5,Home:10,End:90}[e.key]
+  if(next!=null){e.preventDefault();split(next)}
+ }
+ window.addEventListener('hashchange',()=>enlarge(false))
+ phoneLayout.addEventListener('change',layout)
+ layout()
+}
+
 function menu(branch,key,schemeId){
  if(mode!==branch&&!manualColor){
   colored=branch===0
@@ -794,7 +894,14 @@ function menu(branch,key,schemeId){
  category=key||ids[0]
  groups.hidden=location.hash==='#tep'||!ids.length
  for(const id of ids){
-  const btn=make('button',options[id],groups)
+  const label=options[id]
+  const short={'Городские сервисы':'Сервисы','Планировочная структура':'Планировка','Сервисная инфраструктура':'Сервисы'}[label]
+  const btn=make('button',short?'':label,groups)
+  if(short){
+   btn.setAttribute('aria-label',label)
+   make('span',label,btn).className='fullLabel'
+   make('span',short,btn).className='shortLabel'
+  }
   btn.classList.toggle('active',id===category)
   btn.setAttribute('aria-pressed',String(id===category))
   btn.onclick=()=>menu(branch,id)
@@ -811,7 +918,7 @@ function menu(branch,key,schemeId){
   for(const s of list){
    const b=make('button',mapTitle(s),options)
    b.dataset.id=s.id
-   b.onclick=()=>{box.open=false;selectScheme(s);side.select.focus()}
+   b.onclick=()=>{box.open=false;selectScheme(s);side.select.focus({preventScroll:phoneLayout.matches})}
   }
   box.ontoggle=()=>{
    if(!box.open)return
@@ -861,7 +968,7 @@ function page(){
 function pairScrolling(nodes){
  const expected=new WeakMap()
  nodes.forEach((node,i)=>node.addEventListener('scroll',()=>{
-  if(expected.get(node)===node.scrollTop)return
+  if(phoneLayout.matches||expected.get(node)===node.scrollTop)return
   const other=nodes[1-i]
   const top=Math.min(node.scrollTop,Math.max(0,other.scrollHeight-other.clientHeight))
   if(other.scrollTop!==top){
@@ -878,6 +985,10 @@ function alignPanels(){
  const titles=sides.map(side=>side.heading)
  if(titles.every(Boolean))rows.push(titles)
  for(const row of rows)for(const e of row)e.style.removeProperty('--pair-height')
+ if(phoneLayout.matches){
+  for(const panel of panels)panel.querySelector('.info').style.removeProperty('margin-top')
+  return
+ }
  const heights=rows.map(row=>Math.max(...row.map(e=>e.offsetHeight)))
  rows.forEach((row,i)=>row.forEach(e=>e.style.setProperty('--pair-height',heights[i]+'px')))
  // Высоты легенд различаются, если в проекте добавляются классы или обозначения.
@@ -944,6 +1055,7 @@ async function start(){
   }
   return {state,view,select,panel,notice,heading}
  })
+ mobileMaps()
  pairScrolling(sides.map(s=>s.panel))
  pairScrolling(sides.map(s=>s.panel.querySelector('.legend')))
  const syncLayout=new ResizeObserver(()=>alignPanels())
