@@ -506,10 +506,13 @@ function legend(side,keep=false){
 function units(value){
  return value.replace(/(\d) (?=\d{3}(?!\d)|%|₽|(?:млрд|млн|тыс\.|мин|га|км²|км|м²|м|чел\.|шт\.)(?![а-яё]))/gi,'$1\u00a0')
 }
+function infoTitle(index){
+ return phoneLayout.matches?titles[index]:(index?'По проекту':'Сейчас')
+}
 function info(side,data,index){
  const host=side.panel.querySelector('.info')
  host.replaceChildren()
- make('h3',index?'По проекту':'Сейчас',host)
+ make('h3',infoTitle(index),host)
  if(data[index].errors.length||(index&&data[0].errors.length)){
   make('p','Часть слоёв недоступна. Проверьте файлы схемы.',host);return
  }
@@ -717,7 +720,7 @@ async function selectScheme(scheme){
 
   side.panel.querySelector('.choose').hidden=mode===0
   side.panel.querySelector('.key').hidden=false
-  side.panel.querySelector('.key').open=phoneLayout.matches||scheme?.category==='urban_services'||!!scheme?.library
+  side.panel.querySelector('.key').open=!phoneLayout.matches&&(scheme?.category==='urban_services'||!!scheme?.library)
   side.panel.querySelector('.info').replaceChildren()
   side.panel.querySelector('.legend').replaceChildren()
   side.view.dismiss()
@@ -793,6 +796,8 @@ function mobileMaps(){
   side.panel.dataset.side=peers[i].dataset.side=side.state
   // Если заголовок был внизу экрана, покажем начало легенды вместе с частью карты.
   const key=side.panel.querySelector('.key')
+  side.panel.setAttribute('aria-label',titles[i])
+  key.querySelector('summary').setAttribute('aria-label','Экспликация · '+titles[i])
   key.querySelector('summary').addEventListener('click',()=>{
    if(!phoneLayout.matches||key.open)return
    requestAnimationFrame(()=>{
@@ -824,10 +829,8 @@ function mobileMaps(){
   const n=Math.max(10,Math.min(90,Math.round(value)))
   boundary=n
   container.style.setProperty('--split',n+'%')
-  container.classList.toggle('nearLeft',n<28)
-  container.classList.toggle('nearRight',n>64)
   divider.setAttribute('aria-valuenow',n)
-  divider.setAttribute('aria-valuetext','Сейчас '+n+' %, по проекту '+(100-n)+' %')
+  divider.setAttribute('aria-valuetext',titles[0]+' '+n+' %, '+titles[1]+' '+(100-n)+' %')
  }
  function scenario(name){
   drawer(false)
@@ -840,10 +843,9 @@ function mobileMaps(){
  function layout(){
   enlarge(false)
   sides.forEach((side,i)=>{
-   const label=i?'По проекту':'Сейчас'
-   side.heading.textContent=phoneLayout.matches?label:titles[i]
-   side.panel.setAttribute('aria-label',titles[i])
-   side.panel.querySelector('.key>summary').setAttribute('aria-label','Экспликация · '+label)
+   if(phoneLayout.matches)side.panel.querySelector('.key').open=false
+   const heading=side.panel.querySelector('.info>h3')
+   if(heading)heading.textContent=infoTitle(i)
   })
   if(phoneLayout.matches){
    controls.append(tools)

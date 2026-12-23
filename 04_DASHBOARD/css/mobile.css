@@ -65,7 +65,7 @@
  /* Общая навигация карт и ТЭП. */
  #maps{--body-size:14px;--control:14px;gap:9px;min-height:100svh;height:auto;padding-bottom:max(24px,env(safe-area-inset-bottom))}
  #maps header{height:42px;min-height:42px;padding:0;margin:0}
- #maps header h1,#maps .choose h3,#maps .view h2,#maps #groups .navLabel,#maps .tools .navLabel{
+ #maps header h1,#maps .choose h3,#maps #groups .navLabel,#maps .tools .navLabel{
   position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0
  }
  #maps nav{display:grid;grid-template-columns:auto auto auto auto;gap:0;justify-content:space-between}
@@ -79,6 +79,7 @@
  #maps #groups:has(button:nth-of-type(4)) button{font-size:clamp(11px,3.03vw,14px)}
  #maps #groups button.active{font-weight:650}
  #maps #compare{
+  --tone:#e8e8e8;--label:#3d3d3d;--title-height:clamp(42px,11vw,46px);
   --map-height:clamp(280px,calc(100svh - 350px),690px);
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;grid-template-rows:auto auto var(--map-height) auto auto;
   grid-template-areas:'pick pick' 'controls controls' 'map map' 'leftKey rightKey' 'leftInfo rightInfo';
@@ -96,12 +97,10 @@
  #maps .picker[open] .options{position:absolute;top:100%;width:100%;max-height:min(46svh,415px);box-shadow:0 8px 26px #40231421;overscroll-behavior:contain}
  #maps .picker .options button{min-height:44px;padding:9px 10px;text-wrap:pretty}
  #maps #compare .view{grid-area:map;min-width:0;position:static;gap:0}
- #maps #compare [data-side="existing"]{--tone:#efefed;--label:#353937}
- #maps #compare [data-side="masterplan"]{--tone:#f3e5e0;--label:#644035}
  #maps #compare[data-scene="pair"] .view[data-side="existing"]{grid-column:1}
  #maps #compare[data-scene="pair"] .view[data-side="masterplan"]{grid-column:2}
- #maps #compare[data-scene="pair"] .view h2{
-  position:static;clip-path:none;width:100%;display:grid;place-items:center;min-height:32px;height:auto;
+ #maps #compare .view h2{
+  margin:0;padding:0 4px;min-height:var(--title-height);white-space:normal;
   font:650 clamp(12px,3.55vw,15px)/1.2 "Segoe UI",Arial,sans-serif;
   text-transform:none;letter-spacing:0;border-radius:9px 9px 0 0;background:var(--tone);color:var(--label)
  }
@@ -143,7 +142,7 @@
  #maps #compare .info{align-self:start;min-width:0;padding:0;--body-size:clamp(12px,3.4vw,15px)}
  #maps #compare .info div{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:3px;border-bottom:1px solid #eae8e5;padding:7px 3px}
  #maps #compare .info div b{text-align:left;margin:auto 0 0;white-space:normal;overflow-wrap:anywhere}
- #maps #compare .info h3{line-height:1.3;text-align:center;padding:8px 3px;border-radius:8px;background:var(--tone);color:var(--label);margin:0}
+ #maps #compare .info h3{display:grid;place-items:center;line-height:1.3;text-align:center;padding:8px 3px;border-radius:8px;background:var(--tone);color:var(--label);margin:0}
  #maps #compare .info h4{margin-top:0;border:0;padding:10px 3px 0}
  #maps #compare .info p{padding:0 3px;line-height:1.5;overflow-wrap:anywhere;hyphens:auto}
  #maps #compare .info strong{white-space:normal}
@@ -167,13 +166,10 @@
  #compare[data-scene="both"] .view[data-side="masterplan"] canvas{clip-path:inset(0 0 0 var(--split,50%));pointer-events:none}
  #compare[data-scene="both"] .view[data-side="masterplan"] :is(.credit,.zoom){display:none}
  #compare[data-scene="both"] .tip.fixed{pointer-events:auto}
- #compare[data-scene="both"] .view .frame:after{
-  position:absolute;bottom:44px;left:8px;content:"Сейчас";padding:5px 8px;border-radius:6px;
-  color:#303030;background:#fffffff2;font-size:12px;font-weight:600;pointer-events:none;z-index:1
- }
- #compare[data-scene="both"] .view[data-side="masterplan"] .frame:after{left:auto;right:8px;content:"По проекту"}
- #compare.nearLeft .view[data-side="existing"] .frame:after,#compare.nearRight .view[data-side="masterplan"] .frame:after{display:none}
+ #maps #compare[data-scene="both"] .view h2{width:calc((100% - 7px)/2)}
+ #maps #compare[data-scene="both"] .view[data-side="masterplan"] h2{align-self:flex-end}
  #compare[data-scene="both"] #mapDivider{
+  margin-top:var(--title-height);
   grid-area:map;display:grid;place-items:center;align-self:stretch;justify-self:start;z-index:3;position:relative;
   left:var(--split,50%);transform:translateX(-50%);width:44px;padding:0;background:transparent;
   touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none
